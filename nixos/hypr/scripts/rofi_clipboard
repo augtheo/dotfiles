@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+DIR="$HOME/.config"
+RASI="$DIR/rofi/searcher.rasi"
+
+cliphist list |
+	rofi -dmenu -theme ${RASI} \
+		-theme-str '#textbox-prompt-colon { str : " "; }' \
+		-theme-str '#entry { placeholder : "Search.. "; }' |
+	cliphist decode | wl-copy

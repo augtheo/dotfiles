@@ -12,16 +12,38 @@
     hyprpaper
     jq
     kitty
+    lf
     libnotify
+    mpc-cli
     mpv
+    ncmpcpp
     neovim
     pulsemixer
     rofi-wayland
     slurp
     tmux
+    unzip
     waybar
     wl-clipboard
+    zathura
   ];
+
+  home.file.".config/kitty"=  {
+    source = ./kitty;
+  };
+
+  home.file.".config/waybar" = {
+    source = ./waybar;
+  };
+
+  home.file.".config/hypr" =  {
+    source = ./hypr;
+  };
+
+
+  home.file.".config/rofi" =  {
+    source = ./rofi;
+  };
 
   services.mako = {
     enable = true;
@@ -39,6 +61,12 @@
   services.mpd = {
     enable = true;
     musicDirectory = "/home/augtheo/music";
+    extraConfig = ''
+      audio_output {
+        type "pipewire"
+        name "mpd PipeWire output"
+      }
+    '';
   };
 
   services.gammastep = {

@@ -1,0 +1,242 @@
+/** ********** Import Colors ********** **/
+@import "./colors.css";
+
+/** ********** Fonts ********** **/
+* {
+    font-family: "JetbrainsMono Nerd Font"; 
+    font-size: 12px;
+}
+
+/** ********** Waybar Window ********** **/
+window#waybar {
+  background-color: @background;
+  color: @background;
+  border-bottom: 0px solid @background-alt1;
+  border-radius: 0px 0px 0px 0px;
+  transition-property: background-color;
+  transition-duration: .5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.5;
+}
+
+/** ********** Backlight ********** **/
+#backlight {
+	color: @green;
+}
+
+/** ********** Battery ********** **/
+#battery {
+	color: @blue;
+}
+
+#battery.charging {
+}
+
+#battery.plugged {
+}
+
+@keyframes blink {
+    to {
+        color: @black;
+    }
+}
+
+#battery.critical:not(.charging) {
+	background-color: @red;
+    color: @red;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/** ********** Clock ********** **/
+#clock {
+	color: @yellow;
+}
+
+/** ********** CPU ********** **/
+#cpu {
+	color: @cyan;
+}
+
+/** ********** Memory ********** **/
+#memory {
+	color: @magenta;
+}
+
+/** ********** Disk ********** **/
+#disk {
+	color: @blue;
+}
+
+/** ***** Idle Inhibitor ***** **/
+#idle_inhibitor {
+	color: @green;
+}
+#idle_inhibitor.deactivated {
+	color: @red;
+}
+
+/** ********** Tray ********** **/
+#tray {
+	color: @background-alt2;
+}
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+#tray > .active {
+}
+
+/** ********** MPD ********** **/
+@keyframes gradient {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
+#mpd {
+	color: @foreground;
+}
+
+#mpd.disconnected {
+	color: @red;
+}
+
+#mpd.stopped {
+	color: @magenta;
+}
+
+#mpd.playing {
+    background: linear-gradient(90deg, @magenta 25%, @red 50%, @yellow 75%, @cyan 100%); 
+    background-size: 300% 300%;
+    animation: gradient 10s ease infinite;
+    color: @background;
+}
+
+#mpd.paused {
+}
+
+/** ********** Pulseaudio ********** **/
+#pulseaudio {
+	color: @yellow;
+}
+
+#pulseaudio.bluetooth {
+	color: @yellow;
+}
+#pulseaudio.muted {
+	color: @red;
+}
+
+/** ********** Network ********** **/
+#network {
+color	: @magenta;
+}
+
+#network.disconnected,#network.disabled {
+	color: @background-alt1;
+	/* color: @foreground; */
+}
+#network.linked {
+}
+#network.ethernet {
+}
+#network.wifi {
+}
+
+/** ********** Bluetooth ********** **/
+#bluetooth {
+	color: @cyan;
+}
+#bluetooth.disabled{
+	color: @background-alt1;
+	/* color: @foreground; */
+}
+#bluetooth.off{
+	color: @background-alt1;
+	/* color: @foreground; */
+}
+#bluetooth.on{
+}
+#bluetooth.connected{
+}
+#bluetooth.discoverable{
+}
+#bluetooth.discovering{
+}
+#bluetooth.pairable{
+}
+
+/** ********** WLR Desktop ********** **/
+#workspaces {
+	background-color: @background;
+	margin: 0px 0px;
+	padding: 0px 0px;
+}
+
+#workspaces button{
+  background: none;
+  transition: none;
+	color: @foreground;
+}
+#workspaces button:hover {
+  box-shadow: none;
+  text-shadow: none;
+  color : @green;
+}
+#workspaces button.active{
+	color: @magenta;
+}
+#workspaces button.urgent{
+	color: @red;
+}
+#workspaces button.hidden{
+	color: @yellow;
+}
+
+/** ********** Custom ********** **/
+
+#custom-menu {
+	color: @selected;
+  margin: 6px 0px;
+  padding: 2px 10px 2px 20px;
+  font-size : 16px;
+}
+#custom-power {
+	color: @red;
+  margin: 6px 0px;
+  padding: 2px 20px 2px 10px;
+  font-size : 16px;
+}
+
+/** Common style **/
+#backlight, 
+#battery,
+#bluetooth,
+#clock,
+#cpu,
+#custom-themes
+#disk,
+#idle_inhibitor,
+#memory,
+#mode,
+#mpd,
+#network,
+#pulseaudio,
+#tray {
+	margin: 6px 0px;
+	padding: 2px 8px;
+}
