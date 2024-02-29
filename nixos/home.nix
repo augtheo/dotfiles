@@ -4,6 +4,15 @@
   home.sessionVariables = { EDITOR = "nvim"; };
 
   programs.librewolf = { enable = true; };
+  programs.firefox = {
+    enable = true;
+  };
+
+  wayland.windowManager.hyprland = {
+    enable = true;
+    # systemd.enable = true;
+  };
+
   home.packages = with pkgs; [
     cliphist
     fzf
@@ -14,6 +23,7 @@
     kitty
     lf
     libnotify
+    mosh
     mpc-cli
     mpv
     ncmpcpp
@@ -39,7 +49,6 @@
   home.file.".config/hypr" =  {
     source = ./hypr;
   };
-
 
   home.file.".config/rofi" =  {
     source = ./rofi;
