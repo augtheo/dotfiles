@@ -16,7 +16,6 @@
   boot.initrd.luks.devices."luks-8958923d-cf24-4700-bca3-ecfd75fc6fd2".device =
     "/dev/disk/by-uuid/8958923d-cf24-4700-bca3-ecfd75fc6fd2";
 
-
   #hardware configuration
   security.rtkit.enable = true;
   hardware.bluetooth.enable = true; # enables support for Bluetooth
@@ -51,7 +50,6 @@
     LC_TIME = "en_IN";
   };
 
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.augtheo = {
     isNormalUser = true;
@@ -74,8 +72,16 @@
   services.actkbd = {
     enable = true;
     bindings = [
-    { keys = [ 224 ]; events = [ "key" ]; command = "/run/current-system/sw/bin/light -U 10"; }
-    { keys = [ 225 ]; events = [ "key" ]; command = "/run/current-system/sw/bin/light -A 10"; }
+      {
+        keys = [ 224 ];
+        events = [ "key" ];
+        command = "/run/current-system/sw/bin/light -U 10";
+      }
+      {
+        keys = [ 225 ];
+        events = [ "key" ];
+        command = "/run/current-system/sw/bin/light -A 10";
+      }
     ];
   };
   services.pipewire = {
@@ -83,8 +89,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
   };
   services.udisks2.enable = true;
 
