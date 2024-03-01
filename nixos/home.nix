@@ -1,4 +1,5 @@
 { config, pkgs, ... }: {
+  home.stateVersion = "23.11";
   home.username = "augtheo";
   home.homeDirectory = "/home/augtheo";
   home.sessionVariables = { EDITOR = "nvim"; };
@@ -17,6 +18,7 @@
     git
     grim
     hyprpaper
+    imv
     jq
     kitty
     lf
@@ -44,6 +46,19 @@
     ".config/waybar".source = ./waybar;
   };
 
+  gtk = {
+    enable = true;
+    theme = {
+      name = "Catppuccin-Mocha-Compact-Pink-Dark";
+      package = pkgs.catppuccin-gtk.override {
+        accents = [ "pink" ];
+        size = "compact";
+        tweaks = [ "rimless" "black" ];
+        variant = "mocha";
+      };
+    };
+  };
+
   services.mako = { enable = true; };
 
   services.mpd = {
@@ -64,5 +79,28 @@
     duskTime = "18:35-20:15";
   };
 
-  home.stateVersion = "23.11";
+  xdg = {
+    enable = true;
+    desktopEntries = {
+      firefox-private = {
+        name = "Firefox Private";
+        genericName = "Private Web Browser";
+        exec = "firefox %U --private-window";
+        terminal = false;
+        icon = "firefox";
+        categories = [ "Application" "Network" "WebBrowser" ];
+        mimeType = [ "text/html" "text/xml" ];
+      };
+    };
+
+    configFile = {
+      "gtk-4.0/assets".source =
+        "${config.gtk.theme.package}/share/themes/${config.gtk.theme.name}/gtk-4.0/assets";
+      "gtk-4.0/gtk.css".source =
+        "${config.gtk.theme.package}/share/themes/${config.gtk.theme.name}/gtk-4.0/gtk.css";
+      "gtk-4.0/gtk-dark.css".source =
+        "${config.gtk.theme.package}/share/themes/${config.gtk.theme.name}/gtk-4.0/gtk-dark.css";
+    };
+  };
+
 }

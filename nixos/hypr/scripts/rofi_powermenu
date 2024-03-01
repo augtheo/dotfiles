@@ -21,7 +21,6 @@ rofi_cmd() {
 	rofi -dmenu \
 		-theme-str '#textbox-prompt-colon { str : " "; }' \
 		-p "$prompt" \
-		-mesg "$mesg" \
 		-markup-rows \
 		-theme ${RASI}
 }

@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+
+# Get Colors
+DIR="$HOME/.config"
+RASI="$DIR/rofi/picker.rasi"
+
+background="`cat $DIR/rofi/shared/colors.rasi | grep 'background:' | cut -d':' -f2 | tr -d ' '\;`"
+accent="`cat $DIR/rofi/shared/colors.rasi | grep 'selected:' | cut -d':' -f2 | tr -d ' '\;`"
+
+# Theme Elements
+prompt='Screenshot'
+
+# Options
+option_1="󰹑 Capture Desktop"
+option_2="󰋫 Capture Area"
+option_3=" Capture Window"
+option_4="󰔝 Capture in 3s"
+option_5="󰔜 Capture in 10s"
+
+# Rofi CMD
+rofi_cmd() {
+	rofi -dmenu \
+		-theme-str '#textbox-prompt-colon { str : " "; }' \
+		-p "$prompt" \
+		-markup-rows \
+		-theme ${RASI}
+}
+
+# Pass variables to rofi dmenu
+run_rofi() {
+	echo -e "$option_1\n$option_2\n$option_3\n$option_4\n$option_5" | rofi_cmd
+}
+
+# Screenshot
+time=`date +%Y-%m-%d-%H-%M-%S`
+screenshot_dir="/home/augtheo/pictures/Screenshots"
+file="Screenshot_${time}_${geometry}.png"
+
+# Directory
+if [[ ! -d "$screenshot_dir" ]]; then
+	mkdir -p "$screenshot_dir"
+fi
+
+# notify and view screenshot
+notify_view() {
+	notify_cmd_shot="notify-send -h string:x-canonical-private-synchronous:sys-notify-shot -u low "
+	${notify_cmd_shot} "Copied to clipboard."
+	# paplay /usr/share/sounds/freedesktop/stereo/screen-capture.oga &>/dev/null &
+	imv "${screenshot_dir}/$file"
+  ${notify_cmd_shot} "${screenshot_dir}/${file}"
+  sleep 3
+	if [[ -e "${screenshot_dir}/${file}" ]]; then
+		${notify_cmd_shot} "Screenshot Saved."
+	else
+		${notify_cmd_shot} "Screenshot Deleted."
+	fi
+}
+
+# countdown
+countdown () {
+	for sec in `seq $1 -1 1`; do
+		notify-send -h string:x-canonical-private-synchronous:sys-notify-count -t 1000 "Taking shot in : $sec"
+		sleep 1
+	done
+}
+
+# take shots
+shotnow () {
+	cd ${screenshot_dir} && sleep 0.5 && grim - | tee "$file" | wl-copy
+	notify_view
+}
+
+shot3 () {
+	countdown '3'
+	sleep 1 && cd ${screenshot_dir} && grim - | tee "$file" | wl-copy
+	notify_view
+}
+
+shot10 () {
+	countdown '10'
+	sleep 1 && cd ${screenshot_dir} && grim - | tee "$file" | wl-copy
+	notify_view
+}
+
+shotwin () {
+	w_pos=`hyprctl activewindow | grep 'at:' | cut -d':' -f2 | tr -d ' ' | tail -n1`
+	w_size=`hyprctl activewindow | grep 'size:' | cut -d':' -f2 | tr -d ' ' | tail -n1 | sed s/,/x/g`
+	cd ${screenshot_dir} && sleep 0.3 && grim -g "$w_pos $w_size" - | tee "$file" | wl-copy
+	notify_view
+}
+
+shotarea () {
+	cd ${screenshot_dir} && grim -g "$(slurp -b ${background:1}CC -c ${accent:1}ff -s ${accent:1}0D -w 4 && sleep 0.3)" - | tee "$file" | wl-copy
+	notify_view
+}
+
+# Actions
+chosen="$(run_rofi)"
+case ${chosen} in
+    $option_1)
+		shotnow
+        ;;
+    $option_2)
+		shotarea
+        ;;
+    $option_3)
+		shotwin
+        ;;
+    $option_4)
+		shot3
+        ;;
+    $option_5)
+		shot10
+        ;;
+esac
+

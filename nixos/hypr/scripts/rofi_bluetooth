@@ -21,7 +21,7 @@ DIR="$HOME/.config"
 RASI="$DIR/rofi/picker.rasi"
 
 # Constants
-divider="⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼⎼"
+divider="―――――――――――――――――――――――――――――――――――――――――――――――――――――"
 goback="Back"
 
 # Checks if bluetooth controller is powered on
