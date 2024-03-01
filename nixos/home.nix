@@ -92,6 +92,13 @@
         mimeType = [ "text/html" "text/xml" ];
       };
     };
+    
+    portal = {
+      enable = true;
+      extraPortals = [
+        pkgs.xdg-desktop-portal-hyprland
+      ];
+    };
 
     configFile = {
       "gtk-4.0/assets".source =
