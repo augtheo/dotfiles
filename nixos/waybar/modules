@@ -81,15 +81,12 @@
     "custom/menu": {
          "format": "",
          "tooltip": false,
-         //"on-click": "$HOME/.config/hypr/scripts/wofi_menu",
-         "on-click": "$HOME/.config/hypr/scripts/rofi_launcher",
-         "on-click-right": "$HOME/.config/hypr/scripts/rofi_runner",
+         "on-click": "$HOME/.config/hypr/scripts/rofi_runner",
     },
 
     "custom/power": {
          "format": "󰐥",
          "tooltip": false,
-         //"on-click": "$HOME/.config/hypr/scripts/wlogout",
          "on-click": "$HOME/.config/hypr/scripts/rofi_powermenu",
     },
 
@@ -141,6 +138,7 @@
         "format-disabled": "󰖪 Disabled",
         "format-alt": " {bandwidthUpBits} |  {bandwidthDownBits}",
         "tooltip-format": " {ifname} via {gwaddr}",
+        "on-click": "~/.config/hypr/scripts/rofi_network",
     },
 
 	// waybar-pulseaudio
