@@ -14,6 +14,7 @@
 
   home.packages = with pkgs; [
     cliphist
+    emacs
     fzf
     git
     grim
@@ -28,6 +29,7 @@
     mpv
     ncmpcpp
     neovim
+    pistol
     pulsemixer
     rofi-wayland
     slurp
@@ -35,15 +37,18 @@
     unzip
     waybar
     wl-clipboard
+    xdg-utils
     zathura
   ];
 
   home.file = {
-    ".config/hypr".source = ./hypr;
-    ".config/kitty".source = ./kitty;
-    ".config/mako".source = ./mako;
-    ".config/rofi".source = ./rofi;
-    ".config/waybar".source = ./waybar;
+    ".config/hypr".source    = ./hypr;
+    ".config/kitty".source   = ./kitty;
+    ".config/lf".source      = ./lf;
+    ".config/mako".source    = ./mako;
+    ".config/rofi".source    = ./rofi;
+    ".config/waybar".source  = ./waybar;
+    ".config/zathura".source = ./zathura;
   };
 
   gtk = {
@@ -58,6 +63,8 @@
       };
     };
   };
+
+  services.emacs.enable = true;
 
   services.mako = { enable = true; };
 

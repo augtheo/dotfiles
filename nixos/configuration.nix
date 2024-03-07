@@ -87,6 +87,11 @@
 
   system.stateVersion = "23.11";
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+  };
   nixpkgs.config.permittedInsecurePackages =
     [ "freeimage-unstable-2021-11-01" ];
 
