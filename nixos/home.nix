@@ -6,6 +6,30 @@
 
   programs.librewolf = { enable = true; };
   programs.firefox = { enable = true; };
+  programs.bash = {
+    enable = true;
+    enableCompletion = true;
+    initExtra = ''
+      # FZF
+      if command -v fzf-share >/dev/null; then
+        source "$(fzf-share)/key-bindings.bash"
+        source "$(fzf-share)/completion.bash"
+      fi
+
+
+      export FZF_DEFAULT_OPTS=" \
+      --info=inline --border=sharp --margin=1 \
+      --color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8 \
+      --color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc \
+      --color=marker:#f5e0dc,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8 \
+      --preview-window=border-sharp"
+    '';
+  };
+
+  programs.thunderbird = {
+    enable = true;
+    profiles = { augtheo = { isDefault = true; }; };
+  };
 
   wayland.windowManager.hyprland = {
     enable = true;
@@ -13,13 +37,9 @@
   };
 
   home.packages = with pkgs; [
-    cliphist
     emacs
     fzf
     git
-    grim
-    hyprpaper
-    imv
     jq
     kitty
     lf
@@ -31,23 +51,35 @@
     neovim
     pistol
     pulsemixer
-    rofi-wayland
-    slurp
     tmux
     unzip
-    waybar
-    wl-clipboard
     xdg-utils
     zathura
+
+    #wayland
+    cliphist
+    grim
+    hypridle
+    hyprlock
+    hyprpaper
+    imv
+    rofi-wayland
+    slurp
+    waybar
+    wl-clipboard
+
+    #shell utils
+    ripgrep
+    fd
   ];
 
   home.file = {
-    ".config/hypr".source    = ./hypr;
-    ".config/kitty".source   = ./kitty;
-    ".config/lf".source      = ./lf;
-    ".config/mako".source    = ./mako;
-    ".config/rofi".source    = ./rofi;
-    ".config/waybar".source  = ./waybar;
+    ".config/hypr".source = ./hypr;
+    ".config/kitty".source = ./kitty;
+    ".config/lf".source = ./lf;
+    ".config/mako".source = ./mako;
+    ".config/rofi".source = ./rofi;
+    ".config/waybar".source = ./waybar;
     ".config/zathura".source = ./zathura;
   };
 
@@ -58,7 +90,7 @@
       package = pkgs.catppuccin-gtk.override {
         accents = [ "pink" ];
         size = "compact";
-        tweaks = [ "rimless"];
+        tweaks = [ "rimless" ];
         variant = "mocha";
       };
     };
@@ -99,12 +131,10 @@
         mimeType = [ "text/html" "text/xml" ];
       };
     };
-    
+
     portal = {
       enable = true;
-      extraPortals = [
-        pkgs.xdg-desktop-portal-hyprland
-      ];
+      extraPortals = [ pkgs.xdg-desktop-portal-hyprland ];
     };
 
     configFile = {
