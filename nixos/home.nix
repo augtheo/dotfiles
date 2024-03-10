@@ -66,6 +66,7 @@
     rofi-wayland
     slurp
     waybar
+    wf-recorder
     wl-clipboard
 
     #shell utils

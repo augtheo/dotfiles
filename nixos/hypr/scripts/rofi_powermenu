@@ -4,7 +4,7 @@ DIR="$HOME/.config"
 RASI="$DIR/rofi/picker.rasi"
 CNFR="$DIR/rofi/confirm.rasi"
 
-prompt="$(hostname) ($(echo $XDG_CURRENT_DESKTOP))"
+prompt="$(hostname)"
 
 option_1=" Lock"
 option_2="󰍃 Logout"
@@ -53,42 +53,25 @@ confirm_run() {
 	fi
 }
 
-# Execute Command
-run_cmd() {
-	if [[ "$1" == '--opt1' ]]; then
-    confirm_run 'hyprlock'
-	elif [[ "$1" == '--opt2' ]]; then
-		confirm_run 'hyprctl dispatch exit 0'
-	elif [[ "$1" == '--opt3' ]]; then
-		confirm_run 'mpc -q pause' 'pulsemixer --mute' "$DIR/scripts/lockscreen" 'systemctl suspend'
-	elif [[ "$1" == '--opt4' ]]; then
-		confirm_run 'systemctl hibernate'
-	elif [[ "$1" == '--opt5' ]]; then
-		confirm_run 'systemctl reboot'
-	elif [[ "$1" == '--opt6' ]]; then
-		confirm_run 'systemctl poweroff'
-	fi
-}
-
 # Actions
 chosen="$(run_rofi)"
 case ${chosen} in
 $option_1)
-	run_cmd --opt1
+  confirm_run 'hyprlock'
 	;;
 $option_2)
-	run_cmd --opt2
+  confirm_run 'hyprctl dispatch exit 0'
 	;;
 $option_3)
-	run_cmd --opt3
+  confirm_run 'mpc -q pause' 'pulsemixer --mute' "$DIR/scripts/lockscreen" 'systemctl suspend'
 	;;
 $option_4)
-	run_cmd --opt4
+  confirm_run 'systemctl hibernate'
 	;;
 $option_5)
-	run_cmd --opt5
+  confirm_run 'systemctl reboot'
 	;;
 $option_6)
-	run_cmd --opt6
+  confirm_run 'systemctl poweroff'
 	;;
 esac
