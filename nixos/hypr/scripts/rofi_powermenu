@@ -63,7 +63,7 @@ $option_2)
   confirm_run 'hyprctl dispatch exit 0'
 	;;
 $option_3)
-  confirm_run 'mpc -q pause' 'pulsemixer --mute' "$DIR/scripts/lockscreen" 'systemctl suspend'
+  confirm_run 'mpc -q pause' 'pulsemixer --mute' "hyprlock" 'systemctl suspend'
 	;;
 $option_4)
   confirm_run 'systemctl hibernate'

@@ -17,8 +17,7 @@
     "margin-right": 0, 	
     "fixed-center": true, 
     "ipc": true, 		
- 
-    "modules-left": ["custom/menu", "cpu", "memory", "disk", "idle_inhibitor"],
-    "modules-center": ["hyprland/workspaces", "mpd", "tray"],
-    "modules-right": ["pulseaudio", "backlight", "bluetooth", "network", "battery", "clock", "custom/power"],
+    "modules-left": ["custom/menu", "hyprland/workspaces"],
+    "modules-center": ["mpd"],
+    "modules-right": ["tray", "idle_inhibitor", "pulseaudio", "backlight", "bluetooth", "network", "battery", "clock", "custom/power"],
 }

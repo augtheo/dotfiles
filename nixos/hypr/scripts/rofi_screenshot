@@ -16,6 +16,8 @@ option_2="󰋫 Capture Area"
 option_3=" Capture Window"
 option_4="󰔝 Capture in 3s"
 option_5="󰔜 Capture in 10s"
+option_6=" Record Screen"
+option_7="󰃽 Record Area"
 
 # Rofi CMD
 rofi_cmd() {
@@ -28,13 +30,15 @@ rofi_cmd() {
 
 # Pass variables to rofi dmenu
 run_rofi() {
-	echo -e "$option_1\n$option_2\n$option_3\n$option_4\n$option_5" | rofi_cmd
+	echo -e "$option_1\n$option_2\n$option_3\n$option_4\n$option_5\n$option_6\n$option_7" | rofi_cmd
 }
 
 # Screenshot
 time=`date +%Y-%m-%d-%H-%M-%S`
 screenshot_dir="/home/augtheo/pictures/Screenshots"
+recordings_dir="/home/augtheo/video/Captures"
 file="Screenshot_${time}_${geometry}.png"
+vfile="Capture_${time}_${geometry}.mkv"
 
 # Directory
 if [[ ! -d "$screenshot_dir" ]]; then
@@ -94,6 +98,14 @@ shotarea () {
 	notify_view
 }
 
+record() {
+  wf-recorder -f "${recordings_dir}/${vfile}"
+}
+
+recordarea() {
+  wf-recorder -g "$(slurp)" -f $vfile
+}
+
 # Actions
 chosen="$(run_rofi)"
 case ${chosen} in
@@ -111,6 +123,13 @@ case ${chosen} in
         ;;
     $option_5)
 		shot10
+        ;;
+    $option_6)
+    record
+        ;;
+
+    $option_7)
+    recordarea
         ;;
 esac
 

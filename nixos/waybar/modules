@@ -121,7 +121,7 @@
         "on-click": "mpc toggle",
         "on-click-middle": "mpc prev",
         "on-click-right": "mpc next",
-        "on-update": "",
+        //"on-update": "song-notify",
         "on-scroll-up": "mpc seek +00:00:01",
         "on-scroll-down": "mpc seek -00:00:01",
         "smooth-scrolling-threshold": 1,
@@ -173,7 +173,7 @@
              "activated": "",
              "deactivated": ""
          },
-         "timeout": 30
+         "timeout": 60
     },
 
 	// waybar-wlr-workspaces

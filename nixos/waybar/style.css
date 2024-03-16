@@ -17,9 +17,9 @@ window#waybar {
   transition-duration: .5s;
 }
 
-window#waybar.hidden {
-    opacity: 0.5;
-}
+/* window#waybar.hidden { */
+/*     opacity: 0.5; */
+/* } */
 
 /** ********** Backlight ********** **/
 #backlight {
