@@ -8,4 +8,4 @@ rofi \
 	-show drun \
 	-theme-str '#textbox-prompt-colon { str : " "; }' \
 	-theme-str '#entry { placeholder : "Run.. "; }' \
-	-theme ${RASI}
+	-theme "${RASI}"

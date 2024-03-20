@@ -4,26 +4,13 @@
   home.homeDirectory = "/home/augtheo";
   home.sessionVariables = { EDITOR = "nvim"; };
 
-  programs.librewolf = { enable = true; };
+  imports = [ ./shells/zsh.nix ./shells/bash.nix ];
+
   programs.firefox = { enable = true; };
-  programs.bash = {
+
+  programs.starship = {
     enable = true;
-    enableCompletion = true;
-    initExtra = ''
-      # FZF
-      if command -v fzf-share >/dev/null; then
-        source "$(fzf-share)/key-bindings.bash"
-        source "$(fzf-share)/completion.bash"
-      fi
-
-
-      export FZF_DEFAULT_OPTS=" \
-      --info=inline --border=sharp --margin=1 \
-      --color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8 \
-      --color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc \
-      --color=marker:#f5e0dc,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8 \
-      --preview-window=border-sharp"
-    '';
+    enableZshIntegration = true;
   };
 
   programs.tmux = {
@@ -32,29 +19,28 @@
       set -g status-position top
     '';
     terminal = "tmux-256color";
-    plugins = with pkgs; [ {
+    plugins = with pkgs; [{
       plugin = tmuxPlugins.catppuccin;
       extraConfig = ''
-      set -g @catppuccin_window_right_separator "█ "
-      set -g @catppuccin_window_number_position "right"
-      set -g @catppuccin_window_middle_separator " █"
+        set -g @catppuccin_window_right_separator "█ "
+        set -g @catppuccin_window_number_position "right"
+        set -g @catppuccin_window_middle_separator " █"
 
-      set -g @catppuccin_window_default_fill "number"
-      set -g @catppuccin_window_current_fill "number"
+        set -g @catppuccin_window_default_fill "number"
+        set -g @catppuccin_window_current_fill "number"
 
-      set -g @catppuccin_status_modules_right "application session user host date_time"
-      set -g @catppuccin_status_fill "all"
-      set -g @catppuccin_status_left_separator " "
-      set -g @catppuccin_status_right_separator " "
+        set -g @catppuccin_status_modules_right "application session user host date_time"
+        set -g @catppuccin_status_fill "all"
+        set -g @catppuccin_status_left_separator " "
+        set -g @catppuccin_status_right_separator " "
 
-      set -g @catppuccin_date_time_icon "null"
-      set -g @catppuccin_application_icon "null"
-      set -g @catppuccin_user_icon "null"
-      set -g @catppuccin_session_icon "null"
-      set -g @catppuccin_date_time_text "%Y-%m-%d %H:%M"
+        set -g @catppuccin_date_time_icon "null"
+        set -g @catppuccin_application_icon "null"
+        set -g @catppuccin_user_icon "null"
+        set -g @catppuccin_session_icon "null"
+        set -g @catppuccin_date_time_text "%Y-%m-%d %H:%M"
       '';
-      }
-    ];
+    }];
   };
 
   programs.thunderbird = {
@@ -68,7 +54,7 @@
   };
 
   home.packages = with pkgs; [
-    (import ./utils/song-notify.nix {inherit pkgs;})
+    (import ./utils/song-notify.nix { inherit pkgs; })
 
     emacs
     fzf

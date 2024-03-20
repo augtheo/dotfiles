@@ -1,26 +1,12 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
-
 { config, pkgs, ... }:
 
 {
-  imports = [ # Include the results of the hardware scan.
-    ./hardware-configuration.nix
-  ];
-
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  boot.initrd.luks.devices."luks-8958923d-cf24-4700-bca3-ecfd75fc6fd2".device =
-    "/dev/disk/by-uuid/8958923d-cf24-4700-bca3-ecfd75fc6fd2";
+  imports = [ ./hardware-configuration.nix ];
 
   #hardware configuration
   security.rtkit.enable = true;
-  hardware.bluetooth.enable = true; # enables support for Bluetooth
-  hardware.bluetooth.powerOnBoot =
-    true; # powers up the default Bluetooth controller on boot
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
 
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -36,7 +22,10 @@
   time.timeZone = "Asia/Kolkata";
 
   # Select internationalisation properties.
-  i18n.defaultLocale = "en_IN";
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+    supportedLocales = [ "en_US.UTF-8/UTF-8" ];
+  };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.augtheo = {
@@ -44,14 +33,18 @@
     description = "Augustine Theodore";
     extraGroups = [ "networkmanager" "wheel" "video" ];
     packages = with pkgs; [ ];
+    shell = pkgs.zsh;
   };
 
-  fonts.enableDefaultPackages = true;
-  fonts.packages = with pkgs;
-    [ (nerdfonts.override { fonts = [ "JetBrainsMono" ]; }) ];
+  fonts = {
+    enableDefaultPackages = true;
+    packages = with pkgs;
+      [ (nerdfonts.override { fonts = [ "JetBrainsMono" ]; }) ];
+  };
 
   programs.light.enable = true;
   programs.dconf.enable = true;
+  programs.zsh.enable = true;
 
   environment.systemPackages = with pkgs; [ ];
 
@@ -83,6 +76,7 @@
     };
   };
 
+  services.syncthing = { enable = true; };
 
   system.stateVersion = "23.11";
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
