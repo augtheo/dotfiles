@@ -35,16 +35,19 @@ run_rofi() {
 
 # Screenshot
 time=`date +%Y-%m-%d-%H-%M-%S`
-screenshot_dir="/home/augtheo/pictures/Screenshots"
-recordings_dir="/home/augtheo/video/Captures"
-file="Screenshot_${time}_${geometry}.png"
-vfile="Capture_${time}_${geometry}.mkv"
+screenshot_dir="$HOME/pictures/screenshots"
+recordings_dir="$HOME/video/captures"
+file="Screenshot_${time}.png"
+vfile="Capture_${time}.mkv"
 
-# Directory
+# Create directories if they don't exist
 if [[ ! -d "$screenshot_dir" ]]; then
 	mkdir -p "$screenshot_dir"
 fi
 
+if [[ ! -d "$recordings_dir" ]]; then
+	mkdir -p "$recordings_dir"
+fi
 # notify and view screenshot
 notify_view() {
 	notify_cmd_shot="notify-send -h string:x-canonical-private-synchronous:sys-notify-shot -u low "

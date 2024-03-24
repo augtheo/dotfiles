@@ -10,8 +10,11 @@
     kernelModules = [ "kvm-intel" ];
     extraModulePackages = [ ];
 
-    loader.systemd-boot.enable = true;
-    loader.efi.canTouchEfiVariables = true;
+    loader = {
+      efi.canTouchEfiVariables =  true;
+      systemd-boot.configurationLimit = 10;
+      systemd-boot.enable =  true;
+    };
 
     initrd.luks.devices = {
       "luks-50395bdb-22e7-4693-a592-3d18fa3734cc".device =
@@ -53,8 +56,26 @@
   hardware.cpu.intel.updateMicrocode =
     lib.mkDefault config.hardware.enableRedistributableFirmware;
 
-  hardware.opengl = {
-    enable = true;
-    extraPackages = with pkgs; [ intel-media-driver ];
+  hardware = {
+    opengl = {
+      enable = true;
+      extraPackages = with pkgs; [
+        intel-media-driver
+        vaapiVdpau
+        libvdpau-va-gl
+      ];
+    };
+
+    nvidia = {
+      modesetting.enable = true;
+      prime = {
+        offload = {
+          enable = true;
+          enableOffloadCmd = true;
+        };
+        intelBusId = "PCI:0:2:0";
+        nvidiaBusId = "PCI:1:0:0";
+      };
+    };
   };
 }
