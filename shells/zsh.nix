@@ -2,6 +2,7 @@
   programs.zsh = {
     enable = true;
     enableCompletion = true;
+    defaultKeymap = "emacs";
     initExtra = ''
       # FZF
       if command -v fzf-share >/dev/null; then

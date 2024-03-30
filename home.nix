@@ -50,7 +50,6 @@
     zip
     unzip
 
-
     xdg-utils
     zathura
 

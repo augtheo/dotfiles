@@ -11,9 +11,9 @@
     extraModulePackages = [ ];
 
     loader = {
-      efi.canTouchEfiVariables =  true;
+      efi.canTouchEfiVariables = true;
       systemd-boot.configurationLimit = 10;
-      systemd-boot.enable =  true;
+      systemd-boot.enable = true;
     };
 
     initrd.luks.devices = {
