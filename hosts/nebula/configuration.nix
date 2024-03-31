@@ -7,7 +7,7 @@
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
 
-  networking.hostName = "nixos";
+  networking.hostName = "nebula";
   networking.networkmanager.enable = true;
 
   time.timeZone = "Asia/Kolkata";
@@ -31,39 +31,43 @@
       [ (nerdfonts.override { fonts = [ "JetBrainsMono" ]; }) ];
   };
 
-  programs.light.enable = true;
-  programs.dconf.enable = true;
-  programs.zsh.enable = true;
-
-  environment.systemPackages = with pkgs; [ ];
-
-  services.auto-cpufreq.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
+  programs = {
+    light.enable = true;
+    dconf.enable = true;
+    zsh.enable = true;
   };
-  services.udisks2.enable = true;
 
-  services.xserver = {
-    videoDrivers = [ "nvidia" ];
-    xkb = {
-      layout = "us";
-      variant = "";
+  services = {
+    auto-cpufreq.enable = true;
+
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
     };
-  };
 
-  services.greetd = {
-    enable = true;
-    settings = {
-      default_session = {
-        command = "${pkgs.greetd.tuigreet}/bin/tuigreet --time --cmd Hyprland";
+    udisks2.enable = true;
+
+    xserver = {
+      videoDrivers = [ "nvidia" ];
+      xkb = {
+        layout = "us";
+        variant = "";
       };
     };
-  };
 
-  services.syncthing = { enable = true; };
+    greetd = {
+      enable = true;
+      settings = {
+        default_session = {
+          command = "${pkgs.greetd.tuigreet}/bin/tuigreet --time --cmd Hyprland";
+        };
+      };
+    };
+
+    syncthing = { enable = true; };
+  };
 
   system.stateVersion = "23.11";
   nix.settings.experimental-features = [ "nix-command" "flakes" ];

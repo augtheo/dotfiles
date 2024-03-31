@@ -7,21 +7,24 @@
   };
 
   imports = [
-    ./shells/zsh.nix
-    ./shells/bash.nix
-    (import ./shells/tmux.nix { inherit pkgs; })
+    ./programs/zsh.nix
+    ./programs/bash.nix
+    (import ./programs/tmux.nix { inherit pkgs; })
   ];
 
-  programs.firefox = { enable = true; };
+  programs = {
+    firefox = { enable = true; };
 
-  programs.starship = {
-    enable = true;
-    enableZshIntegration = true;
-  };
+    starship = {
+      enable = true;
+      enableZshIntegration = true;
+    };
 
-  programs.thunderbird = {
-    enable = true;
-    profiles = { augtheo = { isDefault = true; }; };
+    thunderbird = {
+      enable = true;
+      profiles = { augtheo = { isDefault = true; }; };
+    };
+
   };
 
   wayland.windowManager.hyprland = {
@@ -30,7 +33,7 @@
   };
 
   home.packages = with pkgs; [
-    (import ./utils/song-notify.nix { inherit pkgs; })
+    (import ./scripts/song-notify.nix { inherit pkgs; })
 
     emacs
     fzf
@@ -72,14 +75,14 @@
   ];
 
   home.file = {
-    ".config/hypr".source = ./hypr;
-    ".config/kitty".source = ./kitty;
-    ".config/lf".source = ./lf;
-    ".config/mako".source = ./mako;
-    ".config/ncmpcpp".source = ./ncmpcpp;
-    ".config/rofi".source = ./rofi;
-    ".config/waybar".source = ./waybar;
-    ".config/zathura".source = ./zathura;
+    ".config/hypr".source = ./.config/hypr;
+    ".config/kitty".source = ./.config/kitty;
+    ".config/lf".source = ./.config/lf;
+    ".config/mako".source = ./.config/mako;
+    ".config/ncmpcpp".source = ./.config/ncmpcpp;
+    ".config/rofi".source = ./.config/rofi;
+    ".config/waybar".source = ./.config/waybar;
+    ".config/zathura".source = ./.config/zathura;
   };
 
   gtk = {
@@ -95,26 +98,29 @@
     };
   };
 
-  services.emacs.enable = true;
+  services = {
 
-  services.mako = { enable = true; };
+    emacs.enable = true;
 
-  services.mpd = {
-    enable = true;
-    musicDirectory = "/home/augtheo/music";
-    extraConfig = ''
-      audio_output {
-        type "pipewire"
-        name "mpd PipeWire output"
-      }
-    '';
-  };
+    mako = { enable = true; };
 
-  services.gammastep = {
-    enable = true;
-    enableVerboseLogging = true;
-    dawnTime = "6:00-7:45";
-    duskTime = "18:35-20:15";
+    mpd = {
+      enable = true;
+      musicDirectory = "/home/augtheo/music";
+      extraConfig = ''
+        audio_output {
+          type "pipewire"
+          name "mpd PipeWire output"
+        }
+      '';
+    };
+
+    gammastep = {
+      enable = true;
+      enableVerboseLogging = true;
+      dawnTime = "6:00-7:45";
+      duskTime = "18:35-20:15";
+    };
   };
 
   xdg = {

@@ -14,10 +14,10 @@
       pkgs = nixpkgs.legacyPackages.x86_64-linux.pkgs;
     in {
       nixosConfigurations = {
-        nixos = nixpkgs.lib.nixosSystem {
+        nebula = nixpkgs.lib.nixosSystem {
           inherit system;
           modules = [
-          ./configuration.nix
+            ./hosts/nebula/configuration.nix
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
@@ -27,7 +27,13 @@
           ];
         };
       };
-      devShells.${system}.nix-devel =
-        pkgs.mkShell { buildInputs = with pkgs; [ nixfmt ]; };
+
+      devShells.${system}.nix-devel = pkgs.mkShell {
+        buildInputs = with pkgs; [
+          nil
+          nixfmt
+          nodePackages.vscode-json-languageserver
+        ];
+      };
     };
-  }
+}
