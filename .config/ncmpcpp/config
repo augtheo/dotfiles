@@ -1,6 +1,5 @@
 ### Script ###
-execute_on_song_change = find "$(dirname "$HOME/music/$(mpc current --format '%file%')")" -maxdepth 1 -regex ".*\.\(jpg\|gif\|png\|jpeg\)" | head -n 1 | xargs -I {} notify-send -i {} "Now Playing" "$(mpc --format '%title% \n%artist% - %album%' current)"
-
+execute_on_song_change = song-notify
 
 ### Behaviour ###
 message_delay_time 				            = 1

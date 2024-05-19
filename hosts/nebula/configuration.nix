@@ -20,7 +20,7 @@
   users.users.augtheo = {
     isNormalUser = true;
     description = "Augustine Theodore";
-    extraGroups = [ "networkmanager" "wheel" "video" ];
+    extraGroups = [ "networkmanager" "wheel" "video" "docker"];
     packages = with pkgs; [ ];
     shell = pkgs.zsh;
   };
@@ -35,6 +35,10 @@
     light.enable = true;
     dconf.enable = true;
     zsh.enable = true;
+  };
+
+  environment.variables = {
+    NIXOS_OZONE_WL = "1";
   };
 
   services = {
@@ -61,13 +65,17 @@
       enable = true;
       settings = {
         default_session = {
-          command = "${pkgs.greetd.tuigreet}/bin/tuigreet --time --cmd Hyprland";
+          command =
+            "${pkgs.greetd.tuigreet}/bin/tuigreet --time --cmd Hyprland";
         };
       };
     };
 
     syncthing = { enable = true; };
   };
+
+
+  virtualisation.docker.enable = true;
 
   system.stateVersion = "23.11";
   nix.settings.experimental-features = [ "nix-command" "flakes" ];

@@ -13,8 +13,8 @@ option_4="󰏦 Hibernate"
 option_5="󰜉 Reboot"
 option_6="󰐥 Shutdown"
 
-yes=''
-no='󰜺'
+yes=' '
+no='󰜺 '
 
 # Rofi CMD
 rofi_cmd() {

@@ -3,14 +3,16 @@
     stateVersion = "23.11";
     username = "augtheo";
     homeDirectory = "/home/augtheo";
-    sessionVariables = { EDITOR = "nvim"; };
+    sessionVariables = {
+      EDITOR = "nvim";
+    };
   };
 
   imports = [
-    ./programs/zsh.nix
-    ./programs/bash.nix
-    (import ./programs/tmux.nix { inherit pkgs; })
+    ../../programs/zsh.nix
+    (import ../../programs/tmux.nix { inherit pkgs; })
   ];
+
 
   programs = {
     firefox = { enable = true; };
@@ -33,7 +35,9 @@
   };
 
   home.packages = with pkgs; [
-    (import ./scripts/song-notify.nix { inherit pkgs; })
+    (import ../../scripts/song-notify.nix { inherit pkgs; })
+    (import ../../scripts/vidthumb.nix { inherit pkgs; })
+    (import ../../scripts/fmpc.nix { inherit pkgs; })
 
     emacs
     fzf
@@ -46,9 +50,13 @@
     mpc-cli
     mpv
     ncmpcpp
+    chromium
     neovim
     pistol
     pulsemixer
+
+    ffmpeg
+    ffmpegthumbnailer
 
     zip
     unzip
@@ -72,17 +80,25 @@
     #shell utils
     ripgrep
     fd
+
+    irssi
+
+    doctl
+    awscli2
+    protonvpn-cli
+    signal-desktop
+
   ];
 
   home.file = {
-    ".config/hypr".source = ./.config/hypr;
-    ".config/kitty".source = ./.config/kitty;
-    ".config/lf".source = ./.config/lf;
-    ".config/mako".source = ./.config/mako;
-    ".config/ncmpcpp".source = ./.config/ncmpcpp;
-    ".config/rofi".source = ./.config/rofi;
-    ".config/waybar".source = ./.config/waybar;
-    ".config/zathura".source = ./.config/zathura;
+    ".config/hypr".source = ../../.config/hypr;
+    ".config/kitty".source = ../../.config/kitty;
+    ".config/lf".source = ../../.config/lf;
+    ".config/mako".source = ../../.config/mako;
+    ".config/ncmpcpp".source = ../../.config/ncmpcpp;
+    ".config/rofi".source = ../../.config/rofi;
+    ".config/waybar".source = ../../.config/waybar;
+    ".config/zathura".source = ../../.config/zathura;
   };
 
   gtk = {
