@@ -6,6 +6,9 @@
     syntaxHighlighting.enable = true;
     defaultKeymap = "emacs";
     initExtra = ''
+      # set current working directory as title
+      precmd () {print -Pn "\e]0;%~\a"}
+
       # FZF
       if command -v fzf-share >/dev/null; then
         source "$(fzf-share)/key-bindings.zsh"

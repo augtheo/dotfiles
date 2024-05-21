@@ -8,15 +8,23 @@ To have a pleasant experience while editing the nix files run the following to h
 nix develop -c zsh
 ```
 
-I host my personal website and some selfhosted services on digitalocean droplets. Currently digitalocean doesn't support NixOs as a native image. So we have no way but to build a custom image and use it in our droplet. 
+
+## droplets
+I host my personal website and some selfhosted services on digitalocean droplets. Currently digitalocean doesn't support NixOs as a native image option. So we have no way but to build a custom image and use it in our droplet. 
 
 To build a qcow2 file for uploading to digitalocean, build the image with :
 
 ```bash
-nix build .#digitalocean_whirlpool
+nix build .#nixosConfigurations.whirlpool.config.formats.do
 ```
 
-# TODO: 
+To remotely update the configuration
+
+```bash
+nixos-rebuild switch --flake .#whirlpool --target-host root@$(doctl compute droplet list | awk '$2 == "whirlpool" {print $3}')
+```
+
+## TODO: 
  - [ ] Fix unicode in emacs gui
  - [ ] Create a devshell repository for my commonly used dev environments
  - [ ] Use nix secrets management

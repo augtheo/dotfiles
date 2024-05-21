@@ -17,6 +17,11 @@
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.x86_64-linux.pkgs;
     in {
+      nixosModules.whirlpool = { config, ... }: {
+        imports = [ nixos-generators.nixosModules.all-formats ];
+        nixpkgs.hostPlatform = system;
+      };
+
       nixosConfigurations = {
         nebula = nixpkgs.lib.nixosSystem {
           inherit system;
@@ -34,7 +39,9 @@
         whirlpool = nixpkgs.lib.nixosSystem {
           inherit system;
           modules = [
+            self.nixosModules.whirlpool
             ./hosts/whirlpool/configuration.nix
+            "${nixpkgs}/nixos/modules/virtualisation/digital-ocean-config.nix"
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
@@ -43,20 +50,6 @@
             }
           ];
         };
-      };
-
-      digitalocean_whirlpool = nixos-generators.nixosGenerate {
-        inherit system;
-        format = "do";
-        modules = [
-          ./hosts/whirlpool/configuration.nix
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.users.augtheo = import ./hosts/whirlpool/home.nix;
-          }
-        ];
       };
 
       devShells.${system}.default = pkgs.mkShell {

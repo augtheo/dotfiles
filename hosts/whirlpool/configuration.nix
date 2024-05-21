@@ -1,9 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  imports = [ "${pkgs}/nixos/modules/virtualisation/digital-ocean-image.nix" ];
-
-  virtualisation.digitalOceanImage.compressionMethod = "bzip2";
 
   networking.hostName = "whirlpool";
   networking.firewall.enable = true;

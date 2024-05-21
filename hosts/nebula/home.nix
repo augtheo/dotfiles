@@ -3,9 +3,7 @@
     stateVersion = "23.11";
     username = "augtheo";
     homeDirectory = "/home/augtheo";
-    sessionVariables = {
-      EDITOR = "nvim";
-    };
+    sessionVariables = { EDITOR = "nvim"; };
   };
 
   imports = [
@@ -13,9 +11,18 @@
     (import ../../programs/tmux.nix { inherit pkgs; })
   ];
 
-
   programs = {
     firefox = { enable = true; };
+    # TODO: include btop in other hosts
+    btop = {
+      enable = true;
+      settings = {
+        color_theme = "TTY";
+        theme_background = false;
+        rounded_corners = false;
+        vim_keys = true;
+      };
+    };
 
     starship = {
       enable = true;
