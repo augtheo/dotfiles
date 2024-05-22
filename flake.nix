@@ -16,40 +16,34 @@
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.x86_64-linux.pkgs;
-    in {
-      nixosModules.whirlpool = { config, ... }: {
-        imports = [ nixos-generators.nixosModules.all-formats ];
-        nixpkgs.hostPlatform = system;
+      homeConfig = hostname: {
+        home-manager.useGlobalPkgs = true;
+        home-manager.useUserPackages = true;
+        home-manager.users.augtheo = import ./hosts/${hostname}/home.nix;
       };
+      getModules = hostname: [
+        ./hosts/${hostname}/configuration.nix
+        home-manager.nixosModules.home-manager
+        (homeConfig hostname)
+      ];
+      createNixosConfig = hostname: modules:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          modules = (getModules hostname) ++ modules;
+        };
+    in {
 
       nixosConfigurations = {
-        nebula = nixpkgs.lib.nixosSystem {
-          inherit system;
-          modules = [
-            ./hosts/nebula/configuration.nix
-            home-manager.nixosModules.home-manager
-            {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.users.augtheo = import ./hosts/nebula/home.nix;
-            }
-          ];
-        };
+        nebula = createNixosConfig "nebula" [ ];
+        whirlpool = createNixosConfig "whirlpool" [
+          "${nixpkgs}/nixos/modules/virtualisation/digital-ocean-config.nix"
+        ];
+      };
 
-        whirlpool = nixpkgs.lib.nixosSystem {
-          inherit system;
-          modules = [
-            self.nixosModules.whirlpool
-            ./hosts/whirlpool/configuration.nix
-            "${nixpkgs}/nixos/modules/virtualisation/digital-ocean-config.nix"
-            home-manager.nixosModules.home-manager
-            {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.users.augtheo = import ./hosts/whirlpool/home.nix;
-            }
-          ];
-        };
+      whirlpool_do = nixos-generators.nixosGenerate {
+        inherit system;
+        format = "do";
+        modules = getModules "whirlpool";
       };
 
       devShells.${system}.default = pkgs.mkShell {

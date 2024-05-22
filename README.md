@@ -15,7 +15,7 @@ I host my personal website and some selfhosted services on digitalocean droplets
 To build a qcow2 file for uploading to digitalocean, build the image with :
 
 ```bash
-nix build .#nixosConfigurations.whirlpool.config.formats.do
+nix build .#whirlpool_do
 ```
 
 To remotely update the configuration
