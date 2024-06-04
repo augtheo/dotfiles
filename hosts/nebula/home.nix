@@ -56,7 +56,7 @@
     mosh
     mpc-cli
     mpv
-    ncmpcpp
+    (ncmpcpp.override { visualizerSupport = true; })
     chromium
     neovim
     pistol
@@ -131,9 +131,18 @@
       enable = true;
       musicDirectory = "/home/augtheo/music";
       extraConfig = ''
+        
         audio_output {
           type "pipewire"
-          name "mpd PipeWire output"
+          name "mpd_pipewire"
+        }
+
+        # Enable generation of FFT data
+        audio_output {
+            type                "fifo"
+            name                "mpd_fifo"
+            path                "/tmp/mpd.fifo"
+            format              "44100:16:2"
         }
       '';
     };

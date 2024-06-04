@@ -8,7 +8,9 @@ pkgs.writeShellScriptBin "vidthumb" ''
   index="$cache/index.json"
   movie="$(realpath "$1")"
 
-  mkdir -p "$cache"
+  if [[ ! -d "$cache" ]]; then
+    mkdir -p "$cache"
+  fi
 
   if [ -f "$index" ]; then
   	thumbnail="$(jq -r ". \"$movie\"" <"$index")"

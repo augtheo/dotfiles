@@ -10,11 +10,11 @@ playlist_disable_highlight_delay      = 2
 allow_for_physical_item_deletion      = "no"
 
 ### Visualizer ###
-visualizer_data_source                = /tmp/mpd.fifo
-visualizer_output_name                = "mpd_visualizer"
+visualizer_data_source                = "/tmp/mpd.fifo"
+visualizer_output_name                = "mpd_fifo"
 visualizer_in_stereo                  = "yes"
 visualizer_look 	                    = ●●
-visualizer_type 	                    = "ellipse"
+visualizer_type 	                    = "spectrum"
 
 ### Appearance ###
 playlist_display_mode                 = "columns"

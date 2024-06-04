@@ -21,7 +21,7 @@ DIR="$HOME/.config"
 RASI="$DIR/rofi/picker.rasi"
 
 # Constants
-divider="――――――――――――――――――――――――――――――――――――――――――――――――――――"
+divider="――――――――――――――――――――――――――――――――"
 goback="Back"
 
 # Checks if bluetooth controller is powered on
@@ -311,7 +311,7 @@ show_menu() {
 rofi_cmd() {
 	rofi -dmenu \
     -theme-str '#textbox-prompt-colon { str : ""; }'  \
-		-mesg "$mesg" \
+		-mesg "Help" \
 		-theme ${RASI} \
     -p "$1"
 }

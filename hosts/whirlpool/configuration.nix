@@ -1,6 +1,12 @@
 { config, pkgs, ... }:
-
-{
+let
+  slinkSrc = pkgs.fetchgit {
+    url = "https://github.com/augtheo/slink";
+    sha256 = ''
+      sha256-d8uKfrH66K8pzwMfOSgK5s+uYPaBi4Hncv4i2eqPFHE=
+    '';
+  };
+in {
 
   networking.hostName = "whirlpool";
   networking.firewall.enable = true;
@@ -26,6 +32,40 @@
   programs = {
     zsh.enable = true;
     mosh.enable = true;
+  };
+
+  services.nginx = {
+    enable = true;
+    recommendedGzipSettings = true;
+    recommendedOptimisation = true;
+    recommendedProxySettings = true;
+    recommendedTlsSettings = true;
+    virtualHosts."slnk.lol" = {
+      forceSSL = true;
+      enableACME = true;
+      locations = {
+        "/" = { return = "301 /app"; };
+        "/app".proxyPass = "http://localhost:5000";
+        "/".proxyPass = "http://localhost:8060";
+      };
+    };
+  };
+
+  security.acme = {
+    acceptTerms = true;
+    defaults.email = "mail+slink@augtheo.com";
+  };
+
+  systemd.services.slink = {
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.docker-compose}/bin/docker-compose up -d";
+      ExecStop = "${pkgs.docker-compose}/bin/docker-compose down";
+      WorkingDirectory = slinkSrc;
+      Restart = "always";
+      RemainAfterExit = true;
+    };
   };
 
   virtualisation.docker.enable = true;

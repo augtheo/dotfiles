@@ -2,7 +2,7 @@
 
 Files that declare my computing environments.
 
-To have a pleasant experience while editing the nix files run the following to have the nix formatter and lsp available in your path.
+To have a pleasant experience while editing the Nix files, run the following command to have the Nix formatter and LSP available in your path:
 
 ```bash
 nix develop -c zsh
@@ -10,9 +10,9 @@ nix develop -c zsh
 
 
 ## droplets
-I host my personal website and some selfhosted services on digitalocean droplets. Currently digitalocean doesn't support NixOs as a native image option. So we have no way but to build a custom image and use it in our droplet. 
+I host my personal website and some self-hosted services on DigitalOcean droplets. Currently, DigitalOcean doesn't support NixOS as a native image option, so we have no choice but to build a custom image and use it in our droplet.
 
-To build a qcow2 file for uploading to digitalocean, build the image with :
+To build a qcow2 file for uploading to DigitalOcean, build the image with:
 
 ```bash
 nix build .#whirlpool_do

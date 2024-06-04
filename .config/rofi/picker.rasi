@@ -63,7 +63,6 @@ prompt {
 textbox-prompt-colon {
     enabled:                     true;
     expand:                      false;
-    str:                         "";
     padding:                     8px 11px;
     background-color:            var(urgent);
     text-color:                  @background;

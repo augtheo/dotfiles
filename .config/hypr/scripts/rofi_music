@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+DIR="$HOME/.config"
+RASI="$DIR/rofi/searcher.rasi"
+
+song_position=$(mpc -f "%position%) %artist% - %title%" playlist | \
+  rofi -dmenu -i "$1" -theme "$RASI" | \
+  sed -n 's/^\([0-9]\+\)).*/\1/p') || return 1
+[ -n "$song_position" ] && mpc -q play $song_position
