@@ -1,8 +1,10 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, ... }:
+let inherit (import ../../system/options.nix) stateVersion userName;
+in {
   home = {
-    stateVersion = "23.11";
-    username = "augtheo";
-    homeDirectory = "/home/augtheo";
+    stateVersion = "${stateVersion}";
+    username = "${userName}";
+    homeDirectory = "/home/${userName}";
     sessionVariables = { EDITOR = "nvim"; };
   };
 
@@ -31,14 +33,13 @@
 
     thunderbird = {
       enable = true;
-      profiles = { augtheo = { isDefault = true; }; };
+      profiles = { "${userName}" = { isDefault = true; }; };
     };
 
   };
 
   wayland.windowManager.hyprland = {
     enable = true;
-    systemd.enable = true;
   };
 
   home.packages = with pkgs; [
@@ -129,9 +130,9 @@
 
     mpd = {
       enable = true;
-      musicDirectory = "/home/augtheo/music";
+      musicDirectory = "/home/${userName}/music";
       extraConfig = ''
-        
+
         audio_output {
           type "pipewire"
           name "mpd_pipewire"
@@ -169,10 +170,10 @@
       };
     };
 
-    portal = {
-      enable = true;
-      extraPortals = [ pkgs.xdg-desktop-portal-hyprland ];
-    };
+    # portal = {
+    #   enable = true;
+    #   configPackages = [ pkgs.xdg-desktop-portal-hyprland ];
+    # };
 
     configFile = {
       "gtk-4.0/assets".source =

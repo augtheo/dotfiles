@@ -1,6 +1,6 @@
 { config, pkgs, ... }:
-
-{
+let inherit (import ../../system/options.nix) stateVersion;
+in {
   imports = [ ./hardware-configuration.nix ];
 
   security.rtkit.enable = true;
@@ -20,8 +20,7 @@
   users.users.augtheo = {
     isNormalUser = true;
     description = "Augustine Theodore";
-    extraGroups = [ "networkmanager" "wheel" "video" "docker"];
-    packages = with pkgs; [ ];
+    extraGroups = [ "networkmanager" "wheel" "video" "docker" ];
     shell = pkgs.zsh;
   };
 
@@ -37,9 +36,7 @@
     zsh.enable = true;
   };
 
-  environment.variables = {
-    NIXOS_OZONE_WL = "1";
-  };
+  environment.variables = { NIXOS_OZONE_WL = "1"; };
 
   services = {
     auto-cpufreq.enable = true;
@@ -74,10 +71,9 @@
     syncthing = { enable = true; };
   };
 
-
   virtualisation.docker.enable = true;
 
-  system.stateVersion = "23.11";
+  system.stateVersion = "${stateVersion}";
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.gc = {
     automatic = true;
@@ -86,7 +82,5 @@
   };
 
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.permittedInsecurePackages =
-    [ "freeimage-unstable-2021-11-01" ];
 
 }

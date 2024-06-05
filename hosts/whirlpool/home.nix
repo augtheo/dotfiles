@@ -1,6 +1,8 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, ... }:
+let inherit (import ../../system/options.nix) stateVersion userName;
+in {
   home = {
-    stateVersion = "23.11";
+    stateVersion = "${stateVersion}";
     username = "augtheo";
     homeDirectory = "/home/augtheo";
     sessionVariables = { EDITOR = "nvim"; };
