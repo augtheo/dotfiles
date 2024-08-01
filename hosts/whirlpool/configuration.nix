@@ -2,9 +2,7 @@
 let
   slinkSrc = pkgs.fetchgit {
     url = "https://github.com/augtheo/slink";
-    sha256 = ''
-      sha256-d8uKfrH66K8pzwMfOSgK5s+uYPaBi4Hncv4i2eqPFHE=
-    '';
+    sha256 = "sha256-5KYWX14NJJ9HjLi0WyPcTJDQGYvO4VgvveydNQ/THhg=";
   };
 in {
 
@@ -44,8 +42,8 @@ in {
       forceSSL = true;
       enableACME = true;
       locations = {
-        "/" = { return = "301 /app"; };
-        "/app".proxyPass = "http://localhost:5000";
+        "=/" = { return = "301 /app"; };
+        "/app/".proxyPass = "http://localhost:5000";
         "/".proxyPass = "http://localhost:8060";
       };
     };
@@ -53,14 +51,16 @@ in {
 
   security.acme = {
     acceptTerms = true;
-    defaults.email = "mail+slink@augtheo.com";
+    defaults.email = "mail+acme@augtheo.com";
   };
 
+  # TODO: Previous instance of service needs to be killed if using the same port
   systemd.services.slink = {
     wantedBy = [ "multi-user.target" ];
     after = [ "network.target" ];
     serviceConfig = {
-      ExecStart = "${pkgs.docker-compose}/bin/docker-compose up -d";
+      Environment = ["VITE_CLERK_PUBLISHABLE_KEY="];
+      ExecStart = "${pkgs.docker-compose}/bin/docker-compose -p slink up --build -d ";
       ExecStop = "${pkgs.docker-compose}/bin/docker-compose down";
       WorkingDirectory = slinkSrc;
       Restart = "always";
@@ -70,7 +70,7 @@ in {
 
   virtualisation.docker.enable = true;
 
-  system.stateVersion = "24.05";
+  system.stateVersion = "23.11";
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
 }

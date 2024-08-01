@@ -30,3 +30,6 @@ nixos-rebuild switch --flake .#whirlpool --target-host root@$(doctl compute drop
  - [ ] Use nix secrets management
  - [ ] Use separate SSH keys for connecting to different machines [SSH client sends all your public keys to a remote server by default](https://github.com/FiloSottile/whoami.filippo.io?tab=readme-ov-file#how-do-i-stop-it)
 
+
+## Known Issues:
+ - [ ] Need to update hyprpaper (0.6.0 -> 0.7.0) as the socket location has moved

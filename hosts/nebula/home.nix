@@ -11,6 +11,9 @@ in {
   imports = [
     ../../programs/zsh.nix
     (import ../../programs/tmux.nix { inherit pkgs; })
+    ../../programs/kitty.nix
+    ../../programs/mako.nix
+    ../../programs/waybar.nix
   ];
 
   programs = {
@@ -40,25 +43,26 @@ in {
 
   wayland.windowManager.hyprland = {
     enable = true;
+    systemd.variables = [ "--all" ];
   };
 
   home.packages = with pkgs; [
     (import ../../scripts/song-notify.nix { inherit pkgs; })
     (import ../../scripts/vidthumb.nix { inherit pkgs; })
     (import ../../scripts/fmpc.nix { inherit pkgs; })
+    (import ../../scripts/rofi.nix { inherit pkgs; })
 
     emacs
     fzf
     git
     jq
-    kitty
     lf
+    ranger
     libnotify
     mosh
     mpc-cli
     mpv
     (ncmpcpp.override { visualizerSupport = true; })
-    chromium
     neovim
     pistol
     pulsemixer
@@ -89,6 +93,8 @@ in {
     ripgrep
     fd
 
+    rclone
+
     irssi
 
     doctl
@@ -100,13 +106,17 @@ in {
 
   home.file = {
     ".config/hypr".source = ../../.config/hypr;
-    ".config/kitty".source = ../../.config/kitty;
     ".config/lf".source = ../../.config/lf;
-    ".config/mako".source = ../../.config/mako;
     ".config/ncmpcpp".source = ../../.config/ncmpcpp;
     ".config/rofi".source = ../../.config/rofi;
-    ".config/waybar".source = ../../.config/waybar;
-    ".config/zathura".source = ../../.config/zathura;
+  };
+
+  home.pointerCursor = {
+    gtk.enable = true;
+    # x11.enable = true;
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Classic";
+    size = 16;
   };
 
   gtk = {
@@ -125,8 +135,6 @@ in {
   services = {
 
     emacs.enable = true;
-
-    mako = { enable = true; };
 
     mpd = {
       enable = true;

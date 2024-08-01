@@ -2,7 +2,9 @@
   description = "An attempt at declaring my computing requirements";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-24.05";
+
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    # nixpkgs.url = "github:nixos/nixpkgs/nixos-24.05";
     home-manager = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/home-manager";
@@ -49,7 +51,7 @@
       devShells.${system}.default = pkgs.mkShell {
         buildInputs = with pkgs; [
           nil
-          nixfmt
+          nixfmt-classic
           vscode-langservers-extracted
           nodePackages.bash-language-server
         ];

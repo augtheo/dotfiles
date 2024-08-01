@@ -5,6 +5,16 @@
     extraConfig = ''
       set -g status-position top
 
+
+      # open in current path by default
+      unbind '"'
+      unbind '%'
+
+      bind  c  new-window      -c "#{pane_current_path}"
+      bind  s  split-window -h -c "#{pane_current_path}"
+      bind  v  split-window -v -c "#{pane_current_path}"
+
+
       # pane navigation
       bind -r h select-pane -L  # move left
       bind -r j select-pane -D  # move down
@@ -24,13 +34,14 @@
         set -g @catppuccin_window_default_fill "number"
         set -g @catppuccin_window_current_fill "number"
 
-        set -g @catppuccin_status_modules_right "application session user host date_time"
+        set -g @catppuccin_status_modules_right "application session host"
         set -g @catppuccin_status_fill "all"
         set -g @catppuccin_status_left_separator "null"
         set -g @catppuccin_status_right_separator " "
 
         set -g @catppuccin_date_time_icon "null"
         set -g @catppuccin_application_icon "null"
+        set -g @catppuccin_host_icon "null"
         set -g @catppuccin_user_icon "null"
         set -g @catppuccin_session_icon "null"
         set -g @catppuccin_date_time_text "%Y-%m-%d %H:%M"
