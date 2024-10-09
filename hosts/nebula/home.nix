@@ -9,30 +9,29 @@ in {
   };
 
   imports = [
-    ../../programs/zsh.nix
-    (import ../../programs/tmux.nix { inherit pkgs; })
+    ../../programs/btop.nix
     ../../programs/kitty.nix
-    ../../programs/mako.nix
-    ../../programs/waybar.nix
+    ../../services/mako.nix
+    ../../programs/starship.nix
+    ../../programs/tmux.nix
+    ../../programs/zathura.nix
+    ../../programs/zsh.nix
+    ../../programs/ncmpcpp.nix
+    ../../programs/mpv.nix
+
+    ../../programs/spicetify.nix
+    ../../programs/browsers.nix
+
+    ../../programs/wayland/waybar.nix
+    ../../programs/wayland/hyprland.nix
+    ../../programs/wayland/hyprpaper.nix
+    ../../programs/wayland/hypridle.nix
+    ../../programs/wayland/hyprlock.nix
   ];
 
   programs = {
-    firefox = { enable = true; };
+    bat = { enable = true; };
     # TODO: include btop in other hosts
-    btop = {
-      enable = true;
-      settings = {
-        color_theme = "TTY";
-        theme_background = false;
-        rounded_corners = false;
-        vim_keys = true;
-      };
-    };
-
-    starship = {
-      enable = true;
-      enableZshIntegration = true;
-    };
 
     thunderbird = {
       enable = true;
@@ -41,79 +40,75 @@ in {
 
   };
 
-  wayland.windowManager.hyprland = {
-    enable = true;
-    systemd.variables = [ "--all" ];
-  };
+  home.packages = with pkgs;
+    (import ../../scripts/rofi.nix { inherit pkgs; }) ++ [
+      (import ../../scripts/song-notify.nix { inherit pkgs; })
+      (import ../../scripts/album_renderer.nix { inherit pkgs; })
+      (import ../../scripts/vidthumb.nix { inherit pkgs; })
+      (import ../../scripts/fmpc.nix { inherit pkgs; })
 
-  home.packages = with pkgs; [
-    (import ../../scripts/song-notify.nix { inherit pkgs; })
-    (import ../../scripts/vidthumb.nix { inherit pkgs; })
-    (import ../../scripts/fmpc.nix { inherit pkgs; })
-    (import ../../scripts/rofi.nix { inherit pkgs; })
+      emacs
+      fzf
+      git
+      jq
+      ranger
+      libnotify
+      mosh
+      mpc-cli
+      neovim
+      pistol
+      pulsemixer
 
-    emacs
-    fzf
-    git
-    jq
-    lf
-    ranger
-    libnotify
-    mosh
-    mpc-cli
-    mpv
-    (ncmpcpp.override { visualizerSupport = true; })
-    neovim
-    pistol
-    pulsemixer
+      ffmpeg
+      ffmpegthumbnailer
 
-    ffmpeg
-    ffmpegthumbnailer
+      zip
+      unzip
 
-    zip
-    unzip
+      xdg-utils
+      # zathura
 
-    xdg-utils
-    zathura
+      #wayland
+      cliphist
+      grim
+      # hypridle
+      # hyprlock
+      # hyprpaper
+      imv
+      rofi-wayland
+      slurp
+      waybar
+      wf-recorder
+      wl-clipboard
 
-    #wayland
-    cliphist
-    grim
-    hypridle
-    hyprlock
-    hyprpaper
-    imv
-    rofi-wayland
-    slurp
-    waybar
-    wf-recorder
-    wl-clipboard
+      chromium
 
-    #shell utils
-    ripgrep
-    fd
+      #shell utils
+      ripgrep
+      fd
 
-    rclone
+      rclone
 
-    irssi
+      irssi
 
-    doctl
-    awscli2
-    protonvpn-cli
-    signal-desktop
+      doctl
+      awscli2
+      protonvpn-cli_2
+      signal-desktop
 
-  ];
+      # system wide language servers
+      nixfmt-classic
+
+      vesktop
+    ];
 
   home.file = {
-    ".config/hypr".source = ../../.config/hypr;
-    ".config/lf".source = ../../.config/lf;
-    ".config/ncmpcpp".source = ../../.config/ncmpcpp;
+    # ".config/ncmpcpp".source = ../../.config/ncmpcpp;
     ".config/rofi".source = ../../.config/rofi;
   };
 
   home.pointerCursor = {
     gtk.enable = true;
-    # x11.enable = true;
     package = pkgs.bibata-cursors;
     name = "Bibata-Modern-Classic";
     size = 16;
@@ -156,11 +151,17 @@ in {
       '';
     };
 
+    # mpd-mpris = {
+    #   enable = true;
+    #   mpd.useLocal = true; # TODO: configure another mpris instance for remote mpd servers. 
+    # };                     # BUG: Figure out why mpd stops
     gammastep = {
       enable = true;
+      tray = true;
       enableVerboseLogging = true;
       dawnTime = "6:00-7:45";
       duskTime = "18:35-20:15";
+      settings.general.adjustment-method = "wayland";
     };
   };
 
@@ -170,7 +171,7 @@ in {
       firefox-private = {
         name = "Firefox Private";
         genericName = "Private Web Browser";
-        exec = "firefox %U --private-window";
+        exec = "firefox --private-window %u";
         terminal = false;
         icon = "firefox";
         categories = [ "Application" "Network" "WebBrowser" ];
@@ -178,10 +179,16 @@ in {
       };
     };
 
-    # portal = {
-    #   enable = true;
-    #   configPackages = [ pkgs.xdg-desktop-portal-hyprland ];
-    # };
+    portal = {
+      enable = true;
+      xdgOpenUsePortal = true;
+      config = {
+        common.default = [ "gtk" ];
+        hyprland.default = [ "gtk" "hyprland" ];
+      };
+
+      extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    };
 
     configFile = {
       "gtk-4.0/assets".source =

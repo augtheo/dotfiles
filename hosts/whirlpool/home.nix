@@ -9,17 +9,10 @@ in {
   };
 
   imports = [
+    ../../programs/starship.nix
+    ../../programs/tmux.nix
     ../../programs/zsh.nix
-    (import ../../programs/tmux.nix { inherit pkgs; })
   ];
-
-  programs = {
-    starship = {
-      enable = true;
-      enableZshIntegration = true;
-    };
-
-  };
 
   home.packages = with pkgs; [
 

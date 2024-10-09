@@ -1,11 +1,11 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   programs.zathura = {
     enable = true;
     options = {
       recolor-lightcolor = "rgba(0,0,0,0)";
       default-bg = "rgba(0,0,0,0.7)";
 
-      font = "Inter 12";
+      font = "JetBrains Mono Nerd Font 12";
       selection-notification = true;
 
       selection-clipboard = "clipboard";
@@ -22,12 +22,14 @@
 
   xdg.configFile = {
     "zathura/catppuccin-latte".source = pkgs.fetchurl {
-      url = "https://raw.githubusercontent.com/catppuccin/zathura/main/src/catppuccin-latte";
-      hash = "sha256-nb0ZiHJ9zwlmpN/iHKm3/eRmx4se1om3qCVrfge8B8c=";
+      url =
+        "https://raw.githubusercontent.com/catppuccin/zathura/main/src/catppuccin-latte";
+      hash = "sha256-h1USn+8HvCJuVlpeVQyzSniv56R/QgWyhhRjNm9bCfY=";
     };
     "zathura/catppuccin-mocha".source = pkgs.fetchurl {
-      url = "https://raw.githubusercontent.com/catppuccin/zathura/main/src/catppuccin-mocha";
-      hash = "sha256-/HXecio3My2eXTpY7JoYiN9mnXsps4PAThDPs4OCsAk=";
+      url =
+        "https://raw.githubusercontent.com/catppuccin/zathura/main/src/catppuccin-mocha";
+      hash = "sha256-POxMpm77Pd0qywy/jYzZBXF/uAKHSQ0hwtXD4wl8S2Q=";
     };
   };
 }

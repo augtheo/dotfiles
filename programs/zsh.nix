@@ -5,7 +5,22 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     defaultKeymap = "emacs";
+    history = {
+      ignoreAllDups = true;
+      save = 100000;
+      size = 100000;
+    };
+    shellAliases = {
+      cat = "bat";
+      ta = "tmux attach -t";
+      tl = "tmux list-sessions";
+      ts = "tmux new-session -s";
+      tt = "tmux a -t $(tmux list-sessions -F '#S' | fzf --height 10%)";
+    };
     initExtra = ''
+      # move forward and backward by smaller jumps
+      export WORDCHARS='''
+
       # set current working directory as title
       precmd () {print -Pn "\e]0;%~\a"}
 

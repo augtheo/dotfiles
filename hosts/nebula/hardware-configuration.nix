@@ -26,6 +26,14 @@
       "luks-8958923d-cf24-4700-bca3-ecfd75fc6fd2".device =
         "/dev/disk/by-uuid/8958923d-cf24-4700-bca3-ecfd75fc6fd2";
     };
+    plymouth = {
+      enable = true;
+      font =
+        "${pkgs.jetbrains-mono}/share/fonts/truetype/JetBrainsMono-Regular.ttf";
+      themePackages = [ pkgs.catppuccin-plymouth ];
+      theme = "catppuccin-macchiato";
+
+    };
   };
 
   fileSystems = {
@@ -57,7 +65,7 @@
     lib.mkDefault config.hardware.enableRedistributableFirmware;
 
   hardware = {
-    opengl = {
+    graphics = {
       enable = true;
       extraPackages = with pkgs; [
         intel-media-driver
@@ -67,6 +75,7 @@
     };
 
     nvidia = {
+      open = false;
       modesetting.enable = true;
       prime = {
         offload = {

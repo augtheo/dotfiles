@@ -1,4 +1,4 @@
-{ pkgs }: {
+{ pkgs, ... }: {
   programs.tmux = {
     enable = true;
     escapeTime = 0;
@@ -11,9 +11,14 @@
       unbind '%'
 
       bind  c  new-window      -c "#{pane_current_path}"
-      bind  s  split-window -h -c "#{pane_current_path}"
-      bind  v  split-window -v -c "#{pane_current_path}"
+      bind  s  split-window -v -c "#{pane_current_path}"
+      bind  v  split-window -h -c "#{pane_current_path}"
 
+      bind -n M-g if-shell -F '#{==:#{session_name},scratch}' {
+        detach-client
+      } {
+        display-popup -E "tmux new-session -A -s scratch"
+      }
 
       # pane navigation
       bind -r h select-pane -L  # move left

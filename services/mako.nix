@@ -1,5 +1,4 @@
-{ config, pkgs, ... }: 
-{
+{ config, pkgs, ... }: {
   services = {
     mako = {
       enable = true;
@@ -7,7 +6,6 @@
       padding = "15";
       defaultTimeout = 5000;
       borderSize = 2;
-      # borderRadius = 5;
       backgroundColor = "#1e1e2e";
       borderColor = "#b4befe";
       progressColor = "over #313244";

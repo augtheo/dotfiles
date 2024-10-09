@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let inherit (import ../../system/options.nix) stateVersion;
 in {
   imports = [ ./hardware-configuration.nix ];
@@ -26,20 +26,26 @@ in {
 
   fonts = {
     enableDefaultPackages = true;
-    packages = with pkgs;
-      [ (nerdfonts.override { fonts = [ "JetBrainsMono" ]; }) ];
+    packages = with pkgs; [
+      font-awesome
+      (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
+    ];
   };
-
   programs = {
     light.enable = true;
     dconf.enable = true;
     zsh.enable = true;
+    hyprland.enable = true;
   };
 
   environment.variables = { NIXOS_OZONE_WL = "1"; };
 
   services = {
     auto-cpufreq.enable = true;
+
+    logind.lidSwitchExternalPower = "ignore";
+
+    flatpak.enable = true;
 
     pipewire = {
       enable = true;
@@ -68,10 +74,14 @@ in {
       };
     };
 
-    syncthing = { enable = true; };
+    syncthing = {
+      enable = true;
+      user = "augtheo";
+      dataDir = "/home/augtheo/sync";
+    };
   };
 
-  virtualisation.docker.enable = true;
+  virtualisation.docker.enable = false;
 
   system.stateVersion = "${stateVersion}";
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -81,6 +91,14 @@ in {
     options = "--delete-older-than 30d";
   };
 
-  nixpkgs.config.allowUnfree = true;
+  # nixpkgs.config.allowUnfreePredicate = pkg:
+  #   builtins.elem (lib.getName pkg) [
+  #     "spotify"
+  #     "nvidia-x11"
+  #     "nvidia-settings"
+  #   ];
 
+  nixpkgs.config.allowUnfree = true;
+  # nixpkgs.config.allowUnfreePredicate = pkg:
+  #   builtins.elem (lib.getName pkg) [ "spotify" ];
 }

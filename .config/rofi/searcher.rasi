@@ -1,6 +1,6 @@
 /*****----- Configuration -----*****/
 configuration {
-	modi:                       "run";
+	modi:                       "drun,run";
   show-icons:                 true;
   display-drun:               "";
   display-run:                "";
@@ -144,4 +144,13 @@ element-text {
     vertical-align:              0.5;
     horizontal-align:            0.0;
 }
+
+error-message {
+    padding:                     0px;
+    border:                      0px solid;
+    border-radius:               0px;
+    background-color:            transparent;
+    text-color:                  @foreground;
+}
+
 
