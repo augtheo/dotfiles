@@ -11,7 +11,7 @@
       size = 100000;
     };
     shellAliases = {
-      cat = "bat";
+      cat = "bat"; # TODO: make bat a dependency
       ta = "tmux attach -t";
       tl = "tmux list-sessions";
       ts = "tmux new-session -s";

@@ -44,6 +44,14 @@
         key = "N";
         command = "previous_found_item";
       }
+      {
+        key = "h";
+        command = "previous_column";
+      }
+      {
+        key = "l";
+        command = "next_column";
+      }
     ];
   };
 }

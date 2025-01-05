@@ -2,14 +2,26 @@
 let
   slinkSrc = pkgs.fetchgit {
     url = "https://github.com/augtheo/slink";
-    sha256 = "sha256-5KYWX14NJJ9HjLi0WyPcTJDQGYvO4VgvveydNQ/THhg=";
+    sha256 = "sha256-DlWy0FmKcZKBXF95aqkhw3Y+/Hpvb8BWz2kS8d+/7jg=";
   };
+  python-with-packages =
+    pkgs.python3.withPackages (pp: with pp; [ markdown pygments ]);
   customCgit = (pkgs.cgit).overrideAttrs (attrs: {
     postInstall = ''
       mkdir -p $out/cgit
       cp ${./../../programs/cgit/assets/augtheo.png} $out/cgit/cgit.png
       cp ${./../../programs/cgit/assets/favicon.ico} $out/cgit/favicon.ico
       cp ${./../../programs/cgit/cgit.css} $out/cgit/cgit.css
+    '';
+
+    postFixup = ''
+      wrapProgram $out/lib/cgit/filters/html-converters/md2html \
+      --prefix PATH : "${python-with-packages}/bin" \
+      --set PYTHONPATH "${python-with-packages}/${python-with-packages.sitePackages}";
+
+      wrapProgram $out/lib/cgit/filters/syntax-highlighting.py \
+      --prefix PATH : "${python-with-packages}/bin" \
+      --set PYTHONPATH "${python-with-packages}/${python-with-packages.sitePackages}";
     '';
   });
 in {
@@ -28,7 +40,7 @@ in {
   users.users.augtheo = {
     isNormalUser = true;
     description = "Augustine Theodore";
-    extraGroups = [ "networkmanager" "wheel" "docker" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" "cgit" ];
     shell = pkgs.zsh;
     openssh.authorizedKeys.keys = [
       "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDrL/eBue2PzRz1mEv9DhWi7pwx+u7tfoF7JZPJm7bAmHxRF8riy5UQD5Sr2j1II45a6ctd/5DuEim1SOa2xxE0ZBaflkZoJtonQSUY0C2QE9F0gdWtpkKqwhdCaWVM00y+7AJmnc6m7WbUbMBlFbqiyssnAPYO9D8+ljDq5XZcuuu89hGf2K5yn70R3kd2pe8qs7oOLFeCDyY+bHmNPVsHruvgKIP6nAXb0H1gFAh0jY14k34mnms/A/KCG2msgdxJ+2uTxtSTRtwewF43AC6K+mrD/8+A13c1CzeS1Xrhv5+COsDw3wy9Sw9ZaEdndK238ZZNLQg18ksK2Y9xk7Ul augtheo@nebula"
@@ -44,15 +56,39 @@ in {
   services.cgit = {
     "git.augtheo.com" = {
       enable = true;
-      scanPath = "/home/cgit/git";
+      repos = {
+        slink = {
+          desc = "A url shortening application.";
+          path = "/var/lib/cgit/slink/.git";
+        };
+        nix-on-do = {
+          desc = "A simple flake to build a custom NixOS iso for DigitalOcean.";
+          path = "/var/lib/cgit/nix-on-do/.git";
+        };
+        nvim = {
+          desc = "My neovim config";
+          path = "/var/lib/cgit/nvim/.git";
+        };
+        dotfiles = {
+          desc = "My dotfiles";
+          path = "/var/lib/cgit/dotfiles/.git";
+        };
+      };
       package = customCgit;
-      extraConfig = ''
-        root-title=augtheo's git repos
-        root-desc=a mirror of my public git repositories.
-        robots=noindex, nofollow
-        about-filter=${customCgit}/lib/cgit/filters/about-formatting.sh
-        source-filter=${customCgit}/lib/cgit/filters/syntax-highlighting.py
-      '';
+      settings = {
+        root-title = "augtheo's git repos";
+        root-desc = "a mirror of my public git repositories.";
+        robots = "noindex, nofollow";
+        about-filter = "${customCgit}/lib/cgit/filters/about-formatting.sh";
+        source-filter="${customCgit}/lib/cgit/filters/syntax-highlighting.py";
+        readme = ":README.md";
+      };
+    };
+  };
+  systemd.services."fcgiwrap-cgit-git.augtheo.com" = {
+    serviceConfig = {
+      StateDirectory = "cgit";
+      StateDirectoryMode = "0770";
     };
   };
 
@@ -105,7 +141,7 @@ in {
     after = [ "network.target" ];
     serviceConfig = {
       Environment = [
-        "VITE_CLERK_PUBLISHABLE_KEY=pk_live_Y2xlcmsuc2xuay5sb2wk"
+        "VITE_CLERK_PUBLISHABLE_KEY="
       ]; # TODO: Use a secret management tool
       ExecStart =
         "${pkgs.docker-compose}/bin/docker-compose -p slink up --build -d ";

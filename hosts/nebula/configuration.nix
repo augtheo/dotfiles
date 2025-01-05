@@ -28,7 +28,7 @@ in {
     enableDefaultPackages = true;
     packages = with pkgs; [
       font-awesome
-      (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
+      nerd-fonts.jetbrains-mono
     ];
   };
   programs = {
@@ -52,6 +52,11 @@ in {
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
+    };
+
+    rtorrent = {
+      enable = true;
+      dataDir = "~/torrent";
     };
 
     udisks2.enable = true;

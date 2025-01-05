@@ -42,15 +42,15 @@
         };
         home-manager.extraSpecialArgs = { inherit pkgs inputs; };
       };
-      getHomeManagerModules = hostname: [
+      getDefaultModules = hostname: [
         ./hosts/${hostname}/configuration.nix
         home-manager.nixosModules.home-manager
         (homeConfig hostname)
       ];
-      createNixosConfig = hostname: modules: specialArgs:
+      createNixosConfig = hostname: additionalModules: specialArgs:
         nixpkgs.lib.nixosSystem {
           inherit system specialArgs;
-          modules = (getHomeManagerModules hostname) ++ modules;
+          modules = (getDefaultModules hostname) ++ additionalModules;
         };
     in {
 
@@ -59,25 +59,18 @@
         whirlpool = createNixosConfig "whirlpool" [
           "${nixpkgs}/nixos/modules/virtualisation/digital-ocean-config.nix"
         ] { inherit www; };
+      };
 
-        # nixos = nixpkgs.lib.nixosSystem {
-        #   system = "x86_64-linux";
-        #   modules = [
-        #     ./configuration.nix
-        #     home-manager.nixosModules.home-manager
-        #     {
-        #       home-manager.useGlobalPkgs = true;
-        #       home-manager.useUserPackages = true;
-        #       home-manager.users.augtheo = import ./home.nix;
-        #     }
-        #   ];
-        # };
+      nebula_live = nixos-generators.nixosGenerate {
+        inherit system;
+        format = "iso";
+        modules = getDefaultModules "nebula";
       };
 
       whirlpool_do = nixos-generators.nixosGenerate {
         inherit system;
         format = "do";
-        modules = getHomeManagerModules "whirlpool";
+        modules = getDefaultModules "whirlpool";
       };
 
       devShells.${system}.default = pkgs.mkShell {
