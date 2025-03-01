@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs,... }:
 let inherit (import ../../system/options.nix) stateVersion userName;
 in {
   home = {
@@ -9,6 +9,7 @@ in {
   };
 
   imports = [
+    inputs.nix-colors.homeManagerModules.default
     ../../programs/btop.nix
     ../../programs/kitty.nix
     ../../services/mako.nix
@@ -28,6 +29,8 @@ in {
     ../../programs/wayland/hypridle.nix
     ../../programs/wayland/hyprlock.nix
   ];
+
+  colorscheme= inputs.nix-colors.colorSchemes.gotham;
 
   programs = {
     bat = { enable = true; };

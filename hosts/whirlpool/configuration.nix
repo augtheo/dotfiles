@@ -1,9 +1,9 @@
 { config, lib, pkgs, www, ... }:
 let
-  slinkSrc = pkgs.fetchgit {
-    url = "https://github.com/augtheo/slink";
-    sha256 = "sha256-DlWy0FmKcZKBXF95aqkhw3Y+/Hpvb8BWz2kS8d+/7jg=";
-  };
+  # slinkSrc = pkgs.fetchgit {
+  #   url = "https://git.augtheo.com/slink/";
+  #   sha256 = "";
+  # };
   python-with-packages =
     pkgs.python3.withPackages (pp: with pp; [ markdown pygments ]);
   customCgit = (pkgs.cgit).overrideAttrs (attrs: {
@@ -28,7 +28,7 @@ in {
 
   networking.hostName = "whirlpool";
   networking.firewall.enable = true;
-  networking.firewall.allowedTCPPorts = [ 80 443 ];
+  networking.firewall.allowedTCPPorts = [ 80 443 853 ];
 
   time.timeZone = "Asia/Kolkata";
 
@@ -56,39 +56,45 @@ in {
   services.cgit = {
     "git.augtheo.com" = {
       enable = true;
-      repos = {
-        slink = {
-          desc = "A url shortening application.";
-          path = "/var/lib/cgit/slink/.git";
-        };
-        nix-on-do = {
-          desc = "A simple flake to build a custom NixOS iso for DigitalOcean.";
-          path = "/var/lib/cgit/nix-on-do/.git";
-        };
-        nvim = {
-          desc = "My neovim config";
-          path = "/var/lib/cgit/nvim/.git";
-        };
-        dotfiles = {
-          desc = "My dotfiles";
-          path = "/var/lib/cgit/dotfiles/.git";
-        };
-      };
       package = customCgit;
       settings = {
         root-title = "augtheo's git repos";
         root-desc = "a mirror of my public git repositories.";
         robots = "noindex, nofollow";
         about-filter = "${customCgit}/lib/cgit/filters/about-formatting.sh";
-        source-filter="${customCgit}/lib/cgit/filters/syntax-highlighting.py";
+        source-filter = "${customCgit}/lib/cgit/filters/syntax-highlighting.py";
+        remove-suffix = "1";
         readme = ":README.md";
       };
+      scanPath = "/var/lib/cgit";
     };
   };
   systemd.services."fcgiwrap-cgit-git.augtheo.com" = {
     serviceConfig = {
       StateDirectory = "cgit";
       StateDirectoryMode = "0770";
+    };
+  };
+
+  services.blocky = {
+    enable = true;
+    settings = {
+      upstreams = { groups = { default = [ "1.1.1.1" ]; }; };
+      blocking = {
+        denylists = {
+          ads = [
+            "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/domains/pro.txt"
+          ];
+        };
+        clientGroupsBlock = { default = [ "ads" ]; };
+      };
+      ports = {
+        dns = 53;
+        tls = 853;
+        http = 4000;
+      };
+      # certFile = "/var/lib/acme/dns.augtheo.com/fullchain.pem";
+      # keyFile = "/var/lib/acme/dns.augtheo.com/key.pem";
     };
   };
 
@@ -127,6 +133,11 @@ in {
         enableACME = true;
         forceSSL = true;
       };
+      "dns.augtheo.com" = {
+        enableACME = true;
+        forceSSL = true;
+        locations = { "/".proxyPass = "http://localhost:4000"; };
+      };
     };
   };
 
@@ -136,21 +147,21 @@ in {
   };
 
   # TODO: Previous instance of service needs to be killed if using the same port
-  systemd.services.slink = {
-    wantedBy = [ "multi-user.target" ];
-    after = [ "network.target" ];
-    serviceConfig = {
-      Environment = [
-        "VITE_CLERK_PUBLISHABLE_KEY="
-      ]; # TODO: Use a secret management tool
-      ExecStart =
-        "${pkgs.docker-compose}/bin/docker-compose -p slink up --build -d ";
-      ExecStop = "${pkgs.docker-compose}/bin/docker-compose down";
-      WorkingDirectory = slinkSrc;
-      Restart = "always";
-      RemainAfterExit = true;
-    };
-  };
+  # systemd.services.slink = {
+  #   wantedBy = [ "multi-user.target" ];
+  #   after = [ "network.target" ];
+  #   serviceConfig = {
+  #     Environment = [
+  #       "VITE_CLERK_PUBLISHABLE_KEY="
+  #     ]; # TODO: Use a secret management tool
+  #     ExecStart =
+  #       "${pkgs.docker-compose}/bin/docker-compose -p slink up --build -d ";
+  #     ExecStop = "${pkgs.docker-compose}/bin/docker-compose down";
+  #     WorkingDirectory = "";
+  #     Restart = "always";
+  #     RemainAfterExit = true;
+  #   };
+  # };
 
   virtualisation.docker.enable = true;
 

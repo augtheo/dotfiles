@@ -2,7 +2,7 @@
 let
   rofiWallpaper = pkgs.writeShellScriptBin "rofiWallpaper" ''
     RASI="$HOME/.config/rofi/searcher.rasi"
-    WALL_DIR="$HOME/pictures/wallpapers/catppuccin/"
+    WALL_DIR="$HOME/pictures/wallpapers/gotham/"
     CACHE_DIR="/tmp/rofi_wallpaper_thumbnails/"
     ROFI_OVERRIDE="window{width:50%;}element{orientation:vertical;}element-icon{size:300px;}element-text{horizontal-align:0.5;}listview{columns:3;lines:2;}"
     ROFI_COMMAND="rofi -dmenu -theme $RASI -theme-str $ROFI_OVERRIDE"

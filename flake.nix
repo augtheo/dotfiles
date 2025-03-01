@@ -7,6 +7,7 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-colors.url = "github:misterio77/nix-colors";
     nixos-generators = {
       url = "github:nix-community/nixos-generators";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -64,7 +65,7 @@
       nebula_live = nixos-generators.nixosGenerate {
         inherit system;
         format = "iso";
-        modules = getDefaultModules "nebula";
+        modules = getDefaultModules "nebula_live";
       };
 
       whirlpool_do = nixos-generators.nixosGenerate {

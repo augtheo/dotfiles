@@ -20,10 +20,12 @@ in {
       margin-right = 0;
       modules-left = [
         # "custom/menu"
+        "clock"
+        "clock#2"
         "hyprland/workspaces"
         # "mpd"
       ];
-      modules-center = [ "clock" ];
+      modules-center = [ "mpd" ];
       modules-right = [
         "tray"
         "idle_inhibitor"
@@ -38,7 +40,7 @@ in {
         "network#2"
         "battery"
         "battery#2"
-        # "custom/power"
+        "custom/power"
       ];
 
       backlight = {
@@ -110,8 +112,12 @@ in {
         on-click = "rofiBluetooth";
       };
       clock = {
+        format = " ";
+      };
+
+      "clock#2" = {
         format = "{:%I:%M %p}";
-        format-alt = "{:%a %b %d, %G}";
+        format-alt  = "{:%a %b %d, %G}";
         tooltip-format = "<tt><small>{calendar}</small></tt>";
         actions = { on-click-right = "mode"; };
         calendar = {
@@ -128,6 +134,7 @@ in {
             today = "<span color='#8bd5ca'><b><u>{}</u></b></span>";
           };
         };
+        interval = 60;
       };
 
       "custom/menu" = {
@@ -452,7 +459,14 @@ in {
 
 
       #clock {
-      	color: @yellow;
+      	color: @blue;
+      }
+
+      #mpd {
+        color: @red;
+        background-color: @mantle;
+        margin: 6px 0px 6px 0px ;
+        padding: 4px 6px;
       }
 
       #custom-menu {
@@ -465,7 +479,6 @@ in {
       	padding: 2px 10px 2px 10px;
       }
 
-        #mpd,
         #workspaces {
         background-color: @surface0;
         margin: 6px 0px 6px 6px ;

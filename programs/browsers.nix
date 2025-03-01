@@ -1,11 +1,5 @@
 { config, lib, pkgs, inputs, ... }:
 let
-  textfox = pkgs.fetchFromGitHub {
-    owner = "adriankarlen";
-    repo = "textfox";
-    rev = "6e266fb294692df41f69bf28d94a0acc61e75abb";
-    hash = "sha256-cfCyNiNRjMEdzdLohScF8dwMcHaysmKu+p+TT/sL31Q=";
-  };
   photon = pkgs.fetchFromGitHub {
     owner = "black7375";
     repo = "Firefox-UI-Fix";
@@ -14,23 +8,21 @@ let
   };
 in {
 
-  # imports = [ inputs.textfox.homeManagerModules.default ];
-  #
-  # textfox = {
-  #   enable = true;
-  #   profile = "experiment";
-  # };
+  imports = [ inputs.textfox.homeManagerModules.default ];
 
-  programs.librewolf = {
+  textfox = {
     enable = true;
+    profile = "augtheo";
+    config = { newtabLogo = ""; };
   };
+
+  programs.librewolf = { enable = true; };
 
   programs.firefox = {
     enable = true;
     profiles = {
       augtheo = {
         id = 0;
-        extraConfig = builtins.readFile "${textfox}/user.js";
       };
       v2 = {
         id = 1;
@@ -40,8 +32,6 @@ in {
 
   };
 
-  home.file.".mozilla/firefox/${config.programs.firefox.profiles.augtheo.path}/chrome".source =
-    "${textfox}/chrome";
   home.file.".mozilla/firefox/${config.programs.firefox.profiles.v2.path}/chrome".source =
     "${photon}";
 }
