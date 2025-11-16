@@ -1,17 +1,21 @@
-{ config, lib, pkgs, www, ... }:
+{ config, inputs, lib, pkgs, ... }:
 let
-  # slinkSrc = pkgs.fetchgit {
-  #   url = "https://git.augtheo.com/slink/";
-  #   sha256 = "";
-  # };
+  slinkSrc = pkgs.fetchgit {
+    url = "https://github.com/augtheo/slink/";
+    sha256 = "sha256-DlWy0FmKcZKBXF95aqkhw3Y+/Hpvb8BWz2kS8d+/7jg=";
+  };
+  quitSrc = pkgs.fetchgit {
+    url = "https://github.com/augtheo/quit/";
+    sha256 = "sha256-Nky2p/Snac3/dGyh5tbjYGJKXRvR6nqUmS3U3ZoIpaE=";
+  };
   python-with-packages =
     pkgs.python3.withPackages (pp: with pp; [ markdown pygments ]);
   customCgit = (pkgs.cgit).overrideAttrs (attrs: {
     postInstall = ''
       mkdir -p $out/cgit
-      cp ${./../../programs/cgit/assets/augtheo.png} $out/cgit/cgit.png
-      cp ${./../../programs/cgit/assets/favicon.ico} $out/cgit/favicon.ico
-      cp ${./../../programs/cgit/cgit.css} $out/cgit/cgit.css
+      cp ${./../../home/programs/cgit/assets/augtheo.png} $out/cgit/cgit.png
+      cp ${./../../home/programs/cgit/assets/favicon.ico} $out/cgit/favicon.ico
+      cp ${./../../home/programs/cgit/cgit.css} $out/cgit/cgit.css
     '';
 
     postFixup = ''
@@ -26,6 +30,11 @@ let
   });
 in {
 
+  imports = [
+    ../common/user/augtheo.nix
+    ../common/user/root.nix
+  ];
+
   networking.hostName = "whirlpool";
   networking.firewall.enable = true;
   networking.firewall.allowedTCPPorts = [ 80 443 853 ];
@@ -35,17 +44,6 @@ in {
   i18n = {
     defaultLocale = "en_US.UTF-8";
     supportedLocales = [ "en_US.UTF-8/UTF-8" ];
-  };
-
-  users.users.augtheo = {
-    isNormalUser = true;
-    description = "Augustine Theodore";
-    extraGroups = [ "networkmanager" "wheel" "docker" "cgit" ];
-    shell = pkgs.zsh;
-    openssh.authorizedKeys.keys = [
-      "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDrL/eBue2PzRz1mEv9DhWi7pwx+u7tfoF7JZPJm7bAmHxRF8riy5UQD5Sr2j1II45a6ctd/5DuEim1SOa2xxE0ZBaflkZoJtonQSUY0C2QE9F0gdWtpkKqwhdCaWVM00y+7AJmnc6m7WbUbMBlFbqiyssnAPYO9D8+ljDq5XZcuuu89hGf2K5yn70R3kd2pe8qs7oOLFeCDyY+bHmNPVsHruvgKIP6nAXb0H1gFAh0jY14k34mnms/A/KCG2msgdxJ+2uTxtSTRtwewF43AC6K+mrD/8+A13c1CzeS1Xrhv5+COsDw3wy9Sw9ZaEdndK238ZZNLQg18ksK2Y9xk7Ul augtheo@nebula"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIPLDm/mXLTqyEb/G+85j0dPTEg6SBdOCGO/GPAMGlD8 u0_a230@localhost"
-    ];
   };
 
   programs = {
@@ -119,6 +117,11 @@ in {
           "/".proxyPass = "http://localhost:8060";
         };
       };
+      "quieres-fumar.augtheo.com" = {
+        forceSSL = true;
+        enableACME = true;
+        root = "${inputs.quieres-fumar.defaultPackage.x86_64-linux.outPath}/var/www/quieres-fumar.augtheo.com";
+      };
       "slink.augtheo.com" = {
         forceSSL = true;
         enableACME = true;
@@ -127,7 +130,12 @@ in {
       "augtheo.com" = {
         forceSSL = true;
         enableACME = true;
-        root = "${www.defaultPackage.x86_64-linux.outPath}/var/www/augtheo.com";
+        root = "${inputs.www.defaultPackage.x86_64-linux.outPath}/var/www/augtheo.com";
+      };
+      "zaventro.com" = {
+        forceSSL = true;
+        enableACME = true;
+        root = "${inputs.zaventro-com.defaultPackage.x86_64-linux.outPath}/var/www/zaventro.com";
       };
       "git.augtheo.com" = {
         enableACME = true;
@@ -152,26 +160,32 @@ in {
   #   after = [ "network.target" ];
   #   serviceConfig = {
   #     Environment = [
-  #       "VITE_CLERK_PUBLISHABLE_KEY="
+  #       "VITE_CLERK_PUBLISHABLE_KEY=pk_live_Y2xlcmsuc2xuay5sb2wk"
   #     ]; # TODO: Use a secret management tool
   #     ExecStart =
   #       "${pkgs.docker-compose}/bin/docker-compose -p slink up --build -d ";
   #     ExecStop = "${pkgs.docker-compose}/bin/docker-compose down";
-  #     WorkingDirectory = "";
+  #     WorkingDirectory = slinkSrc;
   #     Restart = "always";
   #     RemainAfterExit = true;
   #   };
   # };
+#   systemd.services."fumar" = {
+#   description = "Quieres fumar";
+#   wantedBy = [ "multi-user.target" ];
+#   after = [ "network.target" ];
+#   serviceConfig = {
+#     Type = "simple";
+#     Restart = "always";
+#     RestartSec = 10;
+#     ExecStart = "${pkgs.docker-compose}/bin/docker-compose -p fumar up --build -d";
+#     WorkingDirectory = quitSrc;
+#     ExecStop = "${pkgs.docker-compose}/bin/docker-compose down";
+#   };
+# };
 
   virtualisation.docker.enable = true;
 
-  system.stateVersion = "23.11";
+  system.stateVersion = "24.11";
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
-  nixpkgs.config.allowUnfreePredicate = pkg:
-    builtins.elem (lib.getName pkg) [
-      "spotify"
-      "nvidia-x11"
-      "nvidia-settings"
-    ];
 }

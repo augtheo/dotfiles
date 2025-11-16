@@ -8,6 +8,12 @@ To have a pleasant experience while editing the Nix files, run the following com
 nix develop -c zsh
 ```
 
+# hosts
+This configuration manages the following machines:
+
+- carina: My main laptop, a ThinkPad P14s Gen 5.
+
+- whirlpool: My remote server hosted on DigitalOcean.
 
 ## droplets
 I host my personal website and some self-hosted services on DigitalOcean droplets. Currently, DigitalOcean doesn't support NixOS as a native image option, so we have no choice but to build a custom image and use it in our droplet.
@@ -15,7 +21,7 @@ I host my personal website and some self-hosted services on DigitalOcean droplet
 To build a qcow2 file for uploading to DigitalOcean, build the image with:
 
 ```bash
-nix build .#whirlpool_do
+nix build .#whirlpoolImage
 ```
 
 To remotely update the configuration

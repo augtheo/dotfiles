@@ -9,9 +9,7 @@ in {
   };
 
   imports = [
-    ../../programs/starship.nix
-    ../../programs/tmux.nix
-    ../../programs/zsh.nix
+    ../../home/shell
   ];
 
   home.packages = with pkgs; [
