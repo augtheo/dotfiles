@@ -11,7 +11,6 @@
 
   # environment.variables = { NIXOS_OZONE_WL = "1"; };
 
-
   home.packages = with pkgs; [
 
     #wayland

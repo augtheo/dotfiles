@@ -15,10 +15,10 @@
         actions = true;
       };
       extraConfig = ''
-          text-alignment=center
-          [urgency=high]
-          default-timeout=100000000
-          border-color=#fab387
+        text-alignment=center
+        [urgency=high]
+        default-timeout=100000000
+        border-color=#fab387
       '';
     };
   };

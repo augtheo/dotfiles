@@ -33,6 +33,9 @@ in {
   imports = [
     ../common/user/augtheo.nix
     ../common/user/root.nix
+
+    inputs.home-manager.nixosModules.home-manager
+    ./home-manager.nix
   ];
 
   networking.hostName = "whirlpool";
@@ -120,7 +123,8 @@ in {
       "quieres-fumar.augtheo.com" = {
         forceSSL = true;
         enableACME = true;
-        root = "${inputs.quieres-fumar.defaultPackage.x86_64-linux.outPath}/var/www/quieres-fumar.augtheo.com";
+        root =
+          "${inputs.quieres-fumar.defaultPackage.x86_64-linux.outPath}/var/www/quieres-fumar.augtheo.com";
       };
       "slink.augtheo.com" = {
         forceSSL = true;
@@ -130,12 +134,14 @@ in {
       "augtheo.com" = {
         forceSSL = true;
         enableACME = true;
-        root = "${inputs.www.defaultPackage.x86_64-linux.outPath}/var/www/augtheo.com";
+        root =
+          "${inputs.www.defaultPackage.x86_64-linux.outPath}/var/www/augtheo.com";
       };
       "zaventro.com" = {
         forceSSL = true;
         enableACME = true;
-        root = "${inputs.zaventro-com.defaultPackage.x86_64-linux.outPath}/var/www/zaventro.com";
+        root =
+          "${inputs.zaventro-com.defaultPackage.x86_64-linux.outPath}/var/www/zaventro.com";
       };
       "git.augtheo.com" = {
         enableACME = true;
@@ -170,19 +176,19 @@ in {
   #     RemainAfterExit = true;
   #   };
   # };
-#   systemd.services."fumar" = {
-#   description = "Quieres fumar";
-#   wantedBy = [ "multi-user.target" ];
-#   after = [ "network.target" ];
-#   serviceConfig = {
-#     Type = "simple";
-#     Restart = "always";
-#     RestartSec = 10;
-#     ExecStart = "${pkgs.docker-compose}/bin/docker-compose -p fumar up --build -d";
-#     WorkingDirectory = quitSrc;
-#     ExecStop = "${pkgs.docker-compose}/bin/docker-compose down";
-#   };
-# };
+  #   systemd.services."fumar" = {
+  #   description = "Quieres fumar";
+  #   wantedBy = [ "multi-user.target" ];
+  #   after = [ "network.target" ];
+  #   serviceConfig = {
+  #     Type = "simple";
+  #     Restart = "always";
+  #     RestartSec = 10;
+  #     ExecStart = "${pkgs.docker-compose}/bin/docker-compose -p fumar up --build -d";
+  #     WorkingDirectory = quitSrc;
+  #     ExecStop = "${pkgs.docker-compose}/bin/docker-compose down";
+  #   };
+  # };
 
   virtualisation.docker.enable = true;
 

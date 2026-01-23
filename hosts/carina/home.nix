@@ -31,7 +31,7 @@ in {
   };
 
   home.packages = with pkgs;
-      (import ../../home/scripts/rofi.nix { inherit pkgs; }) ++ [
+    (import ../../home/scripts/rofi.nix { inherit pkgs; }) ++ [
       (import ../../home/scripts/song-notify.nix { inherit pkgs; })
       # (import ../../home/scripts/album_renderer.nix { inherit pkgs; })
       (import ../../home/scripts/vidthumb.nix { inherit pkgs; })
@@ -68,9 +68,7 @@ in {
       vesktop
     ];
 
-  home.file = {
-    ".config/rofi".source = ../../.config/rofi;
-  };
+  home.file = { ".config/rofi".source = ../../.config/rofi; };
 
   home.pointerCursor = {
     gtk.enable = true;

@@ -7,6 +7,10 @@
     ./disk-config.nix
     ./hardware-configuration.nix
 
+    # home configuration
+    inputs.home-manager.nixosModules.home-manager
+    ./home-manager.nix
+
     #users
     ../common/user/augtheo.nix
   ];

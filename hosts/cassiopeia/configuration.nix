@@ -1,31 +1,38 @@
-{ inputs,pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
-      environment.systemPackages =
-        [ pkgs.vim
-	  pkgs.neovim
-	  pkgs.git
-	  pkgs.kitty
-      pkgs.devenv
-      pkgs.wget
-      pkgs.mpv
-        ];
+  imports = [
 
-      # Necessary for using flakes on this system.
-      nix.settings.experimental-features = "nix-command flakes";
+    inputs.home-manager.darwinModules.home-manager
+    ./home-manager.nix
+  ];
+  environment.systemPackages =
+    [ pkgs.vim pkgs.neovim pkgs.git pkgs.kitty pkgs.devenv pkgs.wget pkgs.mpv ];
 
-      # Enable alternative shell support in nix-darwin.
-      # programs.fish.enable = true;
+  # Necessary for using flakes on this system.
+  nix.settings.experimental-features = "nix-command flakes";
+  networking.hostName = "cassiopeia";
 
-      # Set Git commit hash for darwin-version.
-      system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
+  # Enable alternative shell support in nix-darwin.
+  # programs.fish.enable = true;
 
-      # Used for backwards compatibility, please read the changelog before changing.
-      # $ darwin-rebuild changelog
-      system.stateVersion = 6;
+  # Set Git commit hash for darwin-version.
+  system.configurationRevision =
+    inputs.self.rev or inputs.self.dirtyRev or null;
 
-      # The platform the configuration will be used on.
-      nixpkgs.hostPlatform = "aarch64-darwin";
+  users.users."augustine.theodore@cognitedata.com" = {
+    home = "/Users/augustine.theodore@cognitedata.com";
+    # isNormalUser = true;
+    description = "Augustine Theodore";
+    shell = pkgs.zsh;
+  };
+
+  # Used for backwards compatibility, please read the changelog before changing.
+  # $ darwin-rebuild changelog
+  system.stateVersion = 6;
+
+  # The platform the configuration will be used on.
+  nixpkgs.hostPlatform = "aarch64-darwin";
 
 }
 

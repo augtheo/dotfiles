@@ -3,15 +3,14 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    # home-manager = {
-    #   url = "git+file:///home/augtheo/projects/augtheo/home-manager";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
+
+    # Tooling & Infrastructure
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixos-hardware.url = "github:NixOS/nixos-hardware";
+
     nixos-generators = {
       url = "github:nix-community/nixos-generators";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -20,6 +19,12 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    sops-nix = {
+      url = "github:mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Applications & Theming
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -36,6 +41,8 @@
       url = "github:adriankarlen/textfox";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Local Projects
     zaventro-com = {
       url = "git+file:///home/augtheo/projects/augtheo/zaventro.com";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -48,89 +55,116 @@
       url = "git+file:///home/augtheo/projects/augtheo/quieres-fumar";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    sops-nix = { url = "github:mic92/sops-nix"; };
-    vicinae-extensions = { url = "github:vicinaehq/extensions";};
-    vicinae = {url = "github:vicinaehq/vicinae";};
-    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
-    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Darwin & Extensions
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    vicinae-extensions = {
+      url = "github:vicinaehq/extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    vicinae = {
+      url = "github:vicinaehq/vicinae";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
-  outputs = inputs@{ self, nixpkgs, home-manager, nixos-generators, www
-    , spicetify-nix, nixos-hardware, nix-darwin, ... }:
+  outputs =
+    inputs@{ self, nixpkgs, home-manager, nixos-generators, nix-darwin, ... }:
     let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs {
-        inherit system;
-        config.allowUnfreePredicate = pkg:
-          builtins.elem (nixpkgs.lib.getName pkg) [
-            "spotify"
-            "google-chrome"
-            "steam"
-            "steam-unwrapped"
-            "nvidia-x11"
-            "nvidia-settings"
-          ];
+      # --- Configuration Helpers ---
+      supportedSystems = [ "x86_64-linux" "aarch64-darwin" ];
+      forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
 
-      };
-      pkgsDarwin = import nixpkgs {
-          system = "aarch64-darwin";
-      };
-      specialArgs = { inherit inputs pkgs; };
-      specialArgsDarwin = { inherit inputs;
-      pkgs = pkgsDarwin; };
-
-      homeConfig = hostname: {
-        home-manager.useGlobalPkgs = true;
-        home-manager.useUserPackages = true;
-        home-manager.users.augtheo = {
-          imports = [ ./hosts/${hostname}/home.nix ];
-        };
-        home-manager.extraSpecialArgs = specialArgs;
-      };
-
-      # Helper to build the base modules for a host.
-      defaultModules = hostname: [
-        ./hosts/${hostname}/configuration.nix
-        home-manager.nixosModules.home-manager
-        (homeConfig hostname)
+      allowUnfreeList = [
+        "spotify"
+        "google-chrome"
+        "steam"
+        "steam-unwrapped"
+        "nvidia-x11"
+        "nvidia-settings"
       ];
-    in {
 
-      nixosConfigurations = {
-        carina = nixpkgs.lib.nixosSystem {
-          inherit system specialArgs;
-          modules = (defaultModules "carina")
-            ++ [ nixos-hardware.nixosModules.lenovo-thinkpad-p14s-intel-gen5 ];
+      mkPkgs = system:
+        import nixpkgs {
+          inherit system;
+          config.allowUnfreePredicate = pkg:
+            builtins.elem (nixpkgs.lib.getName pkg) allowUnfreeList;
         };
 
-        whirlpool = nixpkgs.lib.nixosSystem {
-          inherit system specialArgs;
-          modules = (defaultModules "whirlpool") ++ [
+      # Logic for creating a configuration (NixOS or Darwin)
+      mkHost = { hostname, system, builder, extraModules ? [ ] }:
+        builder {
+          inherit system;
+          specialArgs = {
+            inherit inputs;
+            pkgs = mkPkgs system;
+          };
+          modules = [ ./hosts/${hostname}/configuration.nix ] ++ extraModules;
+        };
+
+    in {
+      # --- NixOS Hosts ---
+      nixosConfigurations = {
+        carina = mkHost {
+          hostname = "carina";
+          system = "x86_64-linux";
+          builder = nixpkgs.lib.nixosSystem;
+          extraModules = [
+            inputs.nixos-hardware.nixosModules.lenovo-thinkpad-p14s-intel-gen5
+          ];
+        };
+
+        # Whirlpool: Shared logic for the system and the image
+        whirlpool = mkHost {
+          hostname = "whirlpool";
+          system = "x86_64-linux";
+          builder = nixpkgs.lib.nixosSystem;
+          extraModules = [
             "${nixpkgs}/nixos/modules/virtualisation/digital-ocean-config.nix"
           ];
         };
       };
-    darwinConfigurations."cassiopeia" = let 
-        system = "aarch64-darwin";
-        in
-    nix-darwin.lib.darwinSystem {
-        specialArgs = specialArgsDarwin;
-      modules = [./hosts/cassiopeia/configuration.nix];
-    };
 
+      # --- Darwin Hosts ---
+      darwinConfigurations = {
+        cassiopeia = mkHost {
+          hostname = "cassiopeia";
+          system = "aarch64-darwin";
+          builder = nix-darwin.lib.darwinSystem;
+        };
+      };
+
+      # --- Images ---
       whirlpoolImage = nixos-generators.nixosGenerate {
-        inherit system specialArgs;
+        system = "x86_64-linux";
+        specialArgs = {
+          inherit inputs;
+          pkgs = mkPkgs "x86_64-linux";
+        };
         format = "do";
-        modules = (defaultModules "whirlpool");
+        # Extracting the modules from the existing config to ensure parity
+        modules = self.nixosConfigurations.whirlpool._module.args.modules;
       };
 
-      devShells.${system}.default = pkgs.mkShell {
-        buildInputs = with pkgs; [
-          nil
-          nixfmt-classic
-          vscode-langservers-extracted
-          nodePackages.bash-language-server
-        ];
-      };
+      # --- Development Shells (Multi-platform) ---
+      devShells = forAllSystems (system:
+        let pkgs = mkPkgs system;
+        in {
+          default = pkgs.mkShell {
+            buildInputs = with pkgs; [
+              nil
+              nixfmt-classic
+              vscode-langservers-extracted
+              nodePackages.bash-language-server
+            ];
+          };
+        });
+
+      # Optional: Add a formatter so 'nix fmt' works on the whole repo
+      formatter = forAllSystems (system: (mkPkgs system).nixfmt-classic);
     };
 }

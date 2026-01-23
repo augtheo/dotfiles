@@ -8,9 +8,7 @@ in {
     sessionVariables = { EDITOR = "nvim"; };
   };
 
-  imports = [
-    ../../home/shell
-  ];
+  imports = [ ../../home/shell ];
 
   home.packages = with pkgs; [
 
