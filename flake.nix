@@ -51,10 +51,12 @@
     sops-nix = { url = "github:mic92/sops-nix"; };
     vicinae-extensions = { url = "github:vicinaehq/extensions";};
     vicinae = {url = "github:vicinaehq/vicinae";};
+    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs = inputs@{ self, nixpkgs, home-manager, nixos-generators, www
-    , spicetify-nix, nixos-hardware, ... }:
+    , spicetify-nix, nixos-hardware, nix-darwin, ... }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -70,7 +72,12 @@
           ];
 
       };
+      pkgsDarwin = import nixpkgs {
+          system = "aarch64-darwin";
+      };
       specialArgs = { inherit inputs pkgs; };
+      specialArgsDarwin = { inherit inputs;
+      pkgs = pkgsDarwin; };
 
       homeConfig = hostname: {
         home-manager.useGlobalPkgs = true;
@@ -103,6 +110,13 @@
           ];
         };
       };
+    darwinConfigurations."cassiopeia" = let 
+        system = "aarch64-darwin";
+        in
+    nix-darwin.lib.darwinSystem {
+        specialArgs = specialArgsDarwin;
+      modules = [./hosts/cassiopeia/configuration.nix];
+    };
 
       whirlpoolImage = nixos-generators.nixosGenerate {
         inherit system specialArgs;
