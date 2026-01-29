@@ -1,6 +1,6 @@
 { config, pkgs, ... }: {
 
-  imports = [ ./starship.nix ./tmux.nix ./zsh.nix ./yazi.nix ];
+  imports = [ ./starship.nix ./tmux.nix ./zsh.nix ./yazi.nix ./git.nix ];
 
   home.packages = with pkgs; [
 

@@ -19,7 +19,7 @@ in {
     # ../../home/programs/browsers.nix
     #
     # ../../home/wayland
-    # ../../home/shell
+    ../../home/shell
 
   ];
 
