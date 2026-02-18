@@ -4,11 +4,9 @@
     userName = "Augustine Theodore";
     userEmail = "mail@augtheo.com"; # Your global default
 
-    includes = [
-      {
-        condition = "gitdir:~/projects/cognitedata/";
-        contents = { user.email = "augustine.theodore@cognite.com"; };
-      }
-    ];
+    includes = [{
+      condition = "gitdir:~/projects/cognitedata/";
+      contents = { user.email = "augustine.theodore@cognite.com"; };
+    }];
   };
 }

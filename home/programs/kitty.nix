@@ -2,6 +2,8 @@
   programs.kitty = {
     enable = true;
 
+    theme = "Catppuccin-Mocha";
+
     font = {
       name = "JetBrainsMono Nerd Font"; # TODO: Restructure config
       size = 13;
@@ -9,6 +11,8 @@
     shellIntegration = { mode = "no-cursor"; };
 
     settings = {
+
+      macos_option_as_alt = "both";
       confirm_os_window_close = 0;
       window_padding_width = 2;
       enable_audio_bell = false;
@@ -23,11 +27,6 @@
       tab_bar_style = "powerline";
       tab_powerline_style = "slanted";
     };
-
-    extraConfig = ''
-      include ~/.config/kitty/dank-theme.conf
-      include ~/.config/kitty/dank-tabs.conf
-    '';
 
     keybindings = {
       ## Tabs

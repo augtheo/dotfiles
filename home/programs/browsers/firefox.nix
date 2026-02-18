@@ -10,7 +10,7 @@
   };
   programs.firefox = {
     enable = true;
-    package = inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin;
+    # package = inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin;
     policies = {
       AppAutoUpdate = false; # Disable automatic application update
       BackgroundAppUpdate =
@@ -211,7 +211,7 @@
           };
         };
         extensions.packages =
-          with inputs.firefox-addons.packages."x86_64-linux"; [
+          with inputs.firefox-addons.packages.${pkgs.system}; [
             firefox-color
             bitwarden
             ublock-origin

@@ -69,6 +69,17 @@
       url = "github:vicinaehq/vicinae";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixpkgs-firefox-darwin = {
+      url = "github:bandithedoge/nixpkgs-firefox-darwin";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # envoluntary = {
+    #   url = "github:dfrankland/envoluntary";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    #   inputs.home-manager.follows = "home-manager";
+    #   inputs.rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
   };
 
@@ -88,20 +99,20 @@
         "nvidia-settings"
       ];
 
-      mkPkgs = system:
+      mkPkgs = { system, overlays }:
         import nixpkgs {
-          inherit system;
+          inherit system overlays;
           config.allowUnfreePredicate = pkg:
             builtins.elem (nixpkgs.lib.getName pkg) allowUnfreeList;
         };
 
       # Logic for creating a configuration (NixOS or Darwin)
-      mkHost = { hostname, system, builder, extraModules ? [ ] }:
+      mkHost = { hostname, system, builder, extraModules ? [ ], overlays, }:
         builder {
           inherit system;
           specialArgs = {
             inherit inputs;
-            pkgs = mkPkgs system;
+            pkgs = mkPkgs { inherit system overlays; };
           };
           modules = [ ./hosts/${hostname}/configuration.nix ] ++ extraModules;
         };
@@ -116,6 +127,7 @@
           extraModules = [
             inputs.nixos-hardware.nixosModules.lenovo-thinkpad-p14s-intel-gen5
           ];
+          overlays = [ inputs.firefox-nightly-bin.overlay ];
         };
 
         # Whirlpool: Shared logic for the system and the image
@@ -135,6 +147,7 @@
           hostname = "cassiopeia";
           system = "aarch64-darwin";
           builder = nix-darwin.lib.darwinSystem;
+          overlays = [ inputs.nixpkgs-firefox-darwin.overlay ];
         };
       };
 
@@ -143,7 +156,10 @@
         system = "x86_64-linux";
         specialArgs = {
           inherit inputs;
-          pkgs = mkPkgs "x86_64-linux";
+          pkgs = mkPkgs {
+            system = "x86_64-linux";
+            overlays = [ ];
+          };
         };
         format = "do";
         # Extracting the modules from the existing config to ensure parity
@@ -152,7 +168,11 @@
 
       # --- Development Shells (Multi-platform) ---
       devShells = forAllSystems (system:
-        let pkgs = mkPkgs system;
+        let
+          pkgs = mkPkgs {
+            inherit system;
+            overlays = [ ];
+          };
         in {
           default = pkgs.mkShell {
             buildInputs = with pkgs; [
@@ -165,6 +185,10 @@
         });
 
       # Optional: Add a formatter so 'nix fmt' works on the whole repo
-      formatter = forAllSystems (system: (mkPkgs system).nixfmt-classic);
+      formatter = forAllSystems (system:
+        (mkPkgs {
+          inherit system;
+          overlays = [ ];
+        }).nixfmt-classic);
     };
 }

@@ -16,18 +16,22 @@ in {
     # ../../home/programs/ssh.nix
     #
     # ../../home/programs/spicetify.nix
-    # ../../home/programs/browsers.nix
+    ../../home/programs/browsers/firefox.nix
     #
     # ../../home/wayland
     ../../home/shell
-
+    # ./envoluntary.nix
   ];
 
   programs = {
     bat = { enable = true; };
+    direnv = {
+      enable = true;
+      enableZshIntegration = true;
+    };
 
   };
 
-  home.packages = with pkgs; [ mosh neovim ];
+  home.packages = with pkgs; [ mosh neovim lazygit ];
 
 }
