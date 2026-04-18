@@ -1,14 +1,17 @@
-{ pkgs, ... }: {
+{ pkgs, ... }:
+{
   programs.kitty = {
     enable = true;
 
-    theme = "Catppuccin-Mocha";
+    themeFile = "Catppuccin-Mocha";
 
     font = {
       name = "JetBrainsMono Nerd Font"; # TODO: Restructure config
       size = 13;
     };
-    shellIntegration = { mode = "no-cursor"; };
+    shellIntegration = {
+      mode = "no-cursor";
+    };
 
     settings = {
 
@@ -18,10 +21,10 @@
       enable_audio_bell = false;
 
       ## Tabs
-      tab_title_template =
-        "{index}:{f'{title[:6]}…{title[-6:]}' if len(title) > 25 else title}";
-      active_tab_title_template =
-        "{index}:{f'{title[:6]}…{title[-6:]}' if len(title) > 25 else title}";
+      tab_title_template = "{index}: {'/'.join(title.split('/')[-2:])}";
+      # tab_title_template =
+      #   "{index}:{f'{title[:6]}…{title[-6:]}' if len(title) > 25 else title}";
+      active_tab_title_template = "{index}: {'/'.join(title.split('/')[-2:])}";
       active_tab_font_style = "normal";
       inactive_tab_font_style = "normal";
       tab_bar_style = "powerline";
@@ -46,4 +49,3 @@
     };
   };
 }
-

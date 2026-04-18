@@ -1,8 +1,13 @@
 { pkgs, ... }: {
   programs.git = {
     enable = true;
-    userName = "Augustine Theodore";
-    userEmail = "mail@augtheo.com"; # Your global default
+    
+    settings = {
+      user = {
+        name = "Augustine Theodore";
+        email = "mail@augtheo.com";
+      };
+    };
 
     includes = [{
       condition = "gitdir:~/projects/cognitedata/";

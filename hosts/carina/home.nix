@@ -37,11 +37,11 @@ in {
       (import ../../home/scripts/vidthumb.nix { inherit pkgs; })
       (import ../../home/scripts/fmpc.nix { inherit pkgs; })
 
+      inputs.neovim.packages.${pkgs.system}.default
       emacs
       libnotify
       mosh
       mpc
-      neovim
       pistol
       pulsemixer
 
@@ -66,6 +66,8 @@ in {
       nixfmt-classic
 
       vesktop
+
+      opencode
     ];
 
   home.file = { ".config/rofi".source = ../../.config/rofi; };

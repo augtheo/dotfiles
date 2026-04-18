@@ -7,7 +7,7 @@
     ./home-manager.nix
   ];
   environment.systemPackages =
-    [ pkgs.vim pkgs.neovim pkgs.git pkgs.kitty pkgs.devenv pkgs.wget pkgs.mpv ];
+    [ pkgs.vim pkgs.git pkgs.kitty pkgs.devenv pkgs.wget pkgs.mpv ];
 
   # Necessary for using flakes on this system.
   nix.settings.experimental-features = "nix-command flakes";

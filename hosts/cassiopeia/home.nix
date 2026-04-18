@@ -1,14 +1,24 @@
-{ config, pkgs, inputs, ... }:
-let userName = "augustine.theodore@cognitedata.com";
-in {
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
+let
+  userName = "augustine.theodore@cognitedata.com";
+in
+{
   home = {
     stateVersion = "24.11";
     username = "${userName}";
     homeDirectory = "/Users/augustine.theodore@cognitedata.com";
-    sessionVariables = { EDITOR = "nvim"; };
+    sessionVariables = {
+      EDITOR = "nvim";
+    };
   };
 
   imports = [
+    # "${inputs.cognite-infra}/tools/nk/nk.nix"
     ../../home/programs/kitty.nix
     # ../../home/services/mako.nix
     # ../../home/programs/zathura.nix
@@ -24,7 +34,9 @@ in {
   ];
 
   programs = {
-    bat = { enable = true; };
+    bat = {
+      enable = true;
+    };
     direnv = {
       enable = true;
       enableZshIntegration = true;
@@ -32,6 +44,27 @@ in {
 
   };
 
-  home.packages = with pkgs; [ mosh neovim lazygit ];
+  home.packages = with pkgs; [
+    inputs.neovim.packages.${pkgs.system}.default
+    mosh
+    lazygit
+    lazydocker
+
+    (google-cloud-sdk.withExtraComponents [ google-cloud-sdk.components.gke-gcloud-auth-plugin ])
+    awscli2
+    azure-cli
+    openshift
+
+    kubelogin
+    k9s
+
+    opcua-commander
+    # opcua-client-gui
+
+    claude-code
+    opencode
+
+    # (pkgs.callPackage "${inputs.cognite-infra}/tools/nk/nk.nix" { })
+  ];
 
 }

@@ -211,7 +211,7 @@
           };
         };
         extensions.packages =
-          with inputs.firefox-addons.packages.${pkgs.system}; [
+          with inputs.firefox-addons.packages.${pkgs.stdenv.hostPlatform.system}; [
             firefox-color
             bitwarden
             ublock-origin

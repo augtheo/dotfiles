@@ -17,6 +17,10 @@
     ripgrep
     fd
 
+    # charm / maaslalani
+    glow
+    slides
+
   ];
 
 }

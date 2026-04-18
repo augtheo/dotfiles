@@ -41,6 +41,10 @@
       url = "github:adriankarlen/textfox";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    neovim = {
+      url = "github:augtheo/neovim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Local Projects
     zaventro-com = {
@@ -74,6 +78,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # cognite-infra = {
+    #   url = "github://cognitedata/infrastructure/nk-nixify";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
+
+    claude-code.url = "github:sadjow/claude-code-nix";
+
     # envoluntary = {
     #   url = "github:dfrankland/envoluntary";
     #   inputs.nixpkgs.follows = "nixpkgs";
@@ -84,30 +95,49 @@
   };
 
   outputs =
-    inputs@{ self, nixpkgs, home-manager, nixos-generators, nix-darwin, ... }:
+    inputs@{
+      self,
+      nixpkgs,
+      home-manager,
+      nixos-generators,
+      nix-darwin,
+      ...
+    }:
     let
       # --- Configuration Helpers ---
-      supportedSystems = [ "x86_64-linux" "aarch64-darwin" ];
+      supportedSystems = [
+        "x86_64-linux"
+        "aarch64-darwin"
+      ];
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
 
       allowUnfreeList = [
         "spotify"
         "google-chrome"
         "steam"
+        "claude-code"
         "steam-unwrapped"
         "nvidia-x11"
         "nvidia-settings"
+        "copilot.vim"
       ];
 
-      mkPkgs = { system, overlays }:
+      mkPkgs =
+        { system, overlays }:
         import nixpkgs {
           inherit system overlays;
-          config.allowUnfreePredicate = pkg:
-            builtins.elem (nixpkgs.lib.getName pkg) allowUnfreeList;
+          config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) allowUnfreeList;
         };
 
       # Logic for creating a configuration (NixOS or Darwin)
-      mkHost = { hostname, system, builder, extraModules ? [ ], overlays, }:
+      mkHost =
+        {
+          hostname,
+          system,
+          builder,
+          extraModules ? [ ],
+          overlays,
+        }:
         builder {
           inherit system;
           specialArgs = {
@@ -117,7 +147,8 @@
           modules = [ ./hosts/${hostname}/configuration.nix ] ++ extraModules;
         };
 
-    in {
+    in
+    {
       # --- NixOS Hosts ---
       nixosConfigurations = {
         carina = mkHost {
@@ -127,7 +158,9 @@
           extraModules = [
             inputs.nixos-hardware.nixosModules.lenovo-thinkpad-p14s-intel-gen5
           ];
-          overlays = [ inputs.firefox-nightly-bin.overlay ];
+          overlays = [
+            inputs.firefox-nightly-bin.overlay
+          ];
         };
 
         # Whirlpool: Shared logic for the system and the image
@@ -147,7 +180,10 @@
           hostname = "cassiopeia";
           system = "aarch64-darwin";
           builder = nix-darwin.lib.darwinSystem;
-          overlays = [ inputs.nixpkgs-firefox-darwin.overlay ];
+          overlays = [
+            inputs.nixpkgs-firefox-darwin.overlay
+            inputs.claude-code.overlays.default
+          ];
         };
       };
 
@@ -167,13 +203,15 @@
       };
 
       # --- Development Shells (Multi-platform) ---
-      devShells = forAllSystems (system:
+      devShells = forAllSystems (
+        system:
         let
           pkgs = mkPkgs {
             inherit system;
             overlays = [ ];
           };
-        in {
+        in
+        {
           default = pkgs.mkShell {
             buildInputs = with pkgs; [
               nil
@@ -182,13 +220,16 @@
               nodePackages.bash-language-server
             ];
           };
-        });
+        }
+      );
 
       # Optional: Add a formatter so 'nix fmt' works on the whole repo
-      formatter = forAllSystems (system:
+      formatter = forAllSystems (
+        system:
         (mkPkgs {
           inherit system;
           overlays = [ ];
-        }).nixfmt-classic);
+        }).nixfmt-classic
+      );
     };
 }
