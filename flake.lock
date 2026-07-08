@@ -313,11 +313,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1783499221,
-        "narHash": "sha256-0X2N1bLuiF97kvz0aum8qC8cRECxlu2GEjGK6coND9k=",
+        "lastModified": 1783543941,
+        "narHash": "sha256-QyUJZZiupuXm4OYWvU33poYdXm3DWnWkg6Bh3wFeaKU=",
         "owner": "augtheo",
         "repo": "gwn",
-        "rev": "a80bf0999665c0ae528a50bf721697a0dc6d243a",
+        "rev": "16d55987db3dd999945d4b990dd864246ec9a9de",
         "type": "github"
       },
       "original": {
