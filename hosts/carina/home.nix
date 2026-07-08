@@ -39,6 +39,7 @@ in {
 
       inputs.neovim.packages.${pkgs.system}.default
       emacs
+      gh
       libnotify
       mosh
       mpc
@@ -63,7 +64,7 @@ in {
       signal-desktop
 
       # system wide language servers
-      nixfmt-classic
+      nixfmt
 
       vesktop
 

@@ -45,6 +45,15 @@
       url = "github:augtheo/neovim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    gwn = {
+      url = "github:augtheo/gwn";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    macshot-flake = {
+      url = "path:/Users/augustine.theodore@cognitedata.com/projects/augtheo/macshot-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Local Projects
     zaventro-com = {
@@ -77,6 +86,10 @@
       url = "github:bandithedoge/nixpkgs-firefox-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    mac-app-util = {
+      url = "github:hraban/mac-app-util";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # cognite-infra = {
     #   url = "github://cognitedata/infrastructure/nk-nixify";
@@ -84,6 +97,10 @@
     # };
 
     claude-code.url = "github:sadjow/claude-code-nix";
+    opencode-flake = {
+      url = "github:anomalyco/opencode";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # envoluntary = {
     #   url = "github:dfrankland/envoluntary";
@@ -120,6 +137,7 @@
         "nvidia-x11"
         "nvidia-settings"
         "copilot.vim"
+        "replace"
       ];
 
       mkPkgs =
@@ -183,6 +201,7 @@
           overlays = [
             inputs.nixpkgs-firefox-darwin.overlay
             inputs.claude-code.overlays.default
+            inputs.opencode-flake.overlays.default
           ];
         };
       };
@@ -215,7 +234,7 @@
           default = pkgs.mkShell {
             buildInputs = with pkgs; [
               nil
-              nixfmt-classic
+              nixfmt
               vscode-langservers-extracted
               nodePackages.bash-language-server
             ];
@@ -229,7 +248,7 @@
         (mkPkgs {
           inherit system;
           overlays = [ ];
-        }).nixfmt-classic
+        }).nixfmt
       );
     };
 }

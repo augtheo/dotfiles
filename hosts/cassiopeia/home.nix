@@ -27,6 +27,7 @@ in
     #
     # ../../home/programs/spicetify.nix
     ../../home/programs/browsers/firefox.nix
+    ../../home/programs/opencode.nix
     #
     # ../../home/wayland
     ../../home/shell
@@ -49,6 +50,10 @@ in
     mosh
     lazygit
     lazydocker
+    colima
+    docker
+    gh
+    jira-cli-go
 
     (google-cloud-sdk.withExtraComponents [ google-cloud-sdk.components.gke-gcloud-auth-plugin ])
     awscli2
@@ -62,7 +67,11 @@ in
     # opcua-client-gui
 
     claude-code
-    opencode
+
+    harlequin
+
+    inputs.macshot-flake.packages.${pkgs.system}.default
+    inputs.gwn.packages.${pkgs.system}.default
 
     # (pkgs.callPackage "${inputs.cognite-infra}/tools/nk/nk.nix" { })
   ];

@@ -1,9 +1,10 @@
-{ inputs, pkgs, ... }:
+{ inputs, pkgs, lib, ... }:
 
 {
   imports = [
 
     inputs.home-manager.darwinModules.home-manager
+    inputs.mac-app-util.darwinModules.default
     ./home-manager.nix
   ];
   environment.systemPackages =
@@ -33,6 +34,10 @@
 
   # The platform the configuration will be used on.
   nixpkgs.hostPlatform = "aarch64-darwin";
+  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+    "spotify" "google-chrome" "steam" "claude-code" "steam-unwrapped"
+    "nvidia-x11" "nvidia-settings" "copilot.vim" "replace"
+  ];
 
 }
 

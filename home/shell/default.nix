@@ -11,8 +11,6 @@
     lf
     mosh
 
-    neovim
-
     #shell utils
     ripgrep
     fd
