@@ -20,6 +20,7 @@ in
   imports = [
     # "${inputs.cognite-infra}/tools/nk/nk.nix"
     ../../home/programs/kitty.nix
+    ../../home/programs/lazygit.nix
     # ../../home/services/mako.nix
     # ../../home/programs/zathura.nix
     # ../../home/programs/mpv.nix
@@ -48,7 +49,6 @@ in
   home.packages = with pkgs; [
     inputs.neovim.packages.${pkgs.system}.default
     mosh
-    lazygit
     lazydocker
     colima
     docker
