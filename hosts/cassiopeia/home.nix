@@ -29,6 +29,7 @@ in
     # ../../home/programs/spicetify.nix
     ../../home/programs/browsers/firefox.nix
     ../../home/programs/opencode.nix
+    ../../home/programs/claude-code.nix
     #
     # ../../home/wayland
     ../../home/shell
@@ -65,8 +66,6 @@ in
 
     opcua-commander
     # opcua-client-gui
-
-    claude-code
 
     harlequin
 
