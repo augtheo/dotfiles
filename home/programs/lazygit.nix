@@ -26,11 +26,18 @@ in {
         autoFetch = true;
         autoRefresh = true;
         parseEmoji = true;
-        pagers = [{
-          name = "delta";
-          colorArg = "always";
-          pager = "delta --dark --paging=never";
-        }];
+        pagers = [
+          {
+            name = "hunk";
+            colorArg = "never";
+            pager = "hunk pager";
+          }
+          {
+            name = "delta";
+            colorArg = "always";
+            pager = "delta --dark --paging=never";
+          }
+        ];
       };
 
       promptToReturnFromSubprocess = false;

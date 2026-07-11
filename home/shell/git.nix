@@ -17,11 +17,22 @@
 
   programs.delta = {
     enable = true;
-    enableGitIntegration = true;
+    enableGitIntegration = false;
     options = {
       navigate = true;
       line-numbers = true;
       side-by-side = false;
+    };
+  };
+
+  programs.hunk = {
+    enable = true;
+    enableGitIntegration = true;
+    enableClaudeIntegration = true;
+    settings = {
+      theme = "catppuccin-mocha";
+      line_numbers = true;
+      agent_notes = true;
     };
   };
 }

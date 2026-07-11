@@ -49,6 +49,10 @@
       url = "github:augtheo/gwn";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hunk = {
+      url = "github:modem-dev/hunk";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     macshot-flake = {
       url = "path:/Users/augustine.theodore@cognitedata.com/projects/augtheo/macshot-flake";

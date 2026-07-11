@@ -7,6 +7,7 @@
     users."augustine.theodore@cognitedata.com" = {
       imports = [
         inputs.mac-app-util.homeManagerModules.default
+        inputs.hunk.homeManagerModules.default
         ./home.nix
       ];
     };
