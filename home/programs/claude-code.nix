@@ -1,4 +1,27 @@
 { pkgs, ... }:
+let
+  # Records Claude Code's turn state to a per-workspace file so `gwn` can show
+  # it in the workspace list. Keyed by the hook's own reported cwd (not $PWD)
+  # so it lines up with the worktree path gwn already tracks, and written
+  # under the same XDG data dir gwn's own state.json uses.
+  gwnClaudeStatus = pkgs.writeShellScript "gwn-claude-status" ''
+    set -euo pipefail
+    mode="$1"
+    data_home="''${XDG_DATA_HOME:-$HOME/.local/share}"
+    dir="$data_home/gwn/claude-status"
+    mkdir -p "$dir"
+
+    cwd="$(${pkgs.jq}/bin/jq -r '.cwd // empty')"
+    [ -n "$cwd" ] || exit 0
+    file="$dir/$(printf '%s' "$cwd" | tr '/' '_').json"
+
+    if [ "$mode" = "remove" ]; then
+      rm -f "$file"
+    else
+      printf '{"state":"%s","ts":%s}\n' "$mode" "$(date +%s)" > "$file"
+    fi
+  '';
+in
 {
   programs.claude-code = {
     enable = true;
@@ -38,6 +61,48 @@
       };
       model = "opus[1m]";
       includeCoAuthoredBy = false;
+      hooks = {
+        UserPromptSubmit = [
+          {
+            hooks = [
+              {
+                type = "command";
+                command = "${gwnClaudeStatus} running";
+              }
+            ];
+          }
+        ];
+        Stop = [
+          {
+            hooks = [
+              {
+                type = "command";
+                command = "${gwnClaudeStatus} waiting";
+              }
+            ];
+          }
+        ];
+        Notification = [
+          {
+            hooks = [
+              {
+                type = "command";
+                command = "${gwnClaudeStatus} attention";
+              }
+            ];
+          }
+        ];
+        SessionEnd = [
+          {
+            hooks = [
+              {
+                type = "command";
+                command = "${gwnClaudeStatus} remove";
+              }
+            ];
+          }
+        ];
+      };
       enabledPlugins = {
         "cog-code-review@cognite-ai-tools" = true;
         "gopls-lsp@claude-plugins-official" = true;
