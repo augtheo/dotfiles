@@ -9,6 +9,9 @@
     extraConfig = # bash
       ''
         set -g status-position top
+        set -g renumber-windows on
+
+        bind r source-file ~/.config/tmux/tmux.conf \; display "reloaded"
 
 
         # open in current path by default
@@ -32,6 +35,11 @@
         bind -r j select-pane -D  # move down
         bind -r k select-pane -U  # move up
         bind -r l select-pane -R  # move right
+
+        # window navigation
+        bind -r n next-window
+        bind -r p previous-window
+        bind ^ last-window
       '';
     terminal = "tmux-256color";
     plugins = with pkgs; [
