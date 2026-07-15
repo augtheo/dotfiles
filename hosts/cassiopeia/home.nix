@@ -21,6 +21,9 @@ in
     # "${inputs.cognite-infra}/tools/nk/nk.nix"
     ../../home/programs/kitty.nix
     ../../home/programs/lazygit.nix
+    ../../home/programs/gh-dash.nix
+    ../../home/programs/posting.nix
+    ../../home/programs/k9s.nix
     # ../../home/services/mako.nix
     # ../../home/programs/zathura.nix
     # ../../home/programs/mpv.nix
@@ -62,7 +65,6 @@ in
     openshift
 
     kubelogin
-    k9s
 
     opcua-commander
     # opcua-client-gui

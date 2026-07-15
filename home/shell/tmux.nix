@@ -30,6 +30,8 @@
 
         bind -n M-p display-popup -E -w 80% -h 70% -b rounded -T " workspaces " "gwn"
 
+        bind -n M-d display-popup -E -w 90% -h 85% -b rounded -T " gh-dash " "gh-dash"
+
         # pane navigation
         bind -r h select-pane -L  # move left
         bind -r j select-pane -D  # move down
@@ -55,6 +57,13 @@
 
             set -g @catppuccin_window_default_fill "number"
             set -g @catppuccin_window_current_fill "number"
+
+            # Show the window name (set by gwn, e.g. "Files Changed") rather
+            # than the live pane title, which follows whatever the
+            # foreground program sets (Claude's chat summary, hunk's diff
+            # target, etc).
+            set -g @catppuccin_window_text " #W"
+            set -g @catppuccin_window_current_text " #W"
 
             set -g @catppuccin_status_modules_right "application session host"
             set -g @catppuccin_status_fill "all"

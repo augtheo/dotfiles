@@ -16,8 +16,16 @@
       tl = "tmux list-sessions";
       ts = "tmux new-session -s";
       tt = "tmux a -t $(tmux list-sessions -F '#S' | fzf --height 10%)";
+      postingcdf = "posting -c ~/.local/share/posting/cognite -e ~/.local/share/posting/cognite/.env";
     };
     initContent = ''
+      # k9s misrenders background colors under the tmux-256color terminfo
+      # entry (https://github.com/derailed/k9s/issues/3722); xterm-256color
+      # doesn't have the bug, so force it only when actually inside tmux.
+      if [[ -n "$TMUX" ]]; then
+        alias k9s='TERM=xterm-256color k9s'
+      fi
+
       # move forward and backward by smaller jumps
       export WORDCHARS='''
 
