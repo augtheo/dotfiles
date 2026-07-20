@@ -1,8 +1,14 @@
 keys:
-  - &users:
-    - &augtheo age18y35zdp8lxdl4dy0m003wgu2mq758vpyg3gmzhrgjqap67jseayqd0der9
+  - &augtheo age1xrsx6vs76tt2leaga28pwftudwqzfjf0s002faans72ctf2dyg3skppmqn
+  - &carina age13shrljrg4exh5w5uspfucucjcfzz3zsg5x6ncet4et3g53w6ag4q43j2zh
+  - &cassiopeia age1zyufsjvcgyqxe9hv66wwhg8q836rt3mnq3rgxkuv2q8fxm7ufvgs74rv44
 creation_rules:
-  - path_regex: secrets.yaml$
+  - path_regex: secrets/carina\.yaml$
     key_groups:
-      - age:
-        - *augtheo
+      - age: [*augtheo, *carina]
+  - path_regex: secrets/cassiopeia\.yaml$
+    key_groups:
+      - age: [*augtheo, *cassiopeia]
+  - path_regex: secrets/whirlpool\.yaml$
+    key_groups:
+      - age: [*augtheo]

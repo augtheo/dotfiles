@@ -11,6 +11,9 @@
     inputs.home-manager.nixosModules.home-manager
     ./home-manager.nix
 
+    # sops
+    ./sops.nix
+
     #users
     ../common/user/augtheo.nix
   ];

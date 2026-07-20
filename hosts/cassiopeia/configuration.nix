@@ -5,6 +5,7 @@
 
     inputs.home-manager.darwinModules.home-manager
     inputs.mac-app-util.darwinModules.default
+    ./sops.nix
     ./home-manager.nix
   ];
   environment.systemPackages =
