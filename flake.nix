@@ -240,7 +240,7 @@
               nil
               nixfmt
               vscode-langservers-extracted
-              nodePackages.bash-language-server
+              bash-language-server
             ];
           };
         }

@@ -33,14 +33,14 @@ cassiopeia uses `backupFileExtension = "bak"` in home-manager; the others do not
 ## Repo structure
 
 - `flake.nix` — single entrypoint; all host configs are defined here via `mkHost`.
-- `hosts/<name>/` — per-host system-level config (`configuration.nix`, `hardware-configuration.nix`, `disk-config.nix` for carina).
+- `hosts/<name>/` — per-host system-level config (`configuration.nix`, `hardware-configuration.nix`, `disk-config.nix` for carina, `sops.nix`).
 - `hosts/<name>/home.nix` + `home-manager.nix` — per-host home-manager imports.
-- `hosts/common/` — shared NixOS modules (`user/augtheo.nix`, `core/sops.nix`).
+- `hosts/common/` — shared NixOS modules (`user/augtheo.nix`).
 - `home/` — reusable home-manager modules (shell, wayland, programs, scripts, services).
 - `themes/mocha.nix` — Catppuccin Mocha colour attrset, imported as data (not a NixOS module).
 - `system/options.nix` — legacy shared options (only used by whirlpool now; carina and cassiopeia have their own `hosts/<name>/options.nix`).
 - `.config/rofi/` and `.config/ncmpcpp/` — static files symlinked via `home.file`.
-- `secrets.yaml` — SOPS/age-encrypted secrets (key in `.sops.yaml`).
+- `secrets/` — per-host SOPS/age-encrypted secret files (keys in `.sops.yaml`).
 
 ## Notable quirks
 
@@ -59,4 +59,6 @@ Commit messages loosely use `feat:`, `fix:`, `refactor:` prefixes but not consis
 
 ## Secrets
 
-`sops-nix` is wired in via `hosts/common/core/sops.nix` but is currently commented out in `hosts/common/user/augtheo.nix`. `secrets.yaml` at the root is encrypted with the age key in `.sops.yaml`.
+`sops-nix` is wired per-host. Each host has its own `sops.nix` pointing at `secrets/<host>.yaml`.
+Edit: `sops secrets/carina.yaml` (must have the admin `augtheo` key available locally).
+Add a new host: generate an age key on the machine, add it to `.sops.yaml`, create `secrets/<host>.yaml`, and write `hosts/<host>/sops.nix`.
