@@ -1,5 +1,12 @@
-{ inputs, pkgs, lib, ... }:
+{ inputs, pkgs, lib, config, ... }:
 
+let
+  jira = pkgs.writeShellScriptBin "jira" ''
+    set -euo pipefail
+    export JIRA_API_TOKEN="$(<"${config.sops.secrets.jira-api-token.path}")"
+    exec "${pkgs.jira-cli-go}/bin/jira" "$@"
+  '';
+in
 {
   imports = [
 
@@ -9,7 +16,7 @@
     ./home-manager.nix
   ];
   environment.systemPackages =
-    [ pkgs.vim pkgs.git pkgs.kitty pkgs.devenv pkgs.wget pkgs.mpv ];
+    [ pkgs.vim pkgs.git pkgs.kitty pkgs.devenv pkgs.wget pkgs.mpv jira ];
 
   # Necessary for using flakes on this system.
   nix.settings.experimental-features = "nix-command flakes";
@@ -41,4 +48,3 @@
   ];
 
 }
-
