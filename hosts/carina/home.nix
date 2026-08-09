@@ -1,11 +1,20 @@
-{ config, pkgs, inputs, ... }:
-let inherit (import ./options.nix) userName;
-in {
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
+let
+  inherit (import ./options.nix) userName;
+in
+{
   home = {
     stateVersion = "24.11";
     username = "${userName}";
     homeDirectory = "/home/${userName}";
-    sessionVariables = { EDITOR = "nvim"; };
+    sessionVariables = {
+      EDITOR = "nvim";
+    };
   };
 
   imports = [
@@ -25,19 +34,23 @@ in {
   ];
 
   programs = {
-    bat = { enable = true; };
+    bat = {
+      enable = true;
+    };
     # TODO: include btop in other hosts
 
   };
 
-  home.packages = with pkgs;
-    (import ../../home/scripts/rofi.nix { inherit pkgs; }) ++ [
+  home.packages =
+    with pkgs;
+    (import ../../home/scripts/rofi.nix { inherit pkgs; })
+    ++ [
       (import ../../home/scripts/song-notify.nix { inherit pkgs; })
       # (import ../../home/scripts/album_renderer.nix { inherit pkgs; })
       (import ../../home/scripts/vidthumb.nix { inherit pkgs; })
       (import ../../home/scripts/fmpc.nix { inherit pkgs; })
 
-      inputs.neovim.packages.${pkgs.system}.default
+      inputs.neovim.packages.${pkgs.stdenv.hostPlatform.system}.default
       emacs
       gh
       libnotify
@@ -71,7 +84,9 @@ in {
       opencode
     ];
 
-  home.file = { ".config/rofi".source = ../../.config/rofi; };
+  home.file = {
+    ".config/rofi".source = ../../.config/rofi;
+  };
 
   home.pointerCursor = {
     gtk.enable = true;
@@ -136,8 +151,15 @@ in {
         exec = "${pkgs.firefox}/bin/firefox --private-window %u";
         terminal = false;
         icon = "firefox";
-        categories = [ "Application" "Network" "WebBrowser" ];
-        mimeType = [ "text/html" "text/xml" ];
+        categories = [
+          "Application"
+          "Network"
+          "WebBrowser"
+        ];
+        mimeType = [
+          "text/html"
+          "text/xml"
+        ];
       };
     };
 
@@ -146,11 +168,16 @@ in {
       xdgOpenUsePortal = true;
       config = {
         common.default = [ "gtk" ];
-        hyprland.default = [ "gtk" "hyprland" ];
+        hyprland.default = [
+          "gtk"
+          "hyprland"
+        ];
       };
 
-      extraPortals =
-        [ pkgs.xdg-desktop-portal-gtk pkgs.xdg-desktop-portal-hyprland ];
+      extraPortals = [
+        pkgs.xdg-desktop-portal-gtk
+        pkgs.xdg-desktop-portal-hyprland
+      ];
     };
 
     configFile = {

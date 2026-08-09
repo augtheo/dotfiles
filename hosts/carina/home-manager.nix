@@ -3,6 +3,11 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
-    users.augtheo = { imports = [ ./home.nix ]; };
+    users.augtheo = {
+      imports = [
+        inputs.hunk.homeManagerModules.default
+        ./home.nix
+      ];
+    };
   };
 }

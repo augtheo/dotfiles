@@ -29,7 +29,7 @@ in
     # ../../home/programs/mpv.nix
     # ../../home/programs/ssh.nix
     #
-    # ../../home/programs/spicetify.nix
+    ../../home/programs/spicetify.nix
     ../../home/programs/browsers/firefox.nix
     ../../home/programs/opencode.nix
     ../../home/programs/claude-code.nix
@@ -51,7 +51,7 @@ in
   };
 
   home.packages = with pkgs; [
-    inputs.neovim.packages.${pkgs.system}.default
+    inputs.neovim.packages.${pkgs.stdenv.hostPlatform.system}.default
     mosh
     lazydocker
     colima
@@ -70,8 +70,9 @@ in
 
     harlequin
 
-    inputs.macshot-flake.packages.${pkgs.system}.default
-    inputs.gwn.packages.${pkgs.system}.default
+    inputs.macshot-flake.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.gwn.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.hunk-gh-import-review.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # (pkgs.callPackage "${inputs.cognite-infra}/tools/nk/nk.nix" { })
   ];

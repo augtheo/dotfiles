@@ -356,11 +356,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1784135855,
-        "narHash": "sha256-LG1e3vyvFmWNciBV37Ui+itxDuiFwC2IH/GK7YspoWA=",
+        "lastModified": 1785346563,
+        "narHash": "sha256-xqMNJ5oxqVhbgyoELBzBNdbeTDLLC7LimpoJdHxvd24=",
         "owner": "augtheo",
         "repo": "gwn",
-        "rev": "29f8ad3142f3434f1ef462bd0189183f18f9210c",
+        "rev": "776e257fadfef1cb9cd6ecb9f8d59ed72a4f11be",
         "type": "github"
       },
       "original": {
@@ -407,6 +407,26 @@
       "original": {
         "owner": "modem-dev",
         "repo": "hunk",
+        "type": "github"
+      }
+    },
+    "hunk-gh-import-review": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1785560932,
+        "narHash": "sha256-3knNqL+PsEYvvstugSJz/tFqbAA8rREn47SqBsXRcXo=",
+        "owner": "augtheo",
+        "repo": "hunk-gh-import-review",
+        "rev": "586ef33cfa9b8349dcb6dfeebae075194fa0ad46",
+        "type": "github"
+      },
+      "original": {
+        "owner": "augtheo",
+        "repo": "hunk-gh-import-review",
         "type": "github"
       }
     },
@@ -476,14 +496,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1782062735,
-        "narHash": "sha256-swSixoqbaJziNzcySW3xXB2+nTGwUIU0F7FB5cNY7DE=",
-        "path": "/Users/augustine.theodore@cognitedata.com/projects/augtheo/macshot-flake",
-        "type": "path"
+        "lastModified": 1782064311,
+        "narHash": "sha256-1ug4ZrPyFmiqwBLBJ7FP4Y4RNY96BnffiCIeRUfMlg8=",
+        "owner": "augtheo",
+        "repo": "macshot-flake",
+        "rev": "1cbc43977f647cba0ef9355ea079353ab0f782ad",
+        "type": "github"
       },
       "original": {
-        "path": "/Users/augustine.theodore@cognitedata.com/projects/augtheo/macshot-flake",
-        "type": "path"
+        "owner": "augtheo",
+        "repo": "macshot-flake",
+        "type": "github"
       }
     },
     "neovim": {
@@ -808,6 +831,7 @@
         "gwn": "gwn",
         "home-manager": "home-manager",
         "hunk": "hunk",
+        "hunk-gh-import-review": "hunk-gh-import-review",
         "mac-app-util": "mac-app-util",
         "macshot-flake": "macshot-flake",
         "neovim": "neovim",
@@ -834,11 +858,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1766894905,
-        "narHash": "sha256-pn8AxxfajqyR/Dmr1wnZYdUXHgM3u6z9x0Z1Ijmz2UQ=",
+        "lastModified": 1783174389,
+        "narHash": "sha256-aCWC8ngycU7OdJrU2+Je3qf+1a2ykuBvpPhZT/9tXMc=",
         "owner": "mic92",
         "repo": "sops-nix",
-        "rev": "61b39c7b657081c2adc91b75dd3ad8a91d6f07a7",
+        "rev": "f1406619a3884cd5c47992a70b8b35c9c0fcb4c9",
         "type": "github"
       },
       "original": {

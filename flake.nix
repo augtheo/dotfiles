@@ -53,9 +53,13 @@
       url = "github:modem-dev/hunk";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hunk-gh-import-review = {
+      url = "github:augtheo/hunk-gh-import-review";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     macshot-flake = {
-      url = "path:/Users/augustine.theodore@cognitedata.com/projects/augtheo/macshot-flake";
+      url = "github:augtheo/macshot-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -181,7 +185,7 @@
             inputs.nixos-hardware.nixosModules.lenovo-thinkpad-p14s-intel-gen5
           ];
           overlays = [
-            inputs.firefox-nightly-bin.overlay
+            inputs.firefox.overlays.default
           ];
         };
 
