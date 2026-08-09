@@ -10,6 +10,8 @@
       ''
         set -g status-position top
         set -g renumber-windows on
+        set -g status-left-length 200
+        set -g status-right-length 200
 
         bind r source-file ~/.config/tmux/tmux.conf \; display "reloaded"
 
@@ -37,6 +39,10 @@
         bind -r j select-pane -D  # move down
         bind -r k select-pane -U  # move up
         bind -r l select-pane -R  # move right
+
+        # last window / last session
+        bind \; last-window
+        bind L switch-client -l
 
         # window navigation
         bind -r n next-window
