@@ -6,7 +6,7 @@
     age.keyFile = "/home/augtheo/.config/sops/age/keys.txt";
   };
 
-  secrets = {
+  sops.secrets = {
     augtheo-password = { neededForUsers = true; };
   };
 }
