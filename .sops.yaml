@@ -6,6 +6,9 @@ creation_rules:
   - path_regex: secrets/carina\.yaml$
     key_groups:
       - age: [*augtheo, *carina]
+  - path_regex: secrets/nebula\.yaml$
+    key_groups:
+      - age: [*augtheo]
   - path_regex: secrets/cassiopeia\.yaml$
     key_groups:
       - age: [*augtheo, *cassiopeia]
