@@ -33,6 +33,7 @@ in
     ../../home/programs/browsers/firefox.nix
     ../../home/programs/opencode.nix
     ../../home/programs/claude-code.nix
+    ../../home/programs/agent-skills.nix
     #
     # ../../home/wayland
     ../../home/shell

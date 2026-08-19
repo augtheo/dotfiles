@@ -110,6 +110,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Agent skills shared between Claude Code and opencode
+    agent-skills = {
+      url = "github:Kyure-A/agent-skills-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    anthropic-skills = {
+      url = "github:anthropics/skills";
+      flake = false;
+    };
+
     # envoluntary = {
     #   url = "github:dfrankland/envoluntary";
     #   inputs.nixpkgs.follows = "nixpkgs";
