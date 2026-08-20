@@ -10,7 +10,7 @@
   };
   programs.firefox = {
     enable = true;
-    # package = inputs.firefox.packages.${pkgs.system}.firefox-nightly-bin;
+    configPath = ".mozilla/firefox";
     policies = {
       AppAutoUpdate = false; # Disable automatic application update
       BackgroundAppUpdate =
@@ -196,7 +196,11 @@
             };
           };
         };
-        settings = { "extensions.autoDisableScopes" = 0; };
+        settings = {
+          "extensions.autoDisableScopes" = 0;
+          "ui.systemUsesDarkTheme" = 1;
+          "layout.css.prefers-color-scheme.content-override" = 0;
+        };
         id = 0;
         containers = {
           shopping = {
@@ -216,7 +220,6 @@
             bitwarden
             ublock-origin
             sponsorblock
-            darkreader
             tridactyl
           ];
       };
