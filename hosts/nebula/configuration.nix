@@ -11,8 +11,11 @@
 
     ./sops.nix
 
+    #users
     ../common/user/augtheo.nix
   ];
+
+  users.users.augtheo.hashedPasswordFile = config.sops.secrets.augtheo-password.path;
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -112,6 +115,7 @@
   environment.pathsToLink =
     [ "/share/applications" "/share/xdg-desktop-portal" ];
 
+  # TODO: remove redundant allowUnfreePredicate (already handled by flake.nix mkPkgs)
   nixpkgs.config.allowUnfreePredicate = pkg:
     builtins.elem (lib.getName pkg) [
       "spotify"
