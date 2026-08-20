@@ -2,7 +2,7 @@
 
   imports = [
     ./hypridle.nix
-    # ./waybar.nix
+    ./waybar.nix
     ./vicinae.nix
     ./hyprland.nix
     ./hyprlock.nix

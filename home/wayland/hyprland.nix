@@ -80,6 +80,7 @@ in {
         # Vicinae bindings
         "$mainMod, SPACE, exec, vicinae toggle"
         "$mainMod, V, exec, vicinae vicinae://extensions/vicinae/clipboard/history"
+        "$mainMod, B, exec, vicinae vicinae://extensions/Gelei/bluetooth"
 
         #Rofi bindings
         "$mainMod, W, exec, rofiWallpaper"
@@ -87,7 +88,6 @@ in {
         "$mainMod, X, exec, rofiPowerMenu"
 
         "$mainMod, M, togglespecialworkspace, music"
-        "$mainMod, B, togglespecialworkspace, bluetooth"
 
         "$mainMod, N, exec, rofiNetwork"
         "$mainMod, A, exec, rofiScreenshot"
@@ -144,9 +144,6 @@ in {
         "special:music, on-created-empty:[float; center; size 75% 75%] kitty --class panel -e ${
           lib.getExe pkgs.rmpc
         }"
-        "special:bluetooth, on-created-empty:[float; center; size 75% 75%] kitty --class panel -e ${
-          lib.getExe pkgs.bluetui
-        }"
       ];
 
       bindle = [
@@ -202,14 +199,7 @@ in {
       #   "animation slide, notifications"
       #
       # ];
-      windowrulev2 = [
-
-        # idle inhibit while watching videos
-        "idleinhibit focus, class:^(mpv)$"
-        "idleinhibit focus, class:^(firefox)$, title:^(.*YouTube.*)$"
-        "idleinhibit fullscreen, class:^(firefox)$"
-
-      ];
+      # windowrule = [ ];
     };
   };
 }
