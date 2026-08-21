@@ -50,7 +50,8 @@ in
       (import ../../home/scripts/vidthumb.nix { inherit pkgs; })
       (import ../../home/scripts/fmpc.nix { inherit pkgs; })
 
-      inputs.neovim.packages.${pkgs.stdenv.hostPlatform.system}.default
+      # TODO: re-enable when Codeberg is back up
+      # inputs.neovim.packages.${pkgs.stdenv.hostPlatform.system}.default
       emacs
       gh
       libnotify
@@ -89,14 +90,20 @@ in
   };
 
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     package = pkgs.bibata-cursors;
     name = "Bibata-Modern-Classic";
     size = 16;
   };
 
+  wayland.windowManager.hyprland = {
+    configType = "hyprlang";
+  };
+
   gtk = {
     enable = true;
+    gtk4.theme = config.gtk.theme;
     theme = {
       name = "Catppuccin-Mocha-Compact-Pink-Dark";
       package = pkgs.catppuccin-gtk.override {

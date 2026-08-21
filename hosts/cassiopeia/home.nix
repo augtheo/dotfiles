@@ -52,7 +52,8 @@ in
   };
 
   home.packages = with pkgs; [
-    inputs.neovim.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # TODO: re-enable when Codeberg is back up
+    # inputs.neovim.packages.${pkgs.stdenv.hostPlatform.system}.default
     mosh
     lazydocker
     colima

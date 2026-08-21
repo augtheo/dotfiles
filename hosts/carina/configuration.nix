@@ -12,7 +12,7 @@
     ./home-manager.nix
 
     # sops
-    ./sops.nix
+    # ./sops.nix
 
     #users
     ../common/user/augtheo.nix
@@ -24,6 +24,8 @@
 
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
+
+  users.users.augtheo.password = "changeme";
 
   networking.hostName = "carina"; # Define your hostname.
   # Pick only one of the below networking options.
@@ -53,7 +55,6 @@
 
     # Core features
     enableSystemMonitoring = true; # System monitoring widgets (dgop)
-    enableClipboard = true; # Clipboard history manager
     enableVPN = true; # VPN management widget
     enableDynamicTheming = true; # Wallpaper-based theming (matugen)
     enableAudioWavelength = true; # Audio visualizer (cava)
@@ -75,7 +76,6 @@
   programs = {
     hyprland.withUWSM = true;
     zsh.enable = true;
-    light.enable = true;
     dconf.enable = true;
   };
 
@@ -169,17 +169,8 @@
   programs.gamemode.enable = true;
   programs.steam.gamescopeSession.enable = true;
 
-  environment.systemPackages = with pkgs; [ mangohud ];
+  environment.systemPackages = with pkgs; [ mangohud brightnessctl ];
   environment.pathsToLink =
     [ "/share/applications" "/share/xdg-desktop-portal" ];
-
-  nixpkgs.config.allowUnfreePredicate = pkg:
-    builtins.elem (lib.getName pkg) [
-      "spotify"
-      # "nvidia-x11"
-      # "nvidia-settings"
-      # "steam"
-      # "steam-unwrapped"
-    ];
 }
 

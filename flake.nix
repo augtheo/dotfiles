@@ -41,10 +41,11 @@
       url = "github:adriankarlen/textfox";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    neovim = {
-      url = "github:augtheo/neovim";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # TODO: re-enable when Codeberg is back up
+    # neovim = {
+    #   url = "github:augtheo/neovim";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
     gwn = {
       url = "github:augtheo/gwn";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -174,13 +175,20 @@
           extraModules ? [ ],
           overlays,
         }:
+        let
+          pkgs = mkPkgs { inherit system overlays; };
+        in
         builder {
           inherit system;
           specialArgs = {
             inherit inputs;
-            pkgs = mkPkgs { inherit system overlays; };
           };
-          modules = [ ./hosts/${hostname}/configuration.nix ] ++ extraModules;
+          modules = [
+            ./hosts/${hostname}/configuration.nix
+            ({ ... }: {
+              nixpkgs.pkgs = pkgs;
+            })
+          ] ++ extraModules;
         };
 
     in
@@ -229,10 +237,6 @@
         system = "x86_64-linux";
         specialArgs = {
           inherit inputs;
-          pkgs = mkPkgs {
-            system = "x86_64-linux";
-            overlays = [ ];
-          };
         };
         format = "do";
         # Extracting the modules from the existing config to ensure parity
