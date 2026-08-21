@@ -25,6 +25,12 @@
       subdir = "skills";
     };
 
+    sources.unslop = {
+      input = "cursor-plugins";
+      subdir = "pstack/skills";
+      filter.nameRegex = "unslop";
+    };
+
     skills = {
       # Allowlist of discovered skill IDs (prefixed if idPrefix is set).
       # Run `nix run github:Kyure-A/agent-skills-nix#skills-list` against a

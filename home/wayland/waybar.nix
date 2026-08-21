@@ -106,7 +106,7 @@ in {
         tooltip-format-enumerate-connected = "{device_alias}	{device_address}";
         tooltip-format-enumerate-connected-battery =
           "{device_alias}	{device_address}	{device_battery_percentage}%";
-        on-click = "rofiBluetooth";
+        on-click = "vicinae vicinae://extensions/Gelei/bluetooth";
       };
       clock = { format = " "; };
 
@@ -182,6 +182,7 @@ in {
         format-linked = "󰈀 ";
         format-disabled = "󰖪 ";
         tooltip = false;
+        on-click = "vicinae vicinae://extensions/dagimg-dot/wifi-commander";
       };
 
       "network#2" = {
@@ -200,6 +201,7 @@ in {
           GW: {gwaddr}
 
           <span color='#a6da95'>󰁞 {bandwidthUpBits}</span>	<span color='#ee99a0'>󰁆 {bandwidthDownBits}</span>'';
+        on-click = "vicinae vicinae://extensions/dagimg-dot/wifi-commander";
         on-click-right = "kitty -e nmtui";
         max-length = "10";
       };

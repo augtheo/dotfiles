@@ -6,6 +6,7 @@
     users.augtheo = {
       imports = [
         inputs.hunk.homeManagerModules.default
+        inputs.handy.homeManagerModules.default
         ./home.nix
       ];
     };

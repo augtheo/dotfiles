@@ -58,6 +58,10 @@
       url = "github:augtheo/hunk-gh-import-review";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    handy = {
+      url = "github:cjpais/Handy";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     macshot-flake = {
       url = "github:augtheo/macshot-flake";
@@ -85,6 +89,10 @@
     };
     vicinae-extensions = {
       url = "github:vicinaehq/extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    vicinae-extensions-old = {
+      url = "github:vicinaehq/extensions/e01fe274f037e4d2b7436718258fa898f80dc4b2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     vicinae = {
@@ -118,6 +126,10 @@
     };
     anthropic-skills = {
       url = "github:anthropics/skills";
+      flake = false;
+    };
+    cursor-plugins = {
+      url = "github:cursor/plugins";
       flake = false;
     };
 
@@ -212,6 +224,7 @@
           hostname = "whirlpool";
           system = "x86_64-linux";
           builder = nixpkgs.lib.nixosSystem;
+          overlays = [ ];
           extraModules = [
             "${nixpkgs}/nixos/modules/virtualisation/digital-ocean-config.nix"
           ];

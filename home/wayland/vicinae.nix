@@ -33,11 +33,14 @@
       launcher_window = { opacity = 0.98; };
     };
     extensions =
-      with inputs.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system}; [
-        bluetooth
+      (with inputs.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system}; [
+        wifi-commander
+        hypr
         nix
         power-profile
-        # Extension names can be found in the link below, it's just the folder names
-      ];
+      ])
+      ++ (with inputs.vicinae-extensions-old.packages.${pkgs.stdenv.hostPlatform.system}; [
+        bluetooth
+      ]);
   };
 }

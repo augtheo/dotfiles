@@ -27,6 +27,7 @@ in
 
     ../../home/programs/spicetify.nix
     ../../home/programs/browsers.nix
+    ../../home/programs/agent-skills.nix
 
     ../../home/wayland
     ../../home/shell
@@ -83,6 +84,10 @@ in
       vesktop
 
       opencode
+
+      inputs.gwn.packages.${pkgs.stdenv.hostPlatform.system}.default
+      inputs.handy.packages.${pkgs.stdenv.hostPlatform.system}.handy
+      wtype
     ];
 
   home.file = {
@@ -114,6 +119,8 @@ in
       };
     };
   };
+
+  services.handy.enable = true;
 
   services = {
 

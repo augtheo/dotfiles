@@ -81,6 +81,7 @@ in {
         "$mainMod, SPACE, exec, vicinae toggle"
         "$mainMod, V, exec, vicinae vicinae://extensions/vicinae/clipboard/history"
         "$mainMod, B, exec, vicinae vicinae://extensions/Gelei/bluetooth"
+        "$mainMod, N, exec, vicinae vicinae://extensions/dagimg-dot/wifi-commander"
 
         #Rofi bindings
         "$mainMod, W, exec, rofiWallpaper"
@@ -89,7 +90,6 @@ in {
 
         "$mainMod, M, togglespecialworkspace, music"
 
-        "$mainMod, N, exec, rofiNetwork"
         "$mainMod, A, exec, rofiScreenshot"
         # "$mainMod, V, exec, rofiClipboard"
 
@@ -127,6 +127,9 @@ in {
         "$mainMod, 9, workspace, 9"
 
         "$mainMod, TAB, workspace, previous"
+
+        # Handy speech-to-text
+        "$mainMod, O, exec, handy --toggle-transcription"
 
         # Move active window to a workspace with mainMod + SHIFT + [0-9]
         "$mainMod SHIFT, 1, movetoworkspace, 1"

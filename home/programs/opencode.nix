@@ -9,5 +9,8 @@
       # plugin = [ "opencode-claude-code" ];
       lsp = true;
     };
+    tui = {
+      theme = "catppuccin";
+    };
   };
 }
