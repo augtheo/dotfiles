@@ -216,7 +216,6 @@
         };
         extensions.packages =
           with inputs.firefox-addons.packages.${pkgs.stdenv.hostPlatform.system}; [
-            firefox-color
             bitwarden
             ublock-origin
             sponsorblock
