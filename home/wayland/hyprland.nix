@@ -40,17 +40,32 @@ in {
           popups = true;
           popups_ignorealpha = 0.2;
         };
-
       };
-      gesture = "4, horizontal, workspace,";
 
-      # gestures = {
-      #   # See https://wiki.hyprland.org/Configuring/Variables/ for more
-      #   workspace_swipe = "on";
-      # };
+      animations = {
+        enabled = true;
+        bezier = [
+          "snappy, 0.05, 0.9, 0.1, 1.05"
+          "easeOutExpo, 0.16, 1, 0.3, 1"
+        ];
+        animation = [
+          "windows, 1, 3, snappy"
+          "windowsOut, 1, 3, default, popin 80%"
+          "border, 1, 5, default"
+          "fade, 1, 3, default"
+          "workspaces, 1, 3, easeOutExpo, slide"
+        ];
+      };
+
+      gesture = "3, horizontal, workspace,";
+
+      xwayland = {
+        force_zero_scaling = true;
+      };
 
       misc = {
         disable_hyprland_logo = true;
+        disable_splash_rendering = true;
         force_default_wallpaper = 0;
       };
 
@@ -75,6 +90,10 @@ in {
         '', switch:on:Lid Switch,exec,hyprctl keyword monitor "eDP-1, disable"''
         ''
           , switch:off:Lid Switch,exec,hyprctl keyword monitor "eDP-1, auto, auto, 2"''
+        ", XF86AudioMute, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        ", XF86AudioMicMute, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+        ", XF86AudioNext, exec, ${lib.getExe pkgs.playerctl} next"
+        ", XF86AudioPrev, exec, ${lib.getExe pkgs.playerctl} previous"
       ];
       bind = [
         # Vicinae bindings
@@ -106,14 +125,14 @@ in {
         # Move focus with mainMod + arrow keys
         "$mainMod, H, movefocus, l"
         "$mainMod, L, movefocus, r"
-        "$mainMod, J, movefocus, u"
-        "$mainMod, K, movefocus, d"
+        "$mainMod, J, movefocus, d"
+        "$mainMod, K, movefocus, u"
 
         # Move active window towards given direction
         "$mainMod SHIFT, H,  movewindow, l"
         "$mainMod SHIFT, L,  movewindow, r"
-        "$mainMod SHIFT, J,  movewindow, u"
-        "$mainMod SHIFT, K,  movewindow, d"
+        "$mainMod SHIFT, J,  movewindow, d"
+        "$mainMod SHIFT, K,  movewindow, u"
 
         # Switch workspaces with mainMod + [0-9]
         "$mainMod, 1, workspace, 1"
@@ -196,13 +215,14 @@ in {
           "match:namespace" = "notifications";
         }
       ];
-      # layerrule = [
-      #   "blur, waybar"
-      #   "animation slide, rofi"
-      #   "animation slide, notifications"
-      #
-      # ];
-      # windowrule = [ ];
+
+      windowrule = [
+        "suppress_event maximize, match:class .*"
+        "float on, match:title ^(Picture-in-Picture)$"
+        "pin on, match:title ^(Picture-in-Picture)$"
+        "float on, match:class ^(pavucontrol|org.pulseaudio.pavucontrol)$"
+        "float on, match:class ^(nm-connection-editor|blueman-manager)$"
+      ];
     };
   };
 }

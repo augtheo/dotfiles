@@ -106,6 +106,7 @@
     mac-app-util = {
       url = "github:hraban/mac-app-util";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.cl-nix-lite.inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # cognite-infra = {
@@ -113,7 +114,10 @@
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
-    claude-code.url = "github:sadjow/claude-code-nix";
+    claude-code = {
+      url = "github:sadjow/claude-code-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     opencode-flake = {
       url = "github:anomalyco/opencode";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -124,12 +128,12 @@
       url = "github:Kyure-A/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    anthropic-skills = {
-      url = "github:anthropics/skills";
-      flake = false;
-    };
     cursor-plugins = {
       url = "github:cursor/plugins";
+      flake = false;
+    };
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
       flake = false;
     };
 
@@ -216,6 +220,7 @@
           ];
           overlays = [
             inputs.firefox.overlays.default
+            inputs.opencode-flake.overlays.default
           ];
         };
 

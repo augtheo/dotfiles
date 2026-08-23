@@ -49,7 +49,7 @@ cassiopeia uses `backupFileExtension = "bak"` in home-manager; the others do not
 - **Waybar CSS is embedded** inside `home/wayland/waybar.nix` as a string, not a separate file.
 - **Rofi scripts are dynamic** — `home/scripts/rofi.nix` builds `rofiRunner`, `rofiPowerMenu`, `rofiWallpaper`, etc. via `pkgs.writeShellScriptBin`.
 - **Wayland modules (`home/wayland/`) only imported on carina.** Not included on cassiopeia (mac) or whirlpool (server).
-- **Two overlays differ per host:** carina gets `firefox-nightly-bin.overlay`; cassiopeia gets `nixpkgs-firefox-darwin.overlay` + `claude-code.overlays.default` + `opencode-flake.overlays.default`.
+- **Overlays differ per host:** carina gets `firefox-nightly-bin.overlay` + `opencode-flake.overlays.default`; cassiopeia gets `nixpkgs-firefox-darwin.overlay` + `claude-code.overlays.default` + `opencode-flake.overlays.default`.
 - **`cassiopeia/options.nix` exists but is unused** — its `home.nix` defines `userName` locally instead of importing it.
 - **Unfree packages** are allowlisted in `flake.nix` via `allowUnfreeList` and also redundantly in each host's `configuration.nix`.
 

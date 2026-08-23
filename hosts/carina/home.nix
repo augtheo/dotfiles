@@ -27,6 +27,7 @@ in
 
     ../../home/programs/spicetify.nix
     ../../home/programs/browsers.nix
+    ../../home/programs/opencode.nix
     ../../home/programs/agent-skills.nix
 
     ../../home/wayland
@@ -82,8 +83,6 @@ in
       nixfmt
 
       vesktop
-
-      opencode
 
       inputs.gwn.packages.${pkgs.stdenv.hostPlatform.system}.default
       inputs.handy.packages.${pkgs.stdenv.hostPlatform.system}.handy

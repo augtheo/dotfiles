@@ -14,21 +14,19 @@
     #   subdir            = ".";            # where SKILL.md dirs live inside the source
     #   filter.maxDepth   = null;           # null = unlimited, 1 = flat only
     #   filter.nameRegex  = null;           # restrict discovery by regex on rel path
-    sources.anthropic = {
-      input = "anthropic-skills";
-      subdir = "skills";
-      idPrefix = "anthropic";
-    };
-
     sources.hunk = {
       input = "hunk";
       subdir = "skills";
     };
 
-    sources.unslop = {
+    sources.pstack = {
       input = "cursor-plugins";
       subdir = "pstack/skills";
-      filter.nameRegex = "unslop";
+    };
+
+    sources.mattpocock = {
+      input = "mattpocock-skills";
+      subdir = "skills";
     };
 
     skills = {
@@ -38,7 +36,7 @@
       enable = [ ];
 
       # true             = every discovered skill from every source
-      # [ "anthropic" ]  = every skill from listed sources
+      # [ "pstack" ]    = every skill from listed sources
       # false            = only what's in `enable` / `explicit`
       enableAll = true;
 
