@@ -3,7 +3,6 @@
 {
   imports = [
     inputs.disko.nixosModules.default
-    # inputs.dms.nixosModules.greeter
     ./disk-config.nix
     ./hardware-configuration.nix
 
@@ -40,26 +39,7 @@
     enableDefaultPackages = true;
     packages = with pkgs; [ font-awesome nerd-fonts.jetbrains-mono ];
   };
-  services.displayManager.dms-greeter = {
-    enable = true;
-    compositor.name = "hyprland"; # Or "hyprland" or "sway"
-  };
   programs.hyprland.enable = true;
-  programs.dms-shell = {
-    enable = true;
-
-    systemd = {
-      enable = true; # Systemd service for auto-start
-      restartIfChanged = true; # Auto-restart dms.service when dms-shell changes
-    };
-
-    # Core features
-    enableSystemMonitoring = true; # System monitoring widgets (dgop)
-    enableVPN = true; # VPN management widget
-    enableDynamicTheming = true; # Wallpaper-based theming (matugen)
-    enableAudioWavelength = true; # Audio visualizer (cava)
-    enableCalendarEvents = true; # Calendar integration (khal)
-  };
 
   programs.uwsm = {
     enable = true;
@@ -103,15 +83,13 @@
     #   };
     # };
 
-    # greetd = {
-    #   enable = true;
-    #   settings = {
-    #     default_session = {
-    #       command =
-    #         "${pkgs.tuigreet}/bin/tuigreet --time exec uwsm start hyprland.desktop";
-    #     };
-    #   };
-    # };
+    greetd = {
+      enable = true;
+      settings = {
+        default_session.command =
+          "${pkgs.tuigreet}/bin/tuigreet --time --cmd 'uwsm start hyprland.desktop'";
+      };
+    };
 
     syncthing = {
       enable = true;

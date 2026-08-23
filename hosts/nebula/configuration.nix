@@ -32,26 +32,7 @@
     enableDefaultPackages = true;
     packages = with pkgs; [ font-awesome nerd-fonts.jetbrains-mono ];
   };
-  services.displayManager.dms-greeter = {
-    enable = true;
-    compositor.name = "hyprland";
-  };
   programs.hyprland.enable = true;
-  programs.dms-shell = {
-    enable = true;
-
-    systemd = {
-      enable = true;
-      restartIfChanged = true;
-    };
-
-    enableSystemMonitoring = true;
-    enableClipboard = true;
-    enableVPN = true;
-    enableDynamicTheming = true;
-    enableAudioWavelength = true;
-    enableCalendarEvents = true;
-  };
 
   programs.uwsm = {
     enable = true;
@@ -67,6 +48,14 @@
   environment.variables = { NIXOS_OZONE_WL = "1"; };
 
   services = {
+    greetd = {
+      enable = true;
+      settings = {
+        default_session.command =
+          "${pkgs.tuigreet}/bin/tuigreet --time --cmd 'uwsm start hyprland.desktop'";
+      };
+    };
+
     logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
 
     pipewire = {
