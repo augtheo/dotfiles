@@ -1,10 +1,26 @@
-{ config, lib, pkgs, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  wallpaper = ./../../wallpapers/desktop.jpg;
+in
+{
   services.hyprpaper = {
     enable = true;
 
     settings = {
-      preload = [ "/tmp/wallpaper" ];
-      wallpaper = [ ",/tmp/wallpaper" ];
+      splash = false;
+      ipc = true;
+      wallpaper = [
+        {
+          monitor = "";
+          path = "${wallpaper}";
+          fit_mode = "cover";
+        }
+      ];
     };
   };
 }

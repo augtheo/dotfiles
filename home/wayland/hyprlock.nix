@@ -1,8 +1,15 @@
-{ config, inputs, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 let
   font_family = "JetBrains Mono Nerd Font Mono";
   theme = import ./../../themes/mocha.nix;
-in {
+  lockscreen = ./../../wallpapers/lock.jpg;
+in
+{
   programs.hyprlock = {
     enable = true;
 
@@ -17,38 +24,41 @@ in {
         no_fade_in = true;
       };
 
-      background = [{
-        monitor = "";
-        path = "/tmp/wallpaper";
-        blur_passes = 2;
-      }];
+      background = [
+        {
+          monitor = "";
+          path = "${lockscreen}";
+          blur_passes = 2;
+        }
+      ];
 
-      input-field = [{
-        monitor = "";
+      input-field = [
+        {
+          monitor = "";
 
-        size = "300, 50";
+          size = "300, 50";
 
-        outline_thickness = 4;
+          outline_thickness = 4;
 
-        fade_on_empty = false;
-        dots_spacing = 0.2;
-        dots_center = true;
+          fade_on_empty = false;
+          dots_spacing = 0.2;
+          dots_center = true;
 
-        dots_size = "0.2";
-        outer_color = "$accent";
-        inner_color = "$surface0";
-        font_color = "$text";
-        placeholder_text = ''
-          <span foreground="##$textAlpha"><i>󰌾 Logged in as </i><span foreground="##$accentAlpha">$USER</span></span>'';
-        hide_input = false;
-        check_color = "$accent";
-        fail_color = "$red";
-        fail_text = "<i>$FAIL <b>($ATTEMPTS)</b></i>";
-        capslock_color = "$yellow";
-        position = "0, -47";
-        halign = "center";
-        valign = "center";
-      }];
+          dots_size = "0.2";
+          outer_color = "$accent";
+          inner_color = "$surface0";
+          font_color = "$text";
+          placeholder_text = ''<span foreground="##$textAlpha"><i>󰌾 Logged in as </i><span foreground="##$accentAlpha">$USER</span></span>'';
+          hide_input = false;
+          check_color = "$accent";
+          fail_color = "$red";
+          fail_text = "<i>$FAIL <b>($ATTEMPTS)</b></i>";
+          capslock_color = "$yellow";
+          position = "0, -47";
+          halign = "center";
+          valign = "center";
+        }
+      ];
 
       label = [
         # TIME
