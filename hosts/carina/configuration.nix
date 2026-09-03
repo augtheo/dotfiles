@@ -1,4 +1,10 @@
-{ config, inputs, lib, pkgs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -21,6 +27,15 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # Pretty boot: plymouth splash (also renders the LUKS unlock prompt)
+  boot.initrd.systemd.enable = true;
+  boot.kernelParams = [ "quiet" ];
+  boot.plymouth = {
+    enable = true;
+    theme = "catppuccin-mocha";
+    themePackages = [ (pkgs.catppuccin-plymouth.override { variant = "mocha"; }) ];
+  };
+
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
 
@@ -29,21 +44,23 @@
   networking.hostName = "carina"; # Define your hostname.
   # Pick only one of the below networking options.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  networking.networkmanager.enable =
-    true; # Easiest to use and most distros use this by default.
+  networking.networkmanager.enable = true; # Easiest to use and most distros use this by default.
 
   # Set your time zone.
   time.timeZone = "Asia/Kolkata";
 
   fonts = {
     enableDefaultPackages = true;
-    packages = with pkgs; [ font-awesome nerd-fonts.jetbrains-mono ];
+    packages = with pkgs; [
+      font-awesome
+      nerd-fonts.jetbrains-mono
+    ];
   };
   programs.hyprland.enable = true;
 
   programs.uwsm = {
     enable = true;
-    # You must configure the waylandCompositors suboptions so that UWSM knows which compositors to manage. 
+    # You must configure the waylandCompositors suboptions so that UWSM knows which compositors to manage.
     # waylandCompositors = {
     #   hyprland = {
     #     prettyName = "Hyprland";
@@ -59,7 +76,9 @@
     dconf.enable = true;
   };
 
-  environment.variables = { NIXOS_OZONE_WL = "1"; };
+  environment.variables = {
+    NIXOS_OZONE_WL = "1";
+  };
 
   services = {
     #auto-cpufreq.enable = true;
@@ -83,12 +102,11 @@
     #   };
     # };
 
-    greetd = {
+    displayManager.sddm = {
       enable = true;
-      settings = {
-        default_session.command =
-          "${pkgs.tuigreet}/bin/tuigreet --time --cmd 'uwsm start hyprland.desktop'";
-      };
+      wayland.enable = true;
+      # Catppuccin Mocha to match plymouth / hyprland (mauve accent).
+      theme = "catppuccin-mocha-mauve";
     };
 
     syncthing = {
@@ -98,7 +116,10 @@
     };
   };
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   #gaming
   hardware.graphics = {
@@ -147,8 +168,18 @@
   programs.gamemode.enable = true;
   programs.steam.gamescopeSession.enable = true;
 
-  environment.systemPackages = with pkgs; [ mangohud brightnessctl ];
-  environment.pathsToLink =
-    [ "/share/applications" "/share/xdg-desktop-portal" ];
+  environment.systemPackages = with pkgs; [
+    mangohud
+    brightnessctl
+    (catppuccin-sddm.override {
+      flavor = "mocha";
+      accent = "mauve";
+      font = "JetBrainsMono Nerd Font";
+      fontSize = "11";
+    })
+  ];
+  environment.pathsToLink = [
+    "/share/applications"
+    "/share/xdg-desktop-portal"
+  ];
 }
-
