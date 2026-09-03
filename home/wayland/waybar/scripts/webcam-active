@@ -1,0 +1,18 @@
+#!/usr/bin/env perl
+# prints a webcam glyph when any process holds /dev/video*
+use strict;
+use warnings;
+binmode STDOUT, ":encoding(UTF-8)";
+opendir my $procd, "/proc" or exit 0;
+for my $pid (grep { /^\d+$/ } readdir $procd) {
+    opendir my $fdd, "/proc/$pid/fd" or next;
+    while (my $e = readdir $fdd) {
+        my $t = readlink "/proc/$pid/fd/$e";
+        next unless defined $t;
+        if ($t =~ m{^/dev/video}) {
+            print chr(0xF05A0);
+            exit 0;
+        }
+    }
+}
+exit 0;

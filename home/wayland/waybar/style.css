@@ -1,0 +1,69 @@
+/* Catppuccin Mocha */
+@define-color crust #11111b;
+@define-color mantle #181825;
+@define-color surface0 #313244;
+@define-color mauve #cba6f7;
+@define-color peach #fab387;
+@define-color green #a6e3a1;
+@define-color blue #89b4fa;
+@define-color red #f38ba8;
+
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrainsMono Nerd Font";
+  font-weight: bold;
+}
+
+window#waybar {
+  background-color: @mantle;
+}
+
+/* right side: plain white text, no boxes */
+#privacy,
+#custom-webcam,
+#tray,
+#pulseaudio,
+#network,
+#battery {
+  color: #ffffff;
+  padding: 0 8px;
+}
+
+#custom-webcam.empty {
+  padding: 0;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+}
+
+/* left side */
+#workspaces {
+  background-color: @surface0;
+  margin: 6px 0 6px 6px;
+}
+
+#workspaces button {
+  color: @text;
+  padding: 0 6px;
+}
+
+#workspaces button:hover {
+  color: @crust;
+  background-color: @peach;
+}
+
+#workspaces button.active {
+  color: @crust;
+  background-color: @green;
+}
+
+#clock {
+  color: @blue;
+  padding: 0 10px;
+}
