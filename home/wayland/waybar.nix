@@ -205,7 +205,7 @@ in
       * {
         border: none;
         border-radius: 0;
-        font-family: "JetBrainsMono Nerd Font";
+        font-family: "${theme.fontName}";
         font-weight: bold;
       }
 

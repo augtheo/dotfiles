@@ -38,6 +38,11 @@ let
     muted = "subtext0";
   };
 
+  # Desktop-wide typography. Fonts are orthogonal to color flavor, but they are
+  # exposed on every theme so consumers share a single appearance seam.
+  fontName = "JetBrainsMono Nerd Font";
+  fontSize = 14;
+
   # Bare hex, no leading "#": { mauve = "cba6f7"; ... }
   bare = flavor: builtins.mapAttrs (name: c: builtins.substring 1 6 c.hex) palette.${flavor}.colors;
 
@@ -189,7 +194,7 @@ let
       accentName = if accent == null then defaultAccent flavor else accent;
     in
     {
-      inherit flavor;
+      inherit flavor fontName fontSize;
       accent = accentName;
       palette = bare flavor;
       css = mkCss { inherit flavor accentName; };

@@ -319,6 +319,8 @@
             latte-accent-hex = latte.css.accent == "#e64553";
             latte-light-variant = latte.vicinae.meta.variant == "light";
             accent-override = (themes.mocha { accent = "pink"; }).css.accent == "#f5c2e7";
+            fontName = mocha.fontName == "JetBrainsMono Nerd Font";
+            fontSize = mocha.fontSize == 14;
           };
           failed = builtins.filter (n: !assertions.${n}) (builtins.attrNames assertions);
         in

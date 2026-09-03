@@ -5,8 +5,8 @@
   ...
 }:
 let
-  font_family = "JetBrains Mono Nerd Font Mono";
   theme = (import ./../../themes/mocha.nix) { };
+  font_family = theme.fontName;
   lockscreen = ./../../wallpapers/lock.jpg;
 in
 {

@@ -48,8 +48,8 @@ in
       }
 
       * {
-        font-family: "JetBrainsMono Nerd Font", sans-serif;
-        font-size: 14px;
+        font-family: "${theme.fontName}", sans-serif;
+        font-size: ${toString theme.fontSize}px;
       }
 
       .notification-row {
@@ -122,7 +122,7 @@ in
 
       .control-center-list-placeholder label {
         color: ${c.text};
-        font-size: 14px;
+        font-size: ${toString theme.fontSize}px;
       }
 
       .widget-title {

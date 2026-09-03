@@ -1,4 +1,7 @@
 { pkgs, ... }:
+let
+  theme = (import ./../../themes/mocha.nix) { };
+in
 {
   programs.kitty = {
     enable = true;
@@ -6,8 +9,8 @@
     themeFile = "Catppuccin-Mocha";
 
     font = {
-      name = "JetBrainsMono Nerd Font"; # TODO: Restructure config
-      size = 13;
+      name = theme.fontName;
+      size = theme.fontSize;
     };
     shellIntegration = {
       mode = "no-cursor";

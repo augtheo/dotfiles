@@ -5,7 +5,7 @@ Declarative computing environments: NixOS hosts (carina, nebula, whirlpool) and 
 ## Language
 
 **Theme module**:
-The single seam through which colour data is consumed across the desktop. Exposes canonical palette data plus format adapters; consumers never hardcode hex values.
+The single seam through which desktop appearance is consumed. Exposes canonical palette data plus format adapters and the shared typography (font name + base size); consumers never hardcode hex values or font strings.
 _Avoid_: palette file, colors.nix
 
 **Flavor**:

@@ -33,8 +33,8 @@ in
       search_files_in_root = true;
       font = {
         normal = {
-          size = 12;
-          normal = "Maple Nerd Font";
+          size = theme.fontSize;
+          normal = theme.fontName;
         };
       };
       theme = {

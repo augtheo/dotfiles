@@ -6,6 +6,9 @@
   ...
 }:
 
+let
+  theme = (import ./../../themes/mocha.nix) { };
+in
 {
   imports = [
     inputs.disko.nixosModules.default
@@ -174,7 +177,7 @@
     (catppuccin-sddm.override {
       flavor = "mocha";
       accent = "mauve";
-      font = "JetBrainsMono Nerd Font";
+      font = theme.fontName;
       fontSize = "11";
     })
   ];
