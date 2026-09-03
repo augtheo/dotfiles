@@ -1,18 +1,16 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   timeout = 300;
 
-  suspendScript = pkgs.writeShellScript "suspend-script" ''
-    ${lib.getExe pkgs.playerctl} -a status | ${
-      lib.getExe pkgs.ripgrep
-    } Playing -q
-    if [ $? == 1 ]; then
-      ${pkgs.systemd}/bin/systemctl suspend
-    fi
-  '';
-  brillo = lib.getExe pkgs.brillo;
+  brightnessctl = lib.getExe pkgs.brightnessctl;
 
-in {
+in
+{
   services.hypridle = {
     enable = true;
     settings = {
@@ -24,18 +22,15 @@ in {
       listener = [
         {
           timeout = timeout - 10;
-          on-timeout = "${brillo} -O; ${brillo} -u 1000000 -S 10";
-          on-resume = "${brillo} -I -u 500000";
+          # Save current brightness, then dim to 10%. Restore on activity.
+          on-timeout = "${brightnessctl} -s set 10%";
+          on-resume = "${brightnessctl} -r";
         }
         {
           inherit timeout;
           on-timeout = "hyprctl dispatch dpms off";
           on-resume = "hyprctl dispatch dpms on";
         }
-        # {
-        #   timeout = timeout + 10;
-        #   on-timeout = suspendScript.outPath;
-        # }
       ];
     };
   };
