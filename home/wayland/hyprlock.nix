@@ -6,17 +6,14 @@
 }:
 let
   font_family = "JetBrains Mono Nerd Font Mono";
-  theme = import ./../../themes/mocha.nix;
+  theme = (import ./../../themes/mocha.nix) { };
   lockscreen = ./../../wallpapers/lock.jpg;
 in
 {
   programs.hyprlock = {
     enable = true;
 
-    settings = theme // {
-
-      "$accent" = "$mauve";
-      "$accentAlpha" = "$mauveAlpha";
+    settings = theme.hyprland // {
 
       general = {
         disable_loading_bar = true;

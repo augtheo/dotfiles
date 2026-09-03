@@ -1,12 +1,29 @@
-{ pkgs, inputs, lib, ... }: {
+{
+  pkgs,
+  inputs,
+  lib,
+  ...
+}:
+let
+  theme = (import ./../../themes/mocha.nix) { };
+  tomlFormat = pkgs.formats.toml { };
+
+  catppuccinMocha = tomlFormat.generate "catppuccin-mocha.toml" theme.vicinae;
+in
+{
 
   imports = [ inputs.vicinae.homeManagerModules.default ];
+
+  xdg.dataFile."vicinae/themes/catppuccin-mocha.toml".source = catppuccinMocha;
+
   services.vicinae = {
     enable = true;
     systemd = {
       enable = true;
       autoStart = true; # default: false
-      environment = { USE_LAYER_SHELL = 1; };
+      environment = {
+        USE_LAYER_SHELL = 1;
+      };
     };
     settings = {
       close_on_focus_loss = true;
@@ -26,11 +43,13 @@
           icon_theme = "default";
         };
         dark = {
-          name = "vicinae-dark";
+          name = "catppuccin-mocha";
           icon_theme = "default";
         };
       };
-      launcher_window = { opacity = 0.98; };
+      launcher_window = {
+        opacity = 0.98;
+      };
     };
     extensions =
       (with inputs.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system}; [

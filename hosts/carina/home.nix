@@ -108,9 +108,9 @@ in
     enable = true;
     gtk4.theme = config.gtk.theme;
     theme = {
-      name = "Catppuccin-Mocha-Compact-Pink-Dark";
+      name = "Catppuccin-Mocha-Compact-Mauve-Dark";
       package = pkgs.catppuccin-gtk.override {
-        accents = [ "pink" ];
+        accents = [ "mauve" ];
         size = "compact";
         tweaks = [ "rimless" ];
         variant = "mocha";

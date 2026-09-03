@@ -204,7 +204,8 @@
             ({ ... }: {
               nixpkgs.pkgs = pkgs;
             })
-          ] ++ extraModules;
+          ]
+          ++ extraModules;
         };
 
     in
@@ -289,6 +290,49 @@
           inherit system;
           overlays = [ ];
         }).nixfmt
+      );
+
+      # --- Theme module interface checks ---
+      checks = forAllSystems (
+        system:
+        let
+          pkgs = mkPkgs {
+            inherit system;
+            overlays = [ ];
+          };
+          themes = import ./themes;
+          mocha = themes.mocha { };
+          latte = themes.latte { };
+          assertions = {
+            hyprland-accent-var = mocha.hyprland."$accent" == "rgb(cba6f7)";
+            hyprland-alpha-var = mocha.hyprland."$mauveAlpha" == "cba6f7";
+            hyprland-role-alias = mocha.hyprland."$border" == "rgb(313244)";
+            css-accent-role = mocha.css.accent == "#cba6f7";
+            css-border-role = mocha.css.border == "#313244";
+            css-muted-role = mocha.css.muted == "#a6adc8";
+            css-raw-palette = mocha.css.mauve == "#cba6f7";
+            palette-bare-hex = mocha.palette.base == "1e1e2e";
+            vicinae-core-accent = mocha.vicinae.colors.core.accent == "#cba6f7";
+            vicinae-dark-variant = mocha.vicinae.meta.variant == "dark";
+            vicinae-accent-magenta = mocha.vicinae.colors.accents.magenta == "#cba6f7";
+            latte-default-accent = latte.accent == "maroon";
+            latte-accent-hex = latte.css.accent == "#e64553";
+            latte-light-variant = latte.vicinae.meta.variant == "light";
+            accent-override = (themes.mocha { accent = "pink"; }).css.accent == "#f5c2e7";
+          };
+          failed = builtins.filter (n: !assertions.${n}) (builtins.attrNames assertions);
+        in
+        {
+          themes = pkgs.runCommand "theme-interface-check" { } (
+            if failed == [ ] then
+              ''
+                echo "theme module interface OK (${toString (builtins.length (builtins.attrNames assertions))} assertions passed)" > "$out"
+              ''
+            else
+              builtins.concatStringsSep "\n" (map (n: "echo 'theme check failed: ${n}' >&2") failed)
+              + "\necho 'theme module interface check failed' >&2\nexit 1"
+          );
+        }
       );
     };
 }

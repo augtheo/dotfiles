@@ -1,13 +1,14 @@
 { pkgs, lib, ... }:
 
 let
-  theme = import ./../../themes/mocha.nix;
+  theme = (import ./../../themes/mocha.nix) { };
+  swayosd = lib.getExe' pkgs.swayosd "swayosd-client";
 in
 {
   wayland.windowManager.hyprland = {
     enable = true;
     systemd.enable = false;
-    settings = theme // {
+    settings = theme.hyprland // {
       "$mainMod" = "SUPER";
 
       exec-once = [ "wl-paste --watch cliphist store" ];
@@ -93,27 +94,30 @@ in
       bindl = [
         '', switch:on:Lid Switch,exec,hyprctl keyword monitor "eDP-1, disable"''
         '', switch:off:Lid Switch,exec,hyprctl keyword monitor "eDP-1, auto, auto, 2"''
-        ", XF86AudioMute, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-mute @DEFAULT_AUDIO_SINK@ toggle"
-        ", XF86AudioMicMute, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+        ", XF86AudioMute, exec, ${swayosd} --output-volume mute-toggle"
+        ", XF86AudioMicMute, exec, ${swayosd} --input-volume mute-toggle"
+        ", Caps_Lock, exec, ${swayosd} --caps-lock"
         ", XF86AudioNext, exec, ${lib.getExe pkgs.playerctl} next"
         ", XF86AudioPrev, exec, ${lib.getExe pkgs.playerctl} previous"
       ];
       bind = [
         # Vicinae bindings
         "$mainMod, SPACE, exec, vicinae toggle"
+        "$mainMod, R, exec, vicinae vicinae://open?popToRoot=true"
         "$mainMod, V, exec, vicinae vicinae://extensions/vicinae/clipboard/history"
         "$mainMod, B, exec, vicinae vicinae://extensions/Gelei/bluetooth"
         "$mainMod, N, exec, vicinae vicinae://extensions/dagimg-dot/wifi-commander"
 
+        # SwayNC
+        "$mainMod SHIFT, N, exec, ${lib.getExe' pkgs.swaynotificationcenter "swaync-client"} -t -sw"
+
         #Rofi bindings
         "$mainMod, W, exec, rofiWallpaper"
-        "$mainMod, R, exec, rofiRunner"
         "$mainMod, X, exec, vicinae vicinae://extensions/vicinae/power"
 
         "$mainMod, M, togglespecialworkspace, music"
 
         "$mainMod, A, exec, rofiScreenshot"
-        # "$mainMod, V, exec, rofiClipboard"
 
         #Hyprland
 
@@ -172,14 +176,14 @@ in
       bindle = [
 
         # TODO: Make brightness adjustable for external monitors
-        ", XF86MonBrightnessDown, exec, ${lib.getExe pkgs.brightnessctl} set 20-"
-        ", XF86MonBrightnessUp, exec, ${lib.getExe pkgs.brightnessctl} set 20+"
+        ", XF86MonBrightnessDown, exec, ${swayosd} --brightness lower"
+        ", XF86MonBrightnessUp, exec, ${swayosd} --brightness raise"
 
         ", XF86AudioPause, exec, ${lib.getExe pkgs.playerctl} pause"
         ", XF86AudioPlay, exec, ${lib.getExe pkgs.playerctl} play"
 
-        ", XF86AudioLowerVolume, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-"
-        ", XF86AudioRaiseVolume, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"
+        ", XF86AudioLowerVolume, exec, ${swayosd} --output-volume lower --max-volume 100"
+        ", XF86AudioRaiseVolume, exec, ${swayosd} --output-volume raise --max-volume 100"
       ];
 
       layerrule = [
@@ -206,8 +210,13 @@ in
         }
         {
           name = "layerrule-3";
-          animation = "slide";
-          "match:namespace" = "notifications";
+          animation = "slide right";
+          "match:namespace" = "swaync-notification-window";
+        }
+        {
+          name = "swaync-control-center";
+          animation = "slide right";
+          "match:namespace" = "swaync-control-center";
         }
       ];
 

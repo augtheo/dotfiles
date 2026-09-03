@@ -1,4 +1,8 @@
 { ... }:
+let
+  theme = (import ./../../themes/mocha.nix) { };
+  c = theme.css;
+in
 {
   programs.waybar = {
     enable = true;
@@ -188,15 +192,15 @@
 
     style = ''
       /* Catppuccin Mocha */
-      @define-color crust #11111b;
-      @define-color mantle #181825;
-      @define-color surface0 #313244;
-      @define-color mauve #cba6f7;
-      @define-color peach #fab387;
-      @define-color green #a6e3a1;
-      @define-color blue #89b4fa;
-      @define-color red #f38ba8;
-      @define-color text #cdd6f4;
+      @define-color crust ${c.crust};
+      @define-color mantle ${c.mantle};
+      @define-color surface0 ${c.surface0};
+      @define-color mauve ${c.mauve};
+      @define-color peach ${c.peach};
+      @define-color green ${c.green};
+      @define-color blue ${c.blue};
+      @define-color red ${c.red};
+      @define-color text ${c.text};
 
       * {
         border: none;

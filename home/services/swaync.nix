@@ -1,6 +1,7 @@
 { ... }:
 let
-  theme = import ./../../themes/mocha.nix;
+  theme = (import ./../../themes/mocha.nix) { };
+  c = theme.css;
 in
 {
   services.swaync = {
@@ -39,9 +40,13 @@ in
       };
     };
 
-    # Catppuccin Mocha. mocha.nix stores colours as hyprland "rrggbbaa" strings
-    # (e.g. "rgb(cba6f7)"), which is not CSS, so the hex values are inlined here.
+    # Catppuccin Mocha, projected through the theme module's css adapter
+    # (theme.css: palette "#hex" plus semantic roles).
     style = ''
+      :root {
+        --border-radius: 0px;
+      }
+
       * {
         font-family: "JetBrainsMono Nerd Font", sans-serif;
         font-size: 14px;
@@ -52,52 +57,55 @@ in
       }
 
       .notification {
-        border-radius: 12px;
+        border-radius: 0;
         margin: 6px 12px;
         padding: 0;
-        background: #1e1e2e;
-        border: 2px solid #313244;
+        background: ${c.bg};
+        border: 1px solid ${c.border};
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
       }
 
       .notification.critical {
-        border-color: #f38ba8;
+        border-color: ${c.danger};
       }
 
       .notification-content {
         padding: 10px;
-        color: #cdd6f4;
+        color: ${c.text};
       }
 
       .notification-default-action,
       .notification-action {
         background: transparent;
-        color: #cdd6f4;
+        color: ${c.text};
         border: none;
+        border-radius: 0;
       }
 
       .notification-action:hover,
       .notification-default-action:hover {
-        background: #313244;
+        background: ${c.surface};
       }
 
       .close-button {
-        background: #f38ba8;
-        color: #1e1e2e;
-        border-radius: 8px;
+        background: ${c.danger};
+        color: ${c.bg};
+        border-radius: 0;
         margin: 6px;
         padding: 2px 6px;
       }
 
       .control-center {
-        background: #181825;
-        border: 2px solid #313244;
-        border-radius: 14px;
+        background: ${c.mantle};
+        border: 1px solid ${c.border};
+        border-radius: 0;
         margin: 12px;
         padding: 12px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
       }
 
       .control-center .notification {
-        background: #1e1e2e;
+        background: ${c.bg};
       }
 
       /* The "No Notifications" placeholder. Hide the blurry scaled-up
@@ -113,54 +121,54 @@ in
       }
 
       .control-center-list-placeholder label {
-        color: #cdd6f4;
+        color: ${c.text};
         font-size: 14px;
       }
 
       .widget-title {
-        color: #cdd6f4;
+        color: ${c.text};
         font-size: 16px;
         margin: 4px 8px 10px 8px;
       }
 
       .widget-title > button {
-        background: #313244;
-        color: #cdd6f4;
-        border-radius: 8px;
+        background: ${c.surface};
+        color: ${c.text};
+        border-radius: 0;
         padding: 4px 10px;
       }
 
       .widget-title > button:hover {
-        background: #45475a;
+        background: ${c.surface1};
       }
 
       .widget-dnd {
-        color: #cdd6f4;
+        color: ${c.text};
         margin: 4px 8px;
       }
 
       .widget-dnd > switch {
-        background: #313244;
-        border-radius: 12px;
+        background: ${c.surface};
+        border-radius: 0;
       }
 
       .widget-dnd > switch:checked {
-        background: #cba6f7;
+        background: ${c.accent};
       }
 
       .widget-dnd > switch slider {
-        background: #cdd6f4;
-        border-radius: 12px;
+        background: ${c.text};
+        border-radius: 0;
       }
 
       progressbar,
       progress,
       trough {
-        border-radius: 8px;
+        border-radius: 0;
       }
 
       progressbar progress {
-        background: #cba6f7;
+        background: ${c.accent};
       }
     '';
   };

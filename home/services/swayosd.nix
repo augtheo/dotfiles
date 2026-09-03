@@ -1,12 +1,13 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 let
-  # Catppuccin Mocha. mocha.nix stores colours as hyprland "rgb(rrggbb)" strings,
-  # not CSS, so the hex values are inlined here (same approach as swaync.nix).
+  theme = (import ./../../themes/mocha.nix) { };
+  c = theme.css;
+  # Catppuccin Mocha, projected through the theme module's css adapter.
   style = pkgs.writeText "swayosd-style.css" ''
     window#osd {
       border-radius: 16px;
-      border: 2px solid #313244;
-      background: #1e1e2e;
+      border: 2px solid ${c.surface};
+      background: ${c.bg};
     }
 
     window#osd #container {
@@ -15,7 +16,7 @@ let
 
     window#osd image,
     window#osd label {
-      color: #cdd6f4;
+      color: ${c.text};
     }
 
     window#osd progressbar:disabled,
@@ -34,34 +35,22 @@ let
       min-height: 8px;
       border-radius: 999px;
       border: none;
-      background: #313244;
+      background: ${c.surface};
     }
 
     window#osd progress {
       min-height: 8px;
       border-radius: 999px;
       border: none;
-      background: #cba6f7;
+      background: ${c.accent};
     }
   '';
 in
 {
   # swayosd-server renders the on-screen slider; swayosd-client (used in the
   # hyprland keybinds) sends it brightness / volume / caps-lock events.
-  home.packages = [ pkgs.swayosd ];
-
-  systemd.user.services.swayosd = {
-    Unit = {
-      Description = "swayosd on-screen-display server";
-      PartOf = [ config.wayland.systemd.target ];
-      After = [ config.wayland.systemd.target ];
-      ConditionEnvironment = "WAYLAND_DISPLAY";
-    };
-    Service = {
-      Type = "simple";
-      ExecStart = "${pkgs.swayosd}/bin/swayosd-server --style ${style}";
-      Restart = "on-failure";
-    };
-    Install.WantedBy = [ config.wayland.systemd.target ];
+  services.swayosd = {
+    enable = true;
+    stylePath = style;
   };
 }
