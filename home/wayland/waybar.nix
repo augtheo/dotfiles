@@ -1,21 +1,277 @@
+{ ... }:
 {
-  config,
-  lib,
-  ...
-}: {
   programs.waybar = {
     enable = true;
     systemd.enable = true;
+
+    settings.mainBar = {
+      position = "top";
+      layer = "top";
+
+      modules-left = [
+        "clock"
+        "hyprland/workspaces"
+      ];
+
+      modules-right = [
+        "privacy"
+        "custom/webcam"
+        "tray"
+        "idle_inhibitor"
+        "pulseaudio"
+        "network"
+        "battery"
+        "custom/swaync"
+      ];
+
+      battery = {
+        interval = 5;
+        format = "{icon} {capacity}%";
+        format-charging = "󰂄 {capacity}%";
+        format-warning = "Low {capacity}%";
+        states = {
+          warning = 20;
+        };
+        tooltip = false;
+        format-icons = [
+          "󰁺"
+          "󰁼"
+          "󰁿"
+          "󰁹"
+        ];
+      };
+
+      clock = {
+        format = "{:%I:%M %p}";
+        format-alt = "{:%a %b %d, %G}";
+        tooltip-format = "<tt><small>{calendar}</small></tt>";
+        actions = {
+          on-click-right = "mode";
+        };
+        calendar = {
+          mode = "month";
+          mode-mon-col = 3;
+          weeks-pos = "right";
+          on-scroll = 1;
+          on-click-right = "mode";
+          format = {
+            months = "<span color='#f4dbd6'><b>{}</b></span>";
+            days = "<span color='#cad3f5'><b>{}</b></span>";
+            weeks = "<span color='#c6a0f6'><b>W{}</b></span>";
+            weekdays = "<span color='#a6da95'><b>{}</b></span>";
+            today = "<span color='#8bd5ca'><b><u>{}</u></b></span>";
+          };
+        };
+        interval = 60;
+      };
+
+      "hyprland/workspaces" = {
+        disable-scroll = true;
+        format = "{icon}";
+        on-click = "activate";
+        format-icons = {
+          "1" = "1";
+          "2" = "2";
+          "3" = "3";
+          "4" = "4";
+          "5" = "5";
+          "6" = "6";
+          "7" = "7";
+          "8" = "8";
+          "9" = "9";
+          urgent = "";
+          default = "";
+          sort-by-number = true;
+        };
+      };
+
+      network = {
+        format-icons = [
+          "󰤯 "
+          "󰤟 "
+          "󰤢 "
+          "󰤥 "
+          "󰤨 "
+        ];
+        interval = 5;
+        format-wifi = "{icon} {essid}";
+        format-disconnected = "󰤫";
+        format-ethernet = "󰈀 {ipaddr}";
+        format-linked = "󰈀 {ifname}";
+        format-disabled = "󰖪 Disabled";
+        tooltip = false;
+        on-click = "vicinae vicinae://extensions/dagimg-dot/wifi-commander";
+        max-length = 14;
+      };
+
+      tray = {
+        icon-size = 16;
+        spacing = 8;
+      };
+
+      pulseaudio = {
+        format = "{icon} {volume}%";
+        format-muted = "󰸈 {volume}%";
+        format-icons = {
+          headphone = "󰋎";
+          hands-free = "󰋐";
+          headset = "󰋎";
+          phone = "";
+          portable = "";
+          car = "";
+          default = [
+            "󰕿"
+            "󰖀"
+            "󰕾"
+          ];
+        };
+        scroll-step = 5.0;
+        on-click = "pulsemixer --toggle-mute";
+        on-click-right = "kitty -e pulsemixer";
+        smooth-scrolling-threshold = 1;
+        tooltip = false;
+      };
+
+      privacy = {
+        icon-spacing = 6;
+        icon-size = 14;
+        transition-duration = 250;
+        modules = [
+          {
+            type = "screenshare";
+            tooltip = false;
+          }
+          {
+            type = "audio-in";
+            tooltip = false;
+          }
+        ];
+      };
+
+      "custom/webcam" = {
+        exec = "$HOME/.config/waybar/scripts/webcam-active";
+        interval = 2;
+        format = "{}";
+        tooltip = false;
+      };
+
+      idle_inhibitor = {
+        format = "{icon}";
+        tooltip = false;
+        format-icons = {
+          activated = "󰅶";
+          deactivated = "󰛊";
+        };
+      };
+
+      "custom/swaync" = {
+        tooltip = false;
+        format = "{icon}";
+        format-icons = {
+          notification = "󱅫";
+          none = "󰂚";
+          dnd-notification = "󰂛";
+          dnd-none = "󰂛";
+          inhibited-notification = "󱅫";
+          inhibited-none = "󰂚";
+          dnd-inhibited-notification = "󰂛";
+          dnd-inhibited-none = "󰂛";
+        };
+        return-type = "json";
+        exec-if = "which swaync-client";
+        exec = "swaync-client -swb";
+        on-click = "swaync-client -t -sw";
+        on-click-right = "swaync-client -d -sw";
+        escape = true;
+      };
+    };
+
+    style = ''
+      /* Catppuccin Mocha */
+      @define-color crust #11111b;
+      @define-color mantle #181825;
+      @define-color surface0 #313244;
+      @define-color mauve #cba6f7;
+      @define-color peach #fab387;
+      @define-color green #a6e3a1;
+      @define-color blue #89b4fa;
+      @define-color red #f38ba8;
+      @define-color text #cdd6f4;
+
+      * {
+        border: none;
+        border-radius: 0;
+        font-family: "JetBrainsMono Nerd Font";
+        font-weight: bold;
+      }
+
+      window#waybar {
+        background-color: @mantle;
+      }
+
+      /* right side: plain white text, no boxes */
+      #privacy,
+      #custom-webcam,
+      #tray,
+      #idle_inhibitor,
+      #pulseaudio,
+      #network,
+      #battery,
+      #custom-swaync {
+        color: #ffffff;
+        padding: 0 8px;
+      }
+
+      /* last module: extra right padding so it isn't flush against the screen edge */
+      #custom-swaync {
+        padding-right: 14px;
+      }
+
+      #idle_inhibitor.activated {
+        color: @peach;
+      }
+
+      #custom-webcam.empty {
+        padding: 0;
+      }
+
+      #tray > .passive {
+        -gtk-icon-effect: dim;
+      }
+
+      #tray > .needs-attention {
+        -gtk-icon-effect: highlight;
+      }
+
+      /* left side */
+      #workspaces {
+        background-color: @surface0;
+        margin: 6px 0 6px 6px;
+      }
+
+      #workspaces button {
+        color: @text;
+        padding: 0 6px;
+      }
+
+      #workspaces button:hover {
+        color: @crust;
+        background-color: @peach;
+      }
+
+      #workspaces button.active {
+        color: @crust;
+        background-color: @green;
+      }
+
+      #clock {
+        color: @blue;
+        padding: 0 10px;
+      }
+    '';
   };
 
-  # Config lives in ./waybar/ as plain files, linked out-of-store so you can edit
-  # them freely and reload with `killall -SIGUSR2 waybar` (no rebuild needed).
-  # Revert to the nix-managed version via git history of this file.
   xdg.configFile = {
-    "waybar/config.jsonc".source = config.lib.file.mkOutOfStoreSymlink
-      "${config.home.homeDirectory}/projects/dotfiles/home/wayland/waybar/config.jsonc";
-    "waybar/style.css".source = config.lib.file.mkOutOfStoreSymlink
-      "${config.home.homeDirectory}/projects/dotfiles/home/wayland/waybar/style.css";
     "waybar/scripts/webcam-active" = {
       source = ./waybar/scripts/webcam-active;
       executable = true;
