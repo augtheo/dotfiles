@@ -20,7 +20,6 @@ in
   imports = [
     ../../home/programs/btop.nix
     ../../home/programs/kitty.nix
-    # ../../home/services/mako.nix
     ../../home/programs/zathura.nix
     ../../home/programs/mpv.nix
     ../../home/programs/ssh.nix

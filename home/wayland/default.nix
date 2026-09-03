@@ -7,6 +7,8 @@
     ./hyprland.nix
     ./hyprlock.nix
     ./hyprpaper.nix
+    ../services/swaync.nix
+    ../services/swayosd.nix
   ];
 
   # environment.variables = { NIXOS_OZONE_WL = "1"; };
