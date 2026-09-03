@@ -42,62 +42,6 @@ let
     done
   '';
 
-  rofiPowerMenu = pkgs.writeShellScriptBin "rofiPowerMenu" ''
-
-    CONFIG_DIR="$HOME/.config"
-    RASI_FILE="$CONFIG_DIR/rofi/picker.rasi"
-
-    PROMPT="$(hostname)"
-
-    declare -A OPTIONS=(
-      [" Lock"]="hyprlock"
-      [" Logout"]="hyprctl dispatch exit 0"
-      [" Suspend"]="mpc -q pause; pulsemixer --mute; hyprlock; systemctl suspend"
-      [" Hibernate"]="systemctl hibernate"
-      [" Reboot"]="systemctl reboot"
-      [" Shutdown"]="systemctl poweroff"
-    )
-
-    YES=' YES'
-    NO=' NO'
-
-    rofi_cmd() {
-      rofi -dmenu \
-        -theme-str '#textbox-prompt-colon { str : " "; }' \
-        -p "$PROMPT" \
-        -markup-rows \
-        -theme "$RASI_FILE"
-    }
-
-    confirm_cmd() {
-      rofi -dmenu \
-        -theme-str 'element-text {horizontal-align: 0.5;}' \
-        -theme-str 'listview {columns: 2; lines: 1;}' \
-        -theme-str 'textbox {horizontal-align: 0.5;}' \
-        -p 'Confirmation' \
-        -mesg 'Are you sure?' \
-        -theme "$RASI_FILE"
-    }
-
-    run_rofi() {
-      printf "%s\n" "''${!OPTIONS[@]}" | rofi_cmd
-    }
-
-    confirm_action() {
-      printf "%s\n%s" "$YES" "$NO" | confirm_cmd
-    }
-
-    chosen=$(run_rofi)
-
-    if [[ -n "$chosen" && -n "''${OPTIONS[$chosen]}" ]]; then
-      confirm=$(confirm_action)
-      
-      if [[ "$confirm" == "$YES" ]]; then
-        eval "''${OPTIONS[$chosen]}"
-      fi
-    fi
-  '';
-
   rofiRunner = pkgs.writeShellScriptBin "rofiRunner" ''
     DIR="$HOME/.config"
     RASI="$DIR/rofi/searcher.rasi"
@@ -369,10 +313,10 @@ let
     esac
   '';
 
-in [
+in
+[
   rofiClipboard
   rofiMusic
-  rofiPowerMenu
   rofiRunner
   rofiScreenshot
   rofiWallpaper

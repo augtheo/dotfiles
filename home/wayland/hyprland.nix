@@ -1,7 +1,9 @@
 { pkgs, lib, ... }:
 
-let theme = import ./../../themes/mocha.nix;
-in {
+let
+  theme = import ./../../themes/mocha.nix;
+in
+{
   wayland.windowManager.hyprland = {
     enable = true;
     systemd.enable = false;
@@ -75,7 +77,9 @@ in {
         accel_profile = "flat";
 
         kb_options = "ctrl:nocaps";
-        touchpad = { natural_scroll = "yes"; };
+        touchpad = {
+          natural_scroll = "yes";
+        };
       };
       binds = {
         allow_workspace_cycles = true;
@@ -88,8 +92,7 @@ in {
       ];
       bindl = [
         '', switch:on:Lid Switch,exec,hyprctl keyword monitor "eDP-1, disable"''
-        ''
-          , switch:off:Lid Switch,exec,hyprctl keyword monitor "eDP-1, auto, auto, 2"''
+        '', switch:off:Lid Switch,exec,hyprctl keyword monitor "eDP-1, auto, auto, 2"''
         ", XF86AudioMute, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-mute @DEFAULT_AUDIO_SINK@ toggle"
         ", XF86AudioMicMute, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
         ", XF86AudioNext, exec, ${lib.getExe pkgs.playerctl} next"
@@ -105,7 +108,7 @@ in {
         #Rofi bindings
         "$mainMod, W, exec, rofiWallpaper"
         "$mainMod, R, exec, rofiRunner"
-        "$mainMod, X, exec, rofiPowerMenu"
+        "$mainMod, X, exec, vicinae vicinae://extensions/vicinae/power"
 
         "$mainMod, M, togglespecialworkspace, music"
 
@@ -163,28 +166,20 @@ in {
 
       ];
       workspace = [
-        "special:music, on-created-empty:[float; center; size 75% 75%] kitty --class panel -e ${
-          lib.getExe pkgs.rmpc
-        }"
+        "special:music, on-created-empty:[float; center; size 75% 75%] kitty --class panel -e ${lib.getExe pkgs.rmpc}"
       ];
 
       bindle = [
 
         # TODO: Make brightness adjustable for external monitors
-        ", XF86MonBrightnessDown, exec, ${
-          lib.getExe pkgs.brightnessctl
-        } set 20-"
+        ", XF86MonBrightnessDown, exec, ${lib.getExe pkgs.brightnessctl} set 20-"
         ", XF86MonBrightnessUp, exec, ${lib.getExe pkgs.brightnessctl} set 20+"
 
         ", XF86AudioPause, exec, ${lib.getExe pkgs.playerctl} pause"
         ", XF86AudioPlay, exec, ${lib.getExe pkgs.playerctl} play"
 
-        ", XF86AudioLowerVolume, exec, ${
-          lib.getExe' pkgs.wireplumber "wpctl"
-        } set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-"
-        ", XF86AudioRaiseVolume, exec, ${
-          lib.getExe' pkgs.wireplumber "wpctl"
-        } set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"
+        ", XF86AudioLowerVolume, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-"
+        ", XF86AudioRaiseVolume, exec, ${lib.getExe' pkgs.wireplumber "wpctl"} set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"
       ];
 
       layerrule = [
