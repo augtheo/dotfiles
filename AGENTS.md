@@ -38,6 +38,7 @@ cassiopeia uses `backupFileExtension = "bak"` in home-manager; the others do not
 - `hosts/common/` — shared NixOS modules (`user/augtheo.nix`).
 - `home/` — reusable home-manager modules (shell, wayland, programs, scripts, services).
 - `themes/mocha.nix` — Catppuccin Mocha colour attrset, imported as data (not a NixOS module).
+- `wallpapers/` — wallpaper images consumed directly by home-manager (`desktop.jpg` for hyprpaper, `lock.jpg` for hyprlock). New files must be `git add`-ed before nix can see them.
 - `system/options.nix` — legacy shared options (only used by whirlpool now; carina and cassiopeia have their own `hosts/<name>/options.nix`).
 - `.config/rofi/` and `.config/ncmpcpp/` — static files symlinked via `home.file`.
 - `secrets/` — per-host SOPS/age-encrypted secret files (keys in `.sops.yaml`).
@@ -47,7 +48,7 @@ cassiopeia uses `backupFileExtension = "bak"` in home-manager; the others do not
 - **No CI, no tests, no pre-commit hooks in this repo.**
 - **`themes/mocha.nix` is an attrset, not a NixOS module.** It's imported directly into hyprland config via `let theme = import ./../../themes/mocha.nix;` and merged with the settings.
 - **Waybar CSS is embedded** inside `home/wayland/waybar.nix` as a string, not a separate file.
-- **Rofi scripts are dynamic** — `home/scripts/rofi.nix` builds `rofiRunner`, `rofiPowerMenu`, `rofiWallpaper`, etc. via `pkgs.writeShellScriptBin`.
+- **Rofi scripts are dynamic** — `home/scripts/rofi.nix` builds `rofiRunner`, `rofiWallpaper`, etc. via `pkgs.writeShellScriptBin`. The power menu lives in vicinae (`vicinae://extensions/vicinae/power`), not rofi.
 - **Wayland modules (`home/wayland/`) only imported on carina.** Not included on cassiopeia (mac) or whirlpool (server).
 - **Overlays differ per host:** carina gets `firefox-nightly-bin.overlay` + `opencode-flake.overlays.default`; cassiopeia gets `nixpkgs-firefox-darwin.overlay` + `claude-code.overlays.default` + `opencode-flake.overlays.default`.
 - **`cassiopeia/options.nix` exists but is unused** — its `home.nix` defines `userName` locally instead of importing it.
