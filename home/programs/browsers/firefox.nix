@@ -1,4 +1,11 @@
-{ config, lib, pkgs, inputs, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
+{
   imports = [ inputs.textfox.homeManagerModules.default ];
   textfox = {
     enable = true;
@@ -13,8 +20,7 @@
     configPath = ".mozilla/firefox";
     policies = {
       AppAutoUpdate = false; # Disable automatic application update
-      BackgroundAppUpdate =
-        false; # Disable automatic application update in the background, when the application is not running.
+      BackgroundAppUpdate = false; # Disable automatic application update in the background, when the application is not running.
       BlockAboutConfig = true;
       BlockAboutProfiles = true;
       BlockAboutSupport = true;
@@ -24,16 +30,11 @@
       DisableBuiltinPDFViewer = true; # Considered a security liability
       DisableFirefoxStudies = true;
       DisableFirefoxAccounts = true; # Disable Firefox Sync
-      DisableForgetButton =
-        true; # Thing that can wipe history for X time, handled differently
-      DisableMasterPasswordCreation =
-        true; # To be determined how to handle master password
-      DisableProfileImport =
-        true; # Purity enforcement: Only allow nix-defined profiles
-      DisableProfileRefresh =
-        true; # Disable the Refresh Firefox button on about:support and support.mozilla.org
-      DisableSetDesktopBackground =
-        true; # Remove the “Set As Desktop Background…” menuitem when right clicking on an image, because Nix is the only thing that can manage the backgroud
+      DisableForgetButton = true; # Thing that can wipe history for X time, handled differently
+      DisableMasterPasswordCreation = true; # To be determined how to handle master password
+      DisableProfileImport = true; # Purity enforcement: Only allow nix-defined profiles
+      DisableProfileRefresh = true; # Disable the Refresh Firefox button on about:support and support.mozilla.org
+      DisableSetDesktopBackground = true; # Remove the “Set As Desktop Background…” menuitem when right clicking on an image, because Nix is the only thing that can manage the backgroud
       DisableSystemAddonUpdate = true; # Do not allow addon updates
       DisplayMenuBar = "default-off"; # Whether to show the menu bar
       DisablePocket = true;
@@ -48,8 +49,7 @@
       #   Fallback = false;
       # };
       DontCheckDefaultBrowser = true; # Stop being attention whore
-      HardwareAcceleration =
-        false; # Disabled as it's exposes points for fingerprinting
+      HardwareAcceleration = true; # Re-enabled for performance (biggest speed win)
       OfferToSaveLogins = false; # Managed by KeepAss instead
       EnableTrackingProtection = {
         Value = true;
@@ -124,7 +124,7 @@
       };
       PromptForDownloadLocation = true;
       SanitizeOnShutdown = {
-        Cache = true;
+        Cache = false; # Keep disk cache across restarts for speed
         Cookies = false;
         Downloads = true;
         FormData = true;
@@ -137,18 +137,13 @@
       SearchBar = "unified";
       SearchSuggestEnabled = false;
       ShowHomeButton = true;
-      StartDownloadsInTempDirectory =
-        true; # For speed? May fuck up the system on low ram
+      StartDownloadsInTempDirectory = true; # For speed? May fuck up the system on low ram
       UserMessaging = {
-        ExtensionRecommendations =
-          false; # Don’t recommend extensions while the user is visiting web pages
+        ExtensionRecommendations = false; # Don’t recommend extensions while the user is visiting web pages
         FeatureRecommendations = false; # Don’t recommend browser features
-        Locked =
-          true; # Prevent the user from changing user messaging preferences
-        MoreFromMozilla =
-          false; # Don’t show the “More from Mozilla” section in Preferences
-        SkipOnboarding =
-          true; # Don’t show onboarding messages on the new tab page
+        Locked = true; # Prevent the user from changing user messaging preferences
+        MoreFromMozilla = false; # Don’t show the “More from Mozilla” section in Preferences
+        SkipOnboarding = true; # Don’t show onboarding messages on the new tab page
         UrlbarInterventions = false; # Don’t offer suggestions in the URL bar
         WhatsNew = false; # Remove the “What’s New” icon and menuitem
       };
@@ -159,37 +154,42 @@
         search = {
           privateDefault = "ddg";
           default = "Kagi";
-          order = [ "Kagi" "ddg" "google" ];
+          order = [
+            "Kagi"
+            "ddg"
+            "google"
+          ];
           engines = {
             "Kagi" = {
-              urls =
-                [{ template = "https://kagi.com/search?q={searchTerms}"; }];
+              urls = [ { template = "https://kagi.com/search?q={searchTerms}"; } ];
               icon = "https://kagi.com/favicon.ico";
             };
             "Nix Packages" = {
-              urls = [{
-                template = "https://search.nixos.org/packages";
-                params = [
-                  {
-                    name = "type";
-                    value = "packages";
-                  }
-                  {
-                    name = "query";
-                    value = "{searchTerms}";
-                  }
-                ];
-              }];
-              icon =
-                "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+              urls = [
+                {
+                  template = "https://search.nixos.org/packages";
+                  params = [
+                    {
+                      name = "type";
+                      value = "packages";
+                    }
+                    {
+                      name = "query";
+                      value = "{searchTerms}";
+                    }
+                  ];
+                }
+              ];
+              icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
               definedAliases = [ "@np" ];
             };
 
             "NixOS Wiki" = {
-              urls = [{
-                template =
-                  "https://wiki.nixos.org/index.php?search={searchTerms}";
-              }];
+              urls = [
+                {
+                  template = "https://wiki.nixos.org/index.php?search={searchTerms}";
+                }
+              ];
               icon = "https://wiki.nixos.org/favicon.ico";
               updateInterval = 24 * 60 * 60 * 1000; # every day
               definedAliases = [ "@nw" ];
@@ -200,6 +200,24 @@
           "extensions.autoDisableScopes" = 0;
           "ui.systemUsesDarkTheme" = 1;
           "layout.css.prefers-color-scheme.content-override" = 0;
+
+          # Network throughput
+          "network.http.max-connections" = 1800;
+          "network.http.max-persistent-connections-per-server" = 12;
+          "network.http.http3.enabled" = true;
+          "network.dnsCacheEntries" = 4000;
+          "network.dnsCacheExpiration" = 900;
+          "network.prefetch-next" = true;
+
+          # Disk cache: don't compress (faster reads/writes, more disk)
+          "browser.cache.disk.compression" = "none";
+          "browser.cache.memory.capacity" = 524288;
+
+          # Content processes (trades RAM for snappier many-tab browsing)
+          "dom.ipc.processCount" = 8;
+
+          # Cut session-store disk churn to every 5 min
+          "browser.sessionstore.interval" = 300000;
         };
         id = 0;
         containers = {
@@ -214,13 +232,12 @@
             id = 3;
           };
         };
-        extensions.packages =
-          with inputs.firefox-addons.packages.${pkgs.stdenv.hostPlatform.system}; [
-            bitwarden
-            ublock-origin
-            sponsorblock
-            tridactyl
-          ];
+        extensions.packages = with inputs.firefox-addons.packages.${pkgs.stdenv.hostPlatform.system}; [
+          bitwarden
+          ublock-origin
+          sponsorblock
+          tridactyl
+        ];
       };
     };
 
