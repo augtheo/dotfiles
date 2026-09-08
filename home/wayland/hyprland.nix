@@ -56,6 +56,8 @@ in
           "windowsOut, 1, 3, default, popin 80%"
           "border, 1, 5, default"
           "fade, 1, 3, default"
+          "layers, 1, 5, snappy"
+          "fadeLayers, 1, 5, snappy"
           "workspaces, 1, 3, easeOutExpo, slide"
         ];
       };
