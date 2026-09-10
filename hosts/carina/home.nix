@@ -38,6 +38,10 @@ in
     bat = {
       enable = true;
     };
+    direnv = {
+      enable = true;
+      enableZshIntegration = true;
+    };
     # TODO: include btop in other hosts
 
   };
