@@ -7,6 +7,8 @@
   };
 
   sops.secrets = {
-    augtheo-password = { neededForUsers = true; };
+    augtheo-password = {
+      neededForUsers = true;
+    };
   };
 }

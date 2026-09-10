@@ -1,4 +1,10 @@
-{ config, inputs, lib, pkgs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -30,7 +36,10 @@
 
   fonts = {
     enableDefaultPackages = true;
-    packages = with pkgs; [ font-awesome nerd-fonts.jetbrains-mono ];
+    packages = with pkgs; [
+      font-awesome
+      nerd-fonts.jetbrains-mono
+    ];
   };
   programs.hyprland.enable = true;
 
@@ -45,14 +54,15 @@
     dconf.enable = true;
   };
 
-  environment.variables = { NIXOS_OZONE_WL = "1"; };
+  environment.variables = {
+    NIXOS_OZONE_WL = "1";
+  };
 
   services = {
     greetd = {
       enable = true;
       settings = {
-        default_session.command =
-          "${pkgs.tuigreet}/bin/tuigreet --time --cmd 'uwsm start hyprland.desktop'";
+        default_session.command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd 'uwsm start hyprland.desktop'";
       };
     };
 
@@ -74,7 +84,10 @@
     };
   };
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   hardware.graphics = {
     enable = true;
@@ -101,11 +114,14 @@
   programs.steam.gamescopeSession.enable = true;
 
   environment.systemPackages = with pkgs; [ mangohud ];
-  environment.pathsToLink =
-    [ "/share/applications" "/share/xdg-desktop-portal" ];
+  environment.pathsToLink = [
+    "/share/applications"
+    "/share/xdg-desktop-portal"
+  ];
 
   # TODO: remove redundant allowUnfreePredicate (already handled by flake.nix mkPkgs)
-  nixpkgs.config.allowUnfreePredicate = pkg:
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
     builtins.elem (lib.getName pkg) [
       "spotify"
     ];

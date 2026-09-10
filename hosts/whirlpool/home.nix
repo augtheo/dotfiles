@@ -1,11 +1,15 @@
 { config, pkgs, ... }:
-let inherit (import ../../system/options.nix) stateVersion userName;
-in {
+let
+  inherit (import ../../system/options.nix) stateVersion userName;
+in
+{
   home = {
     stateVersion = "${stateVersion}";
     username = "augtheo";
     homeDirectory = "/home/augtheo";
-    sessionVariables = { EDITOR = "nvim"; };
+    sessionVariables = {
+      EDITOR = "nvim";
+    };
   };
 
   imports = [ ../../home/shell ];

@@ -1,4 +1,10 @@
-{ inputs, pkgs, lib, config, ... }:
+{
+  inputs,
+  pkgs,
+  lib,
+  config,
+  ...
+}:
 
 let
   jira = pkgs.writeShellScriptBin "jira" ''
@@ -15,8 +21,15 @@ in
     ./sops.nix
     ./home-manager.nix
   ];
-  environment.systemPackages =
-    [ pkgs.vim pkgs.git pkgs.kitty pkgs.devenv pkgs.wget pkgs.mpv jira ];
+  environment.systemPackages = [
+    pkgs.vim
+    pkgs.git
+    pkgs.kitty
+    pkgs.devenv
+    pkgs.wget
+    pkgs.mpv
+    jira
+  ];
 
   # Necessary for using flakes on this system.
   nix.settings.experimental-features = "nix-command flakes";
@@ -26,8 +39,7 @@ in
   # programs.fish.enable = true;
 
   # Set Git commit hash for darwin-version.
-  system.configurationRevision =
-    inputs.self.rev or inputs.self.dirtyRev or null;
+  system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
 
   users.users."augustine.theodore@cognitedata.com" = {
     home = "/Users/augustine.theodore@cognitedata.com";
@@ -43,9 +55,18 @@ in
   # The platform the configuration will be used on.
   nixpkgs.hostPlatform = "aarch64-darwin";
   # TODO: remove redundant allowUnfreePredicate (already handled by flake.nix mkPkgs)
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-    "spotify" "google-chrome" "steam" "claude-code" "steam-unwrapped"
-    "nvidia-x11" "nvidia-settings" "copilot.vim" "replace"
-  ];
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "spotify"
+      "google-chrome"
+      "steam"
+      "claude-code"
+      "steam-unwrapped"
+      "nvidia-x11"
+      "nvidia-settings"
+      "copilot.vim"
+      "replace"
+    ];
 
 }

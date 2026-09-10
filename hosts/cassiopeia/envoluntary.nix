@@ -1,4 +1,10 @@
-{ lib, pkgs, inputs, ... }: {
+{
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
+{
 
   imports = [ inputs.envoluntary.homeModules.default ];
 
@@ -9,11 +15,13 @@
 
     # Optional: provide envoluntary configuration
     config = {
-      entries = [{
-        pattern = "~/projects/cognitedata/muninn/";
-        flake_reference = "~/projects/augtheo/nix-dev-shells/muninn";
-        impure = true;
-      }];
+      entries = [
+        {
+          pattern = "~/projects/cognitedata/muninn/";
+          flake_reference = "~/projects/augtheo/nix-dev-shells/muninn";
+          impure = true;
+        }
+      ];
     };
   };
 }

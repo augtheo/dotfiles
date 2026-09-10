@@ -3,6 +3,8 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs; };
-    users.augtheo = { imports = [ ./home.nix ]; };
+    users.augtheo = {
+      imports = [ ./home.nix ];
+    };
   };
 }

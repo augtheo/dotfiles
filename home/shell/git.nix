@@ -9,10 +9,14 @@
       };
     };
 
-    includes = [{
-      condition = "gitdir:~/projects/cognitedata/";
-      contents = { user.email = "augustine.theodore@cognite.com"; };
-    }];
+    includes = [
+      {
+        condition = "gitdir:~/projects/cognitedata/";
+        contents = {
+          user.email = "augustine.theodore@cognite.com";
+        };
+      }
+    ];
   };
 
   programs.delta = {

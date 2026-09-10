@@ -1,4 +1,10 @@
-{ config, inputs, lib, pkgs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 let
   slinkSrc = pkgs.fetchgit {
     url = "https://github.com/augtheo/slink/";
@@ -8,8 +14,12 @@ let
     url = "https://github.com/augtheo/quit/";
     sha256 = "sha256-Nky2p/Snac3/dGyh5tbjYGJKXRvR6nqUmS3U3ZoIpaE=";
   };
-  python-with-packages =
-    pkgs.python3.withPackages (pp: with pp; [ markdown pygments ]);
+  python-with-packages = pkgs.python3.withPackages (
+    pp: with pp; [
+      markdown
+      pygments
+    ]
+  );
   customCgit = (pkgs.cgit).overrideAttrs (attrs: {
     postInstall = ''
       mkdir -p $out/cgit
@@ -28,7 +38,8 @@ let
       --set PYTHONPATH "${python-with-packages}/${python-with-packages.sitePackages}";
     '';
   });
-in {
+in
+{
 
   imports = [
     ../common/user/augtheo.nix
@@ -40,7 +51,11 @@ in {
 
   networking.hostName = "whirlpool";
   networking.firewall.enable = true;
-  networking.firewall.allowedTCPPorts = [ 80 443 853 ];
+  networking.firewall.allowedTCPPorts = [
+    80
+    443
+    853
+  ];
 
   time.timeZone = "Asia/Kolkata";
 
@@ -80,14 +95,20 @@ in {
   services.blocky = {
     enable = true;
     settings = {
-      upstreams = { groups = { default = [ "1.1.1.1" ]; }; };
+      upstreams = {
+        groups = {
+          default = [ "1.1.1.1" ];
+        };
+      };
       blocking = {
         denylists = {
           ads = [
             "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/domains/pro.txt"
           ];
         };
-        clientGroupsBlock = { default = [ "ads" ]; };
+        clientGroupsBlock = {
+          default = [ "ads" ];
+        };
       };
       ports = {
         dns = 53;
@@ -109,13 +130,17 @@ in {
       "\"\"" = {
         default = true;
         rejectSSL = true;
-        locations."/" = { return = "404"; };
+        locations."/" = {
+          return = "404";
+        };
       };
       "slnk.lol" = {
         forceSSL = true;
         enableACME = true;
         locations = {
-          "=/" = { return = "301 /app"; };
+          "=/" = {
+            return = "301 /app";
+          };
           "/app/".proxyPass = "http://localhost:5000";
           "/".proxyPass = "http://localhost:8060";
         };
@@ -123,25 +148,24 @@ in {
       "quieres-fumar.augtheo.com" = {
         forceSSL = true;
         enableACME = true;
-        root =
-          "${inputs.quieres-fumar.defaultPackage.x86_64-linux.outPath}/var/www/quieres-fumar.augtheo.com";
+        root = "${inputs.quieres-fumar.defaultPackage.x86_64-linux.outPath}/var/www/quieres-fumar.augtheo.com";
       };
       "slink.augtheo.com" = {
         forceSSL = true;
         enableACME = true;
-        locations."/" = { return = "301 https://slnk.lol$request_uri"; };
+        locations."/" = {
+          return = "301 https://slnk.lol$request_uri";
+        };
       };
       "augtheo.com" = {
         forceSSL = true;
         enableACME = true;
-        root =
-          "${inputs.www.defaultPackage.x86_64-linux.outPath}/var/www/augtheo.com";
+        root = "${inputs.www.defaultPackage.x86_64-linux.outPath}/var/www/augtheo.com";
       };
       "zaventro.com" = {
         forceSSL = true;
         enableACME = true;
-        root =
-          "${inputs.zaventro-com.defaultPackage.x86_64-linux.outPath}/var/www/zaventro.com";
+        root = "${inputs.zaventro-com.defaultPackage.x86_64-linux.outPath}/var/www/zaventro.com";
       };
       "git.augtheo.com" = {
         enableACME = true;
@@ -150,7 +174,9 @@ in {
       "dns.augtheo.com" = {
         enableACME = true;
         forceSSL = true;
-        locations = { "/".proxyPass = "http://localhost:4000"; };
+        locations = {
+          "/".proxyPass = "http://localhost:4000";
+        };
       };
     };
   };
@@ -193,5 +219,8 @@ in {
   virtualisation.docker.enable = true;
 
   system.stateVersion = "24.11";
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 }
