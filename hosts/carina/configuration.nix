@@ -32,7 +32,10 @@ in
 
   # Pretty boot: plymouth splash (also renders the LUKS unlock prompt)
   boot.initrd.systemd.enable = true;
-  boot.kernelParams = [ "quiet" ];
+  boot.kernelParams = [
+    "quiet"
+    "nvidia-drm.modeset=1"
+  ];
   boot.plymouth = {
     enable = true;
     theme = "catppuccin-mocha";
@@ -84,7 +87,11 @@ in
   };
 
   services = {
-    #auto-cpufreq.enable = true;
+    tlp = {
+      enable = true;
+      pd.enable = true;
+    };
+    thermald.enable = true;
     logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
     # logind.lidSwitchExternalPower = "ignore";
 
@@ -110,6 +117,11 @@ in
       wayland.enable = true;
       # Catppuccin Mocha to match plymouth / hyprland (mauve accent).
       theme = "catppuccin-mocha-mauve";
+      settings = {
+        General.HwCursor = "true";
+        Theme.CursorTheme = "catppuccin-mocha-dark-cursors";
+        Theme.CursorThemeSize = 24;
+      };
     };
 
     syncthing = {
@@ -127,43 +139,30 @@ in
   #gaming
   hardware.graphics = {
     enable = true;
-    # enable32Bit = true;
+    enable32Bit = true;
   };
-  # hardware.nvidia.open = true;
-  # hardware.nvidia.prime = {
-  #   offload = {
-  #     enable = true;
-  #     enableOffloadCmd = true;
-  #   };
-  #
-  #   # integrated
-  #   intelBusId = "PCI:0:0:0";
-  #   # amdgpuBusId = "PCI:6:0:0"
-  #
-  #   # dedicated
-  #   nvidiaBusId = "PCI:1:0:0";
-  # };
+
+  hardware.nvidia = {
+    open = true;
+    modesetting.enable = true;
+    powerManagement = {
+      enable = true;
+      finegrained = true;
+    };
+    primeBatterySaverSpecialisation = true;
+  };
 
   specialisation = {
     gaming-time.configuration = {
-
-      hardware.nvidia = {
-        prime.sync.enable = lib.mkForce true;
-        prime.offload = {
-          enable = lib.mkForce false;
-          enableOffloadCmd = lib.mkForce false;
+      hardware.nvidia.prime = {
+        sync.enable = lib.mkForce false;
+        offload = {
+          enable = lib.mkForce true;
+          enableOffloadCmd = lib.mkForce true;
         };
       };
-
     };
   };
-
-  # hardware.opengl has beed changed to hardware.graphics
-
-  # services.xserver.videoDrivers = [ "nvidia" ];
-  # services.xserver.videoDrivers = ["amdgpu"];
-
-  # hardware.nvidia.modesetting.enable = true;
 
   system.stateVersion = "24.11";
 
@@ -174,15 +173,20 @@ in
   environment.systemPackages = with pkgs; [
     mangohud
     brightnessctl
+    catppuccin-cursors.mochaDark
+    # client for the vicinae power-profile extension; talks to tlp-pd, daemon stays TLP-only
+    power-profiles-daemon
     (catppuccin-sddm.override {
       flavor = "mocha";
       accent = "mauve";
       font = theme.fontName;
       fontSize = "11";
+      background = ./../../wallpapers/desktop.jpg;
     })
   ];
   environment.pathsToLink = [
     "/share/applications"
     "/share/xdg-desktop-portal"
+    "/share/icons"
   ];
 }
