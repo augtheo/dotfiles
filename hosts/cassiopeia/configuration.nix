@@ -54,19 +54,5 @@ in
 
   # The platform the configuration will be used on.
   nixpkgs.hostPlatform = "aarch64-darwin";
-  # TODO: remove redundant allowUnfreePredicate (already handled by flake.nix mkPkgs)
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    builtins.elem (lib.getName pkg) [
-      "spotify"
-      "google-chrome"
-      "steam"
-      "claude-code"
-      "steam-unwrapped"
-      "nvidia-x11"
-      "nvidia-settings"
-      "copilot.vim"
-      "replace"
-    ];
 
 }
