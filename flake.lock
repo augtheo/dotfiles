@@ -439,11 +439,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1788148285,
-        "narHash": "sha256-8xysZCkOqkZ1+4REOT9AVfrVdUADkqiRbz6KiYAyAro=",
+        "lastModified": 1792592145,
+        "narHash": "sha256-/DdgorzIxICqq3Od3R/TU9N0u1VBD/AJBMrFl+0pauE=",
         "owner": "augtheo",
         "repo": "gwn",
-        "rev": "42a5780344198f67792b4ac2aacf2484c3b34cab",
+        "rev": "c4d7db11b4581d956f457e264a402b34989f828f",
         "type": "github"
       },
       "original": {
@@ -872,15 +872,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1787398612,
-        "narHash": "sha256-wE2qaArof5Tz1xq6lxtfyoIQafMdxE7vcPVq4jrddpQ=",
+        "lastModified": 1793085563,
+        "narHash": "sha256-5ndlV9U8Z2aoWLjtLF7EiRSRtc+1gOObZZT9m12lM80=",
         "owner": "anomalyco",
         "repo": "opencode",
-        "rev": "42922d0930bbf344e2bce3c4086f74fbcb4d92e9",
+        "rev": "f993a89d13c73ff6f6537d6b97e78e138a3ea363",
         "type": "github"
       },
       "original": {
         "owner": "anomalyco",
+        "ref": "dev",
         "repo": "opencode",
         "type": "github"
       }

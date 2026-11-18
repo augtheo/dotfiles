@@ -9,7 +9,7 @@
   imports = [ inputs.textfox.homeManagerModules.default ];
   textfox = {
     enable = true;
-    profile = "augtheo";
+    profiles = [ "augtheo" ];
     config = {
       displayTitles = false;
       newtabLogo = "";
