@@ -119,7 +119,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     opencode-flake = {
-      url = "github:anomalyco/opencode?ref=dev";
+      url = "github:anomalyco/opencode?ref=v2.3.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

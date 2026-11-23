@@ -1,16 +1,21 @@
 { pkgs, inputs, ... }:
+let
+  upstream = inputs.opencode-flake.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
+  # Upstream's aarch64-darwin node_modules hash in nix/hashes.json is stale for v2.3.2.
+  opencode =
+    if pkgs.stdenv.hostPlatform.system == "aarch64-darwin" then
+      upstream.override {
+        node_modules = upstream.node_modules.override {
+          hash = "sha256-YA4sbIZAd+urx4/9sQZhz+KFVX2G1xUJ3/5cskFpnVE=";
+        };
+      }
+    else
+      upstream;
+in
 {
-  home.sessionVariables.OPENCODE_DISABLE_LSP_DOWNLOAD = "true";
-
   programs.opencode = {
     enable = true;
-    package = inputs.opencode-flake.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
-    settings = {
-      plugin = [ "opencode-claude-code" ];
-      lsp = true;
-    };
-    tui = {
-      theme = "catppuccin";
-    };
+    package = opencode;
+    cli.theme.name = "catppuccin";
   };
 }
