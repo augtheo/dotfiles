@@ -46,7 +46,6 @@
     };
     gwn = {
       url = "github:augtheo/gwn";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     hunk = {
       url = "github:modem-dev/hunk";
