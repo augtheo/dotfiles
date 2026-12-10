@@ -5,7 +5,7 @@ let
       pkgs.runCommand "catppuccin-lazygit-mocha-mauve.json" {
         src = pkgs.fetchurl {
           url = "https://raw.githubusercontent.com/catppuccin/lazygit/main/themes/mocha/mauve.yml";
-          hash = "sha256-GZjachs1fd9OimqVK09Ye4QKeJ5Vok60XjtYr7RbTVw=";
+          hash = "sha256-rHLegBcTV0DbMyOzhwphNn+inbhSwcilrdoUevnb5uc=";
         };
         nativeBuildInputs = [ pkgs.yq-go ];
       } "yq -o=json . \"$src\" > \"$out\""

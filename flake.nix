@@ -41,11 +41,9 @@
       url = "github:adriankarlen/textfox";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # TODO: re-enable when Codeberg is back up
-    # neovim = {
-    #   url = "github:augtheo/neovim";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
+    neovim = {
+      url = "github:augtheo/neovim";
+    };
     gwn = {
       url = "github:augtheo/gwn";
       inputs.nixpkgs.follows = "nixpkgs";

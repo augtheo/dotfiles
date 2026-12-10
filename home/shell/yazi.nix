@@ -2,7 +2,7 @@
 let
   themeFile = builtins.fetchurl {
     url = "https://raw.githubusercontent.com/catppuccin/yazi/main/themes/mocha/catppuccin-mocha-green.toml";
-    sha256 = "1xpnjvwjxmwi3hrhr7870zidacvq7lc6dq9i25rhhr20h5zc2qyx";
+    sha256 = "0glrl757qq4mwakv5r5h93g35q28j4k9b7539wj5a7xlj09ii5l9";
   };
   theme = builtins.fromTOML (builtins.readFile themeFile) // {
     status = {

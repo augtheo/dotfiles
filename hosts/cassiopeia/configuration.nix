@@ -32,7 +32,13 @@ in
   ];
 
   # Necessary for using flakes on this system.
-  nix.settings.experimental-features = "nix-command flakes";
+  nix.settings = {
+    experimental-features = "nix-command flakes";
+    extra-substituters = [ "https://augtheo.cachix.org" ];
+    extra-trusted-public-keys = [
+      "augtheo.cachix.org-1:EQwWHlN4raFQXOo9xoJIuXxin8myWBtKHHAU+KB4Ouw="
+    ];
+  };
   networking.hostName = "cassiopeia";
 
   # Enable alternative shell support in nix-darwin.
