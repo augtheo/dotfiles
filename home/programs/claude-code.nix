@@ -53,10 +53,6 @@ in
           "Bash(jira me)"
           "Bash(jira serverinfo)"
         ];
-        deny = [
-          "Bash(git push:*)"
-          "Bash(rm -rf:*)"
-        ];
         defaultMode = "plan";
       };
       model = "opus[1m]";
