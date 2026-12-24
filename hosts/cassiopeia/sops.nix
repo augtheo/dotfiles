@@ -1,13 +1,10 @@
-{ inputs, config, ... }: {
+{ inputs, user, ... }:
+{
   imports = [ inputs.sops-nix.darwinModules.sops ];
 
   sops = {
     defaultSopsFile = ../../secrets/cassiopeia.yaml;
-    age.keyFile = "/Users/augustine.theodore@cognitedata.com/.config/sops/age/keys.txt";
-    secrets = {
-      jira-api-token = {
-        owner = "augustine.theodore@cognitedata.com";
-      };
-    };
+    age.keyFile = "${user.home}/.config/sops/age/keys.txt";
+    secrets.jira-api-token.owner = user.name;
   };
 }

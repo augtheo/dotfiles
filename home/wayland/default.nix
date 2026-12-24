@@ -19,7 +19,6 @@
     cliphist
     grim
     imv
-    rofi
     slurp
     wf-recorder
     wl-clipboard

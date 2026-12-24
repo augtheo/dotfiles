@@ -1,12 +1,12 @@
-{ pkgs, config, ... }: {
-
+{ pkgs, config, ... }:
+{
   xdg = {
     enable = true;
     desktopEntries = {
       firefox-private = {
         name = "Firefox Private";
         genericName = "Private Web Browser";
-        exec = "firefox --private-window %u";
+        exec = "${pkgs.firefox}/bin/firefox --private-window %u";
         terminal = false;
         icon = "firefox";
         categories = [
@@ -34,7 +34,6 @@
 
       extraPortals = [
         pkgs.xdg-desktop-portal-gtk
-        pkgs.xdg-desktop-portal
         pkgs.xdg-desktop-portal-hyprland
       ];
     };

@@ -1,11 +1,5 @@
-{
-  config,
-  inputs,
-  pkgs,
-  ...
-}:
+{ theme, ... }:
 let
-  theme = (import ./../../themes/mocha.nix) { };
   font_family = theme.fontName;
   lockscreen = ./../../wallpapers/lock.jpg;
 in

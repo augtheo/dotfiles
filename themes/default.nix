@@ -1,8 +1,11 @@
 # themes/default.nix
 #
-# The theme module: one deep seam for colour data across the desktop. Callers
-# import a flavor preset (./mocha.nix) and call it, then pick the adapter they
-# need. Importing ./themes (this file) returns the factory namespace:
+# The theme module: one deep seam for colour data across the desktop. flake.nix
+# builds one theme per host (mkHost's `flavor`/`accent`) and passes it to every
+# module as the `theme` specialArg; modules never import this file directly.
+# Third-party apps with an upstream Catppuccin port are themed via
+# catppuccin/nix instead (`catppuccin.<app>.enable`), driven by the same
+# flavor/accent.
 #
 #   themes = import ./themes;
 #   mocha  = themes.mocha { };                     # default accent
@@ -12,6 +15,7 @@
 # Each adapter on the resulting attrset projects the palette into a consumer
 # representation:
 #
+#   theme.flavor / theme.accent / theme.dark       -> names + polarity
 #   theme.palette  -> { mauve = "cba6f7"; base = "1e1e2e"; ... }   bare hex
 #   theme.css      -> { mauve = "#cba6f7"; base = "#1e1e2e"; ... } "#hex" + roles
 #   theme.hyprland -> { "$mauve" = "rgb(cba6f7)"; ...; "$accent" = ... } + roles
@@ -29,7 +33,7 @@ let
 
   # Semantic roles -> palette names. Defined once, reused by every adapter.
   roleNames = accent: {
-    accent = accent;
+    inherit accent;
     bg = "base";
     danger = "red";
     surface = "surface0";
@@ -44,10 +48,10 @@ let
   fontSize = 14;
 
   # Bare hex, no leading "#": { mauve = "cba6f7"; ... }
-  bare = flavor: builtins.mapAttrs (name: c: builtins.substring 1 6 c.hex) palette.${flavor}.colors;
+  bare = flavor: builtins.mapAttrs (_name: c: builtins.substring 1 6 c.hex) palette.${flavor}.colors;
 
   # Hash-prefixed: { mauve = "#cba6f7"; ... }
-  hashed = flavor: builtins.mapAttrs (name: c: c.hex) palette.${flavor}.colors;
+  hashed = flavor: builtins.mapAttrs (_name: c: c.hex) palette.${flavor}.colors;
 
   # CSS adapter: every palette name as "#hex", plus semantic roles.
   mkCss =
@@ -195,6 +199,7 @@ let
     in
     {
       inherit flavor fontName fontSize;
+      inherit (palette.${flavor}) dark;
       accent = accentName;
       palette = bare flavor;
       css = mkCss { inherit flavor accentName; };

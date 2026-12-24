@@ -1,26 +1,17 @@
 {
-  config,
   inputs,
-  lib,
   pkgs,
+  user,
   ...
 }:
 let
-  slinkSrc = pkgs.fetchgit {
-    url = "https://github.com/augtheo/slink/";
-    sha256 = "sha256-DlWy0FmKcZKBXF95aqkhw3Y+/Hpvb8BWz2kS8d+/7jg=";
-  };
-  quitSrc = pkgs.fetchgit {
-    url = "https://github.com/augtheo/quit/";
-    sha256 = "sha256-Nky2p/Snac3/dGyh5tbjYGJKXRvR6nqUmS3U3ZoIpaE=";
-  };
   python-with-packages = pkgs.python3.withPackages (
     pp: with pp; [
       markdown
       pygments
     ]
   );
-  customCgit = (pkgs.cgit).overrideAttrs (attrs: {
+  customCgit = pkgs.cgit.overrideAttrs (_attrs: {
     postInstall = ''
       mkdir -p $out/cgit
       cp ${./../../home/programs/cgit/assets/augtheo.png} $out/cgit/cgit.png
@@ -41,15 +32,8 @@ let
 in
 {
 
-  imports = [
-    ../common/user/augtheo.nix
-    ../common/user/root.nix
+  users.users.root.openssh.authorizedKeys.keys = user.sshKeys;
 
-    inputs.home-manager.nixosModules.home-manager
-    ./home-manager.nix
-  ];
-
-  networking.hostName = "whirlpool";
   networking.firewall.enable = true;
   networking.firewall.allowedTCPPorts = [
     80
@@ -57,17 +41,12 @@ in
     853
   ];
 
-  time.timeZone = "Asia/Kolkata";
-
   i18n = {
     defaultLocale = "en_US.UTF-8";
     supportedLocales = [ "en_US.UTF-8/UTF-8" ];
   };
 
-  programs = {
-    zsh.enable = true;
-    mosh.enable = true;
-  };
+  programs.mosh.enable = true;
 
   services.cgit = {
     "git.augtheo.com" = {
@@ -219,14 +198,4 @@ in
   virtualisation.docker.enable = true;
 
   system.stateVersion = "24.11";
-  nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-    extra-substituters = [ "https://augtheo.cachix.org" ];
-    extra-trusted-public-keys = [
-      "augtheo.cachix.org-1:EQwWHlN4raFQXOo9xoJIuXxin8myWBtKHHAU+KB4Ouw="
-    ];
-  };
 }

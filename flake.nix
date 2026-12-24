@@ -11,10 +11,6 @@
     };
     nixos-hardware.url = "github:NixOS/nixos-hardware";
 
-    nixos-generators = {
-      url = "github:nix-community/nixos-generators";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -24,7 +20,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    treefmt-nix = {
+      url = "github:numtide/treefmt-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Applications & Theming
+    # No nixpkgs follows: its ports are built with its own pinned toolchain and
+    # served from catppuccin.cachix.org.
+    catppuccin.url = "github:catppuccin/nix";
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -147,18 +151,17 @@
     inputs@{
       self,
       nixpkgs,
-      home-manager,
-      nixos-generators,
       nix-darwin,
       ...
     }:
     let
-      # --- Configuration Helpers ---
+      inherit (nixpkgs) lib;
+
       supportedSystems = [
         "x86_64-linux"
         "aarch64-darwin"
       ];
-      forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
+      forAllSystems = lib.genAttrs supportedSystems;
 
       allowUnfreeList = [
         "spotify"
@@ -173,46 +176,118 @@
       ];
 
       mkPkgs =
-        { system, overlays }:
+        {
+          system,
+          overlays ? [ ],
+        }:
         import nixpkgs {
-          inherit system overlays;
-          config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) allowUnfreeList;
+          inherit system;
+          overlays = [ self.overlays.default ] ++ overlays;
+          config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) allowUnfreeList;
         };
 
-      # Logic for creating a configuration (NixOS or Darwin)
+      themes = import ./themes;
+
+      # Identity shared by every host; `home` is derived per platform in mkHost.
+      personal = {
+        fullName = "Augustine Theodore";
+        email = "mail@augtheo.com";
+        sshKeys = [
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGdENALlFJy1vgs6dbnicPDfkbWfEDYb9N75ntiAvVo augtheo@carina"
+        ];
+      };
+
+      # `user` and `theme` are passed as specialArgs to every NixOS, nix-darwin
+      # and home-manager module, so nothing below hosts/ hardcodes either.
+      mkSpecialArgs =
+        {
+          system,
+          userName,
+          flavor,
+          accent,
+        }:
+        let
+          isDarwin = lib.hasSuffix "darwin" system;
+        in
+        {
+          inherit inputs;
+          user = personal // {
+            name = userName;
+            home = if isDarwin then "/Users/${userName}" else "/home/${userName}";
+          };
+          theme = themes.mkTheme { inherit flavor accent; };
+        };
+
       mkHost =
         {
           hostname,
           system,
-          builder,
+          userName ? "augtheo",
+          flavor ? "mocha",
+          accent ? null,
+          overlays ? [ ],
           extraModules ? [ ],
-          overlays,
         }:
         let
-          pkgs = mkPkgs { inherit system overlays; };
+          platform = if lib.hasSuffix "darwin" system then "darwin" else "nixos";
+          builder = if platform == "darwin" then nix-darwin.lib.darwinSystem else lib.nixosSystem;
+          specialArgs = mkSpecialArgs {
+            inherit
+              system
+              userName
+              flavor
+              accent
+              ;
+          };
         in
         builder {
-          inherit system;
-          specialArgs = {
-            inherit inputs;
-          };
+          inherit system specialArgs;
           modules = [
             ./hosts/${hostname}/configuration.nix
-            ({ ... }: {
-              nixpkgs.pkgs = pkgs;
-            })
+            ./modules/common
+            ./modules/${platform}
+            inputs.home-manager."${platform}Modules".home-manager
+            inputs.catppuccin."${platform}Modules".catppuccin
+            {
+              nixpkgs.pkgs = mkPkgs { inherit system overlays; };
+              networking.hostName = hostname;
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = specialArgs;
+                users.${userName}.imports = [ ./hosts/${hostname}/home.nix ];
+              };
+            }
           ]
           ++ extraModules;
         };
 
+      treefmt = forAllSystems (
+        system: inputs.treefmt-nix.lib.evalModule (mkPkgs { inherit system; }) ./treefmt.nix
+      );
     in
     {
-      # --- NixOS Hosts ---
+      overlays.default =
+        final: prev:
+        import ./pkgs {
+          inherit (prev) lib;
+          inherit (final) callPackage;
+        };
+
+      packages = forAllSystems (
+        system:
+        let
+          pkgs = mkPkgs { inherit system; };
+        in
+        lib.filterAttrs (_: lib.meta.availableOn pkgs.stdenv.hostPlatform) (
+          import ./pkgs { inherit (pkgs) lib callPackage; }
+        )
+      );
+
       nixosConfigurations = {
         carina = mkHost {
           hostname = "carina";
           system = "x86_64-linux";
-          builder = nixpkgs.lib.nixosSystem;
           extraModules = [
             inputs.nixos-hardware.nixosModules.lenovo-thinkpad-p14s-intel-gen5
           ];
@@ -222,24 +297,26 @@
           ];
         };
 
-        # Whirlpool: Shared logic for the system and the image
+        nebula = mkHost {
+          hostname = "nebula";
+          system = "x86_64-linux";
+          overlays = [ inputs.opencode-flake.overlays.default ];
+        };
+
         whirlpool = mkHost {
           hostname = "whirlpool";
           system = "x86_64-linux";
-          builder = nixpkgs.lib.nixosSystem;
-          overlays = [ ];
           extraModules = [
             "${nixpkgs}/nixos/modules/virtualisation/digital-ocean-config.nix"
           ];
         };
       };
 
-      # --- Darwin Hosts ---
       darwinConfigurations = {
         cassiopeia = mkHost {
           hostname = "cassiopeia";
           system = "aarch64-darwin";
-          builder = nix-darwin.lib.darwinSystem;
+          userName = "augustine.theodore@cognitedata.com";
           overlays = [
             inputs.nixpkgs-firefox-darwin.overlay
             inputs.claude-code.overlays.default
@@ -248,56 +325,33 @@
         };
       };
 
-      # --- Images ---
-      whirlpoolImage = nixos-generators.nixosGenerate {
-        system = "x86_64-linux";
-        specialArgs = {
-          inherit inputs;
-        };
-        format = "do";
-        # Extracting the modules from the existing config to ensure parity
-        modules = self.nixosConfigurations.whirlpool._module.args.modules;
-      };
+      # Same as `nixos-rebuild build-image --image-variant digital-ocean --flake .#whirlpool`
+      whirlpoolImage = self.nixosConfigurations.whirlpool.config.system.build.images.digital-ocean;
 
-      # --- Development Shells (Multi-platform) ---
       devShells = forAllSystems (
         system:
         let
-          pkgs = mkPkgs {
-            inherit system;
-            overlays = [ ];
-          };
+          pkgs = mkPkgs { inherit system; };
         in
         {
           default = pkgs.mkShell {
-            buildInputs = with pkgs; [
+            packages = with pkgs; [
               nil
-              nixfmt
+              nh
               vscode-langservers-extracted
               bash-language-server
+              treefmt.${system}.config.build.wrapper
             ];
           };
         }
       );
 
-      # Optional: Add a formatter so 'nix fmt' works on the whole repo
-      formatter = forAllSystems (
-        system:
-        (mkPkgs {
-          inherit system;
-          overlays = [ ];
-        }).nixfmt
-      );
+      formatter = forAllSystems (system: treefmt.${system}.config.build.wrapper);
 
-      # --- Theme module interface checks ---
       checks = forAllSystems (
         system:
         let
-          pkgs = mkPkgs {
-            inherit system;
-            overlays = [ ];
-          };
-          themes = import ./themes;
+          pkgs = mkPkgs { inherit system; };
           mocha = themes.mocha { };
           latte = themes.latte { };
           assertions = {
@@ -315,6 +369,8 @@
             latte-default-accent = latte.accent == "maroon";
             latte-accent-hex = latte.css.accent == "#e64553";
             latte-light-variant = latte.vicinae.meta.variant == "light";
+            mocha-is-dark = mocha.dark;
+            latte-is-light = !latte.dark;
             accent-override = (themes.mocha { accent = "pink"; }).css.accent == "#f5c2e7";
             fontName = mocha.fontName == "JetBrainsMono Nerd Font";
             fontSize = mocha.fontSize == 14;
@@ -322,6 +378,7 @@
           failed = builtins.filter (n: !assertions.${n}) (builtins.attrNames assertions);
         in
         {
+          formatting = treefmt.${system}.config.build.check self;
           themes = pkgs.runCommand "theme-interface-check" { } (
             if failed == [ ] then
               ''

@@ -1,8 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, theme, ... }:
 let
-  theme = (import ./../../themes/mocha.nix) { };
   c = theme.css;
-  # Catppuccin Mocha, projected through the theme module's css adapter.
+  # Projected through the theme module's css adapter.
   style = pkgs.writeText "swayosd-style.css" ''
     window#osd {
       border-radius: 16px;

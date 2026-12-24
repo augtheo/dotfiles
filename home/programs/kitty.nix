@@ -1,12 +1,9 @@
-{ pkgs, ... }:
-let
-  theme = (import ./../../themes/mocha.nix) { };
-in
+{ theme, ... }:
 {
+  catppuccin.kitty.enable = true;
+
   programs.kitty = {
     enable = true;
-
-    themeFile = "Catppuccin-Mocha";
 
     font = {
       name = theme.fontName;

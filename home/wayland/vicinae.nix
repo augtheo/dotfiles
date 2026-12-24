@@ -1,20 +1,20 @@
 {
   pkgs,
   inputs,
-  lib,
+  theme,
   ...
 }:
 let
-  theme = (import ./../../themes/mocha.nix) { };
   tomlFormat = pkgs.formats.toml { };
 
-  catppuccinMocha = tomlFormat.generate "catppuccin-mocha.toml" theme.vicinae;
+  themeName = theme.vicinae.meta.name;
+  themeFile = tomlFormat.generate "${themeName}.toml" theme.vicinae;
 in
 {
 
   imports = [ inputs.vicinae.homeManagerModules.default ];
 
-  xdg.dataFile."vicinae/themes/catppuccin-mocha.toml".source = catppuccinMocha;
+  xdg.dataFile."vicinae/themes/${themeName}.toml".source = themeFile;
 
   services.vicinae = {
     enable = true;
@@ -43,7 +43,7 @@ in
           icon_theme = "default";
         };
         dark = {
-          name = "catppuccin-mocha";
+          name = themeName;
           icon_theme = "default";
         };
       };

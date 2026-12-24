@@ -1,6 +1,5 @@
-{ ... }:
+{ theme, ... }:
 let
-  theme = (import ./../../themes/mocha.nix) { };
   c = theme.css;
 in
 {
@@ -59,11 +58,11 @@ in
           on-scroll = 1;
           on-click-right = "mode";
           format = {
-            months = "<span color='#f4dbd6'><b>{}</b></span>";
-            days = "<span color='#cad3f5'><b>{}</b></span>";
-            weeks = "<span color='#c6a0f6'><b>W{}</b></span>";
-            weekdays = "<span color='#a6da95'><b>{}</b></span>";
-            today = "<span color='#8bd5ca'><b><u>{}</u></b></span>";
+            months = "<span color='${c.rosewater}'><b>{}</b></span>";
+            days = "<span color='${c.text}'><b>{}</b></span>";
+            weeks = "<span color='${c.accent}'><b>W{}</b></span>";
+            weekdays = "<span color='${c.green}'><b>{}</b></span>";
+            today = "<span color='${c.teal}'><b><u>{}</u></b></span>";
           };
         };
         interval = 60;
@@ -191,7 +190,6 @@ in
     };
 
     style = ''
-      /* Catppuccin Mocha */
       @define-color crust ${c.crust};
       @define-color mantle ${c.mantle};
       @define-color surface0 ${c.surface0};
@@ -213,7 +211,7 @@ in
         background-color: @mantle;
       }
 
-      /* right side: plain white text, no boxes */
+      /* right side: plain text, no boxes */
       #privacy,
       #custom-webcam,
       #tray,
@@ -222,7 +220,7 @@ in
       #network,
       #battery,
       #custom-swaync {
-        color: #ffffff;
+        color: @text;
         padding: 0 8px;
       }
 

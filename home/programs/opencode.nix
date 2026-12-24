@@ -41,9 +41,10 @@ let
       withNodeModules;
 in
 {
+  catppuccin.opencode.enable = true;
+
   programs.opencode = {
     enable = true;
     package = opencode;
-    cli.theme.name = "catppuccin";
   };
 }

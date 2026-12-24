@@ -1,6 +1,5 @@
-{ ... }:
+{ theme, ... }:
 let
-  theme = (import ./../../themes/mocha.nix) { };
   c = theme.css;
 in
 {
@@ -40,7 +39,7 @@ in
       };
     };
 
-    # Catppuccin Mocha, projected through the theme module's css adapter
+    # Projected through the theme module's css adapter
     # (theme.css: palette "#hex" plus semantic roles).
     style = ''
       :root {

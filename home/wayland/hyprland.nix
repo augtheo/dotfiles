@@ -1,12 +1,16 @@
-{ pkgs, lib, ... }:
-
+{
+  pkgs,
+  lib,
+  theme,
+  ...
+}:
 let
-  theme = (import ./../../themes/mocha.nix) { };
   swayosd = lib.getExe' pkgs.swayosd "swayosd-client";
 in
 {
   wayland.windowManager.hyprland = {
     enable = true;
+    configType = "hyprlang";
     systemd.enable = false;
     settings = theme.hyprland // {
       "$mainMod" = "SUPER";
@@ -19,7 +23,7 @@ in
         gaps_in = 4;
         gaps_out = 8;
         border_size = 2;
-        "col.active_border" = "$mauve $sky 45deg";
+        "col.active_border" = "$accent $sky 45deg";
         "col.inactive_border" = "$surface2";
 
         allow_tearing = false;

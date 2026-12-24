@@ -2,6 +2,7 @@
   lib,
   pkgs,
   inputs,
+  theme,
   ...
 }:
 let
@@ -16,7 +17,7 @@ in
   programs.spicetify = {
     enable = true;
     theme = spicePkgs.themes.text;
-    colorScheme = "CatppuccinMocha";
+    colorScheme = "Catppuccin${lib.toSentenceCase theme.flavor}";
 
     enabledExtensions = with spicePkgs.extensions; [
       addToQueueTop

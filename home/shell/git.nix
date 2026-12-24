@@ -1,11 +1,14 @@
-{ pkgs, ... }: {
+{ theme, user, ... }:
+{
+  catppuccin.delta.enable = true;
+
   programs.git = {
     enable = true;
 
     settings = {
       user = {
-        name = "Augustine Theodore";
-        email = "mail@augtheo.com";
+        name = user.fullName;
+        inherit (user) email;
       };
     };
 
@@ -34,7 +37,7 @@
     enableGitIntegration = true;
     enableClaudeIntegration = true;
     settings = {
-      theme = "catppuccin-mocha";
+      theme = "catppuccin-${theme.flavor}";
       line_numbers = true;
       agent_notes = true;
     };

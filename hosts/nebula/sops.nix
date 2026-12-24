@@ -1,14 +1,5 @@
-{ inputs, ... }: {
-  imports = [ inputs.sops-nix.nixosModules.sops ];
+{
+  imports = [ ../../modules/nixos/sops.nix ];
 
-  sops = {
-    defaultSopsFile = ../../secrets/nebula.yaml;
-    age.keyFile = "/home/augtheo/.config/sops/age/keys.txt";
-  };
-
-  sops.secrets = {
-    augtheo-password = {
-      neededForUsers = true;
-    };
-  };
+  sops.secrets.augtheo-password.neededForUsers = true;
 }

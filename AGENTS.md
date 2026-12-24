@@ -3,56 +3,63 @@
 ## Quick start
 
 ```bash
-# Dev shell (provides nil, nixfmt-classic, bash-language-server)
+# Dev shell (provides nil, nh, treefmt, bash-language-server)
 nix develop -c zsh
 
-# Format all Nix files
+# Format + lint (nixfmt, deadnix, statix, shellcheck via treefmt-nix; config in treefmt.nix)
 nix fmt
 
-# Build a specific host (dry run)
-nix build .#nixosConfigurations.carina.config.system.build.toplevel
+# Checks: formatting + theme interface assertions
+nix flake check
+
+# Build a host without switching
+nh os build .        # or: nh darwin build .
 ```
 
 ## Hosts
 
-| Hostname | Type | Arch | User in home-manager |
-|---|---|---|---|
-| `carina` | NixOS | x86_64-linux | `users.augtheo` |
-| `whirlpool` | NixOS | x86_64-linux | `users.augtheo` |
-| `cassiopeia` | nix-darwin | aarch64-darwin | `users."augustine.theodore@cognitedata.com"` |
+| Hostname | Type | Home profile |
+|---|---|---|
+| `carina` | NixOS laptop | `desktop` |
+| `nebula` | NixOS laptop (placeholder hardware config) | `desktop` |
+| `whirlpool` | NixOS server (DigitalOcean) | `base` |
+| `cassiopeia` | nix-darwin | `workstation` |
 
-cassiopeia uses `backupFileExtension = "bak"` in home-manager; the others do not.
+The username is the `userName` argument to `mkHost` (default `augtheo`; cassiopeia overrides it).
 
 ## Apply changes
 
-- **NixOS laptop (carina):** `sudo nixos-rebuild switch --flake .#carina`
-- **macOS (cassiopeia):** `darwin-rebuild switch --flake .#cassiopeia`
+- **NixOS (carina, nebula):** `nh os switch` (or `sudo nixos-rebuild switch --flake .#<host>`)
+- **macOS (cassiopeia):** `nh darwin switch` (or `sudo darwin-rebuild switch --flake .#cassiopeia`)
 - **Remote server (whirlpool):** `nixos-rebuild switch --flake .#whirlpool --target-host root@$(doctl compute droplet list | awk '$2 == "whirlpool" {print $3}')`
-- **DO image:** `nix build .#whirlpoolImage` (produces qcow2 for DigitalOcean)
+- **DO image:** `nix build .#whirlpoolImage` or `nixos-rebuild build-image --image-variant digital-ocean --flake .#whirlpool` (gzipped qcow2; nixpkgs' built-in image support, no nixos-generators)
 
 ## Repo structure
 
-- `flake.nix` — single entrypoint; all host configs are defined here via `mkHost`.
-- `hosts/<name>/` — per-host system-level config (`configuration.nix`, `hardware-configuration.nix`, `disk-config.nix` for carina, `sops.nix`).
-- `hosts/<name>/home.nix` + `home-manager.nix` — per-host home-manager imports.
-- `hosts/common/` — shared NixOS modules (`user/augtheo.nix`).
-- `home/` — reusable home-manager modules (shell, wayland, programs, scripts, services).
-- `themes/` — theme module: `palette.json` (vendored Catppuccin data), `default.nix` (`mkTheme` factory + `hyprland`/`css`/`vicinae`/`palette` adapters), `<flavor>.nix` preset entrypoints. Imported as data (not a NixOS module); new files must be `git add`-ed before nix can see them.
-- `wallpapers/` — wallpaper images consumed directly by home-manager (`desktop.jpg` for hyprpaper, `lock.jpg` for hyprlock). New files must be `git add`-ed before nix can see them.
-- `system/options.nix` — legacy shared options (only used by whirlpool now; carina and cassiopeia have their own `hosts/<name>/options.nix`).
-- `.config/rofi/` and `.config/ncmpcpp/` — static files symlinked via `home.file`.
+- `flake.nix` — single entrypoint. `mkHost` wires every host: picks NixOS vs nix-darwin from `system`, imports `modules/common` + `modules/<platform>`, home-manager, catppuccin, and `hosts/<name>/{configuration,home}.nix`. It passes `inputs`, `user` and `theme` as specialArgs to system *and* home-manager modules.
+- `modules/common/` — shared by NixOS + darwin (nix settings/cachix, catppuccin flavor/accent).
+- `modules/nixos/` — `default.nix` (every NixOS host: user account, zsh, nh + GC), opt-in `desktop.nix`, `gaming.nix`, `sops.nix`.
+- `modules/darwin/` — every darwin host (user account, nix.gc).
+- `home/profiles/` — layered home-manager profiles: `base` (every host) ⊂ `workstation` (machines with a screen) ⊂ `desktop` (Linux/Hyprland). Host `home.nix` imports one profile and adds host-only bits.
+- `home/` — reusable home-manager modules (shell, wayland, programs, services).
+- `hosts/<name>/` — only host-specific config (hardware, disko, boot, sops secrets, display manager).
+- `pkgs/by-name/<name>/` — local packages (shell scripts as `writeShellApplication` + `.sh`), auto-discovered and exposed via `overlays.default` (applied to every host) and `packages.<system>`.
+- `themes/` — theme module: `palette.json` (vendored Catppuccin data), `default.nix` (`mkTheme` + `hyprland`/`css`/`vicinae`/`palette` adapters).
+- `wallpapers/` — images consumed by hyprpaper/hyprlock/sddm.
 - `secrets/` — per-host SOPS/age-encrypted secret files (keys in `.sops.yaml`).
+
+New files must be `git add`-ed before nix can see them.
 
 ## Notable quirks
 
-- **No CI, no tests, no pre-commit hooks in this repo.**
-- **`themes/<flavor>.nix` is a callable preset, not a NixOS module.** `(import ./themes/mocha.nix) { }` returns adapter projections (`hyprland`, `css`, `vicinae`, `palette`) plus `accent`/`flavor`. Default accents: latte → maroon, others → mauve. Consumer style/config strings interpolate `theme.css` roles (`accent`, `bg`, `border`, `surface`, `text`, `muted`, `danger`) — never hardcode hex.
-- **Waybar CSS is embedded** inside `home/wayland/waybar.nix` as a string, not a separate file.
-- **Rofi scripts are dynamic** — `home/scripts/rofi.nix` builds `rofiWallpaper` and `rofiScreenshot` via `pkgs.writeShellScriptBin`. The app launcher, clipboard, and power menu all live in vicinae (`vicinae://open`, `vicinae://extensions/vicinae/clipboard/history`, `vicinae://extensions/vicinae/power`), not rofi.
-- **Wayland modules (`home/wayland/`) only imported on carina.** Not included on cassiopeia (mac) or whirlpool (server).
-- **Overlays differ per host:** carina gets `firefox-nightly-bin.overlay` + `opencode-flake.overlays.default`; cassiopeia gets `nixpkgs-firefox-darwin.overlay` + `claude-code.overlays.default` + `opencode-flake.overlays.default`.
-- **`cassiopeia/options.nix` exists but is unused** — its `home.nix` defines `userName` locally instead of importing it.
-- **Unfree packages** are allowlisted in `flake.nix` via `allowUnfreeList` and also redundantly in each host's `configuration.nix`.
+- **No CI or pre-commit hooks.** `nix flake check` is the test suite.
+- **Theming has two paths, one source of truth.** The flavor/accent are set once per host in `mkHost` (default mocha/mauve). Apps with a Catppuccin port enable it next to the program (`catppuccin.kitty.enable = true;`); bespoke styling (hyprland, hyprlock, waybar, swaync, swayosd, vicinae, rofi, posting) reads the `theme` arg (`theme.css.accent`, `theme.hyprland`, …). Never hardcode hex or flavor names.
+- **catppuccin input does not follow nixpkgs** — its ports build with its own toolchain and come from catppuccin.cachix.org.
+- **Users:** reference `user.name` / `user.home` / `config.home.homeDirectory`, never a literal username or path.
+- **Evaluating Linux hosts on the Mac:** textfox needs IFD on x86_64-linux, and whirlpool's site inputs are `git+file:///home/augtheo/...`, so full evals of those hosts only work on carina.
+- **Waybar CSS is embedded** inside `home/wayland/waybar.nix` as a string.
+- **Overlays differ per host** (`overlays` arg to `mkHost`); `self.overlays.default` is always applied.
+- **Unfree packages** are allowlisted only in `flake.nix` (`allowUnfreeList`).
 
 ## Git conventions
 
