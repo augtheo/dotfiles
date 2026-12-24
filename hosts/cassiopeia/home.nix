@@ -24,6 +24,7 @@ in
     ../../home/programs/gh-dash.nix
     ../../home/programs/posting.nix
     ../../home/programs/k9s.nix
+    ../../home/programs/hex.nix
     # ../../home/services/mako.nix
     # ../../home/programs/zathura.nix
     # ../../home/programs/mpv.nix
@@ -47,6 +48,7 @@ in
     direnv = {
       enable = true;
       enableZshIntegration = true;
+      nix-direnv.enable = true;
     };
 
   };
@@ -62,7 +64,6 @@ in
     (google-cloud-sdk.withExtraComponents [ google-cloud-sdk.components.gke-gcloud-auth-plugin ])
     awscli2
     azure-cli
-    openshift
 
     kubelogin
 

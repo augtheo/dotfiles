@@ -19,15 +19,14 @@ in
     inputs.home-manager.darwinModules.home-manager
     inputs.mac-app-util.darwinModules.default
     ./sops.nix
+    ./aerospace.nix
     ./home-manager.nix
   ];
   environment.systemPackages = [
     pkgs.vim
     pkgs.git
     pkgs.kitty
-    pkgs.devenv
     pkgs.wget
-    pkgs.mpv
     jira
   ];
 
@@ -39,6 +38,12 @@ in
       "augtheo.cachix.org-1:EQwWHlN4raFQXOo9xoJIuXxin8myWBtKHHAU+KB4Ouw="
     ];
   };
+  nix.gc = {
+    automatic = true;
+    options = "--delete-older-than 14d";
+  };
+  nix.optimise.automatic = true;
+
   networking.hostName = "cassiopeia";
 
   # Enable alternative shell support in nix-darwin.
