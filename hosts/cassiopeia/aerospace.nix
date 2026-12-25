@@ -65,10 +65,31 @@ in
         value = "move-node-to-workspace --focus-follows-window ${n}";
       });
 
+      # kitty has no routing rule so mod-enter still opens it on the current workspace;
+      # it lands on 1 at startup because that's the initially focused workspace.
+      after-startup-command = [
+        "exec-and-forget open -a kitty"
+        "exec-and-forget open -na 'Google Chrome' --args --profile-directory=Default"
+        "exec-and-forget open -a Slack"
+        "exec-and-forget open -a Spotify"
+      ];
+
       on-window-detected = [
         {
           "if".window-title-regex-substring = "Picture-in-Picture";
           run = "layout floating";
+        }
+        {
+          "if".app-id = "com.google.Chrome";
+          run = "move-node-to-workspace 2";
+        }
+        {
+          "if".app-id = "com.tinyspeck.slackmacgap";
+          run = "move-node-to-workspace 3";
+        }
+        {
+          "if".app-id = "com.spotify.client";
+          run = "move-node-to-workspace 9";
         }
       ];
     };
