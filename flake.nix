@@ -104,11 +104,6 @@
       url = "github:bandithedoge/nixpkgs-firefox-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    mac-app-util = {
-      url = "github:hraban/mac-app-util";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.cl-nix-lite.inputs.nixpkgs.follows = "nixpkgs";
-    };
 
     # cognite-infra = {
     #   url = "github://cognitedata/infrastructure/nk-nixify";

@@ -1,7 +1,6 @@
 { inputs, pkgs, ... }:
 {
   imports = [
-    inputs.mac-app-util.homeManagerModules.default
     ../../home/profiles/workstation.nix
     ../../home/programs/lazygit.nix
     ../../home/programs/gh-dash.nix
@@ -11,6 +10,11 @@
     ../../home/programs/browsers/firefox.nix
     ../../home/programs/claude-code.nix
   ];
+
+  targets.darwin = {
+    copyApps.enable = true;
+    linkApps.enable = false;
+  };
 
   home.packages = with pkgs; [
     lazydocker

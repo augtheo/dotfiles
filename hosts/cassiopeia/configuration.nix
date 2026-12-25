@@ -14,7 +14,6 @@ let
 in
 {
   imports = [
-    inputs.mac-app-util.darwinModules.default
     ./sops.nix
     ./aerospace.nix
   ];
