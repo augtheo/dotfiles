@@ -6,7 +6,6 @@
     ../../home/programs/gh-dash.nix
     ../../home/programs/posting.nix
     ../../home/programs/k9s.nix
-    ../../home/programs/hex.nix
     ../../home/programs/browsers/firefox.nix
     ../../home/programs/claude-code.nix
   ];

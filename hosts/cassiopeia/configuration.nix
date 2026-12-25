@@ -22,7 +22,6 @@ in
   environment.systemPackages = [
     pkgs.vim
     pkgs.git
-    pkgs.kitty
     pkgs.wget
     jira
   ];

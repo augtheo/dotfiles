@@ -1,4 +1,9 @@
-{ theme, ... }:
+{
+  config,
+  lib,
+  theme,
+  ...
+}:
 {
   catppuccin.lazygit.enable = true;
 
@@ -22,12 +27,14 @@
           {
             name = "hunk";
             colorArg = "never";
-            pager = "hunk pager";
+            pager = "${lib.getExe' config.programs.hunk.package "hunk"} pager";
           }
           {
             name = "delta";
             colorArg = "always";
-            pager = "delta --${if theme.dark then "dark" else "light"} --paging=never";
+            pager = "${lib.getExe config.programs.delta.package} --${
+              if theme.dark then "dark" else "light"
+            } --paging=never";
           }
         ];
       };

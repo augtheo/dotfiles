@@ -1,4 +1,9 @@
-{ pkgs, user, ... }:
+{
+  pkgs,
+  user,
+  theme,
+  ...
+}:
 {
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -13,7 +18,7 @@
     enableDefaultPackages = true;
     packages = with pkgs; [
       font-awesome
-      nerd-fonts.jetbrains-mono
+      (theme.fontPackage pkgs)
     ];
   };
 

@@ -1,6 +1,14 @@
-{ lib, ... }:
+{
+  config,
+  lib,
+  user,
+  ...
+}:
 
 let
+  kittyApp = "${
+    config.home-manager.users.${user.name}.programs.kitty.package
+  }/Applications/kitty.app";
   # Option sits where Super does on a PC keyboard. Ctrl would clobber ctrl-c / ctrl-hjkl in terminals.
   mod = "alt";
   wsMod = "ctrl";
@@ -38,7 +46,7 @@ in
       };
 
       mode.main.binding = {
-        "${mod}-enter" = "exec-and-forget open -na kitty";
+        "${mod}-enter" = "exec-and-forget open -na ${kittyApp}";
         "${mod}-c" = "close";
         "${mod}-f" = "fullscreen";
         "${mod}-shift-r" = "reload-config";
@@ -68,7 +76,7 @@ in
       # kitty has no routing rule so mod-enter still opens it on the current workspace;
       # it lands on 1 at startup because that's the initially focused workspace.
       after-startup-command = [
-        "exec-and-forget open -a kitty"
+        "exec-and-forget open -a ${kittyApp}"
         "exec-and-forget open -na 'Google Chrome' --args --profile-directory=Default"
         "exec-and-forget open -a Slack"
         "exec-and-forget open -a Spotify"

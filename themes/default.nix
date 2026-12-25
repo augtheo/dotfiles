@@ -44,7 +44,11 @@ let
 
   # Desktop-wide typography. Fonts are orthogonal to color flavor, but they are
   # exposed on every theme so consumers share a single appearance seam.
+  # fontPackage takes pkgs so this file stays store-path free; consumers that
+  # reference fontName must also install fontPackage. `nix flake check`
+  # verifies the package actually provides the family.
   fontName = "JetBrainsMono Nerd Font";
+  fontPackage = pkgs: pkgs.nerd-fonts.jetbrains-mono;
   fontSize = 14;
 
   # Bare hex, no leading "#": { mauve = "cba6f7"; ... }
@@ -198,7 +202,12 @@ let
       accentName = if accent == null then defaultAccent flavor else accent;
     in
     {
-      inherit flavor fontName fontSize;
+      inherit
+        flavor
+        fontName
+        fontPackage
+        fontSize
+        ;
       inherit (palette.${flavor}) dark;
       accent = accentName;
       palette = bare flavor;

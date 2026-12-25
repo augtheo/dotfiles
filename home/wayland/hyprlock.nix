@@ -1,4 +1,9 @@
-{ theme, ... }:
+{
+  lib,
+  pkgs,
+  theme,
+  ...
+}:
 let
   font_family = theme.fontName;
   lockscreen = ./../../wallpapers/lock.jpg;
@@ -80,7 +85,7 @@ in
         }
         {
           monitor = "";
-          text = ''cmd[update:3600000] echo "$(mpc current)"'';
+          text = ''cmd[update:3600000] echo "$(${lib.getExe pkgs.mpc} current)"'';
           inherit font_family;
           font_size = 20;
           color = "$text";

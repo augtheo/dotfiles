@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   catppuccin.fzf.enable = true;
 
@@ -39,7 +44,7 @@
       size = 100000;
     };
     shellAliases = {
-      cat = "bat"; # TODO: make bat a dependency
+      cat = lib.getExe config.programs.bat.package;
       ta = "tmux attach -t";
       tl = "tmux list-sessions";
       ts = "tmux new-session -s";

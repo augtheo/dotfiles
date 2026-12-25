@@ -1,4 +1,19 @@
-_: {
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  gh-dash = lib.getExe config.programs.gh-dash.package;
+  gwn = lib.getExe inputs.gwn.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in
+{
+  programs.tmux.extraConfig = ''
+    bind -n M-d display-popup -E -w 90% -h 85% -b rounded -T " gh-dash " "${gh-dash}"
+  '';
+
   programs.gh-dash = {
     enable = true;
 
@@ -23,13 +38,13 @@ _: {
         "augtheo/*" = "~/projects/augtheo/*";
       };
 
-      pager.diff = "hunk patch";
+      pager.diff = "${lib.getExe' config.programs.hunk.package "hunk"} patch";
 
       keybindings.prs = [
         {
           key = "R";
           name = "review in gwn";
-          command = "gwn review {{.RepoPath}} {{.PrNumber}}";
+          command = "${gwn} review {{.RepoPath}} {{.PrNumber}}";
         }
       ];
     };

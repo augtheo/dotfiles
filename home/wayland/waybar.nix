@@ -1,6 +1,14 @@
-{ theme, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  theme,
+  ...
+}:
 let
   c = theme.css;
+  pulsemixer = lib.getExe pkgs.pulsemixer;
+  swaync-client = lib.getExe' config.services.swaync.package "swaync-client";
 in
 {
   programs.waybar = {
@@ -103,7 +111,7 @@ in
         format-linked = "󰈀 {ifname}";
         format-disabled = "󰖪 Disabled";
         tooltip = false;
-        on-click = "vicinae vicinae://extensions/dagimg-dot/wifi-commander";
+        on-click = "${lib.getExe config.services.vicinae.package} vicinae://extensions/dagimg-dot/wifi-commander";
         max-length = 14;
       };
 
@@ -129,8 +137,8 @@ in
           ];
         };
         scroll-step = 5.0;
-        on-click = "pulsemixer --toggle-mute";
-        on-click-right = "kitty -e pulsemixer";
+        on-click = "${pulsemixer} --toggle-mute";
+        on-click-right = "${lib.getExe config.programs.kitty.package} -e ${pulsemixer}";
         smooth-scrolling-threshold = 1;
         tooltip = false;
       };
@@ -152,7 +160,7 @@ in
       };
 
       "custom/webcam" = {
-        exec = "$HOME/.config/waybar/scripts/webcam-active";
+        exec = "${lib.getExe pkgs.perl} ${./waybar/scripts/webcam-active}";
         interval = 2;
         format = "{}";
         tooltip = false;
@@ -181,10 +189,9 @@ in
           dnd-inhibited-none = "󰂛";
         };
         return-type = "json";
-        exec-if = "which swaync-client";
-        exec = "swaync-client -swb";
-        on-click = "swaync-client -t -sw";
-        on-click-right = "swaync-client -d -sw";
+        exec = "${swaync-client} -swb";
+        on-click = "${swaync-client} -t -sw";
+        on-click-right = "${swaync-client} -d -sw";
         escape = true;
       };
     };
@@ -271,13 +278,6 @@ in
         padding: 0 10px;
       }
     '';
-  };
-
-  xdg.configFile = {
-    "waybar/scripts/webcam-active" = {
-      source = ./waybar/scripts/webcam-active;
-      executable = true;
-    };
   };
 
   # waybar 0.15.0's package ships its privacy-module SVGs nowhere, so GTK finds

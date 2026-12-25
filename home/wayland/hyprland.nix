@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   lib,
   theme,
@@ -6,6 +7,10 @@
 }:
 let
   swayosd = lib.getExe' pkgs.swayosd "swayosd-client";
+  hyprctl = lib.getExe' config.wayland.windowManager.hyprland.finalPackage "hyprctl";
+  vicinae = lib.getExe config.services.vicinae.package;
+  kitty = lib.getExe config.programs.kitty.package;
+  notify = lib.getExe' pkgs.libnotify "notify-send";
 in
 {
   wayland.windowManager.hyprland = {
@@ -15,7 +20,9 @@ in
     settings = theme.hyprland // {
       "$mainMod" = "SUPER";
 
-      exec-once = [ "wl-paste --watch cliphist store" ];
+      exec-once = [
+        "${lib.getExe' pkgs.wl-clipboard "wl-paste"} --watch ${lib.getExe pkgs.cliphist} store"
+      ];
 
       monitor = [ "eDP-1, preferred, auto,1.5" ];
 
@@ -98,8 +105,8 @@ in
         "$mainMod, mouse:273, resizewindow"
       ];
       bindl = [
-        '', switch:on:Lid Switch,exec,hyprctl keyword monitor "eDP-1, disable"''
-        '', switch:off:Lid Switch,exec,hyprctl keyword monitor "eDP-1, auto, auto, 2"''
+        '', switch:on:Lid Switch,exec,${hyprctl} keyword monitor "eDP-1, disable"''
+        '', switch:off:Lid Switch,exec,${hyprctl} keyword monitor "eDP-1, auto, auto, 2"''
         ", XF86AudioMute, exec, ${swayosd} --output-volume mute-toggle"
         ", XF86AudioMicMute, exec, ${swayosd} --input-volume mute-toggle"
         ", Caps_Lock, exec, ${swayosd} --caps-lock"
@@ -108,32 +115,32 @@ in
       ];
       bind = [
         # Vicinae bindings
-        "$mainMod, SPACE, exec, vicinae toggle"
-        "$mainMod, R, exec, vicinae vicinae://open?popToRoot=true"
-        "$mainMod, V, exec, vicinae vicinae://extensions/vicinae/clipboard/history"
-        "$mainMod, B, exec, vicinae vicinae://extensions/Gelei/bluetooth"
-        "$mainMod, N, exec, vicinae vicinae://extensions/dagimg-dot/wifi-commander"
+        "$mainMod, SPACE, exec, ${vicinae} toggle"
+        "$mainMod, R, exec, ${vicinae} vicinae://open?popToRoot=true"
+        "$mainMod, V, exec, ${vicinae} vicinae://extensions/vicinae/clipboard/history"
+        "$mainMod, B, exec, ${vicinae} vicinae://extensions/Gelei/bluetooth"
+        "$mainMod, N, exec, ${vicinae} vicinae://extensions/dagimg-dot/wifi-commander"
 
         # SwayNC
-        "$mainMod SHIFT, N, exec, ${lib.getExe' pkgs.swaynotificationcenter "swaync-client"} -t -sw"
+        "$mainMod SHIFT, N, exec, ${lib.getExe' config.services.swaync.package "swaync-client"} -t -sw"
 
-        #Rofi bindings
-        "$mainMod, W, exec, rofiWallpaper"
-        "$mainMod, X, exec, vicinae vicinae://extensions/vicinae/power"
+        # TODO: remove rofi (programs/rofi.nix, pkgs rofi-wallpaper + rofi-screenshot, these binds, the layerrule)
+        "$mainMod, W, exec, ${lib.getExe pkgs.rofi-wallpaper}"
+        "$mainMod, X, exec, ${vicinae} vicinae://extensions/vicinae/power"
 
         "$mainMod, M, togglespecialworkspace, music"
 
-        "$mainMod, A, exec, rofiScreenshot"
+        "$mainMod, A, exec, ${lib.getExe pkgs.rofi-screenshot}"
 
         #Hyprland
 
-        "$mainMod       , RETURN, exec       , kitty"
+        "$mainMod       , RETURN, exec       , ${kitty}"
         "$mainMod       , C     , killactive , "
         "$mainMod SHIFT , Q     , exit       , "
-        "$mainMod SHIFT , R     , exec       , hyprctl reload"
+        "$mainMod SHIFT , R     , exec       , ${hyprctl} reload"
         # "$mainMod       , E     , exec       , ranger"
         "$mainMod       , F     , fullscreen , 0"
-        "$mainMod       , F     , exec       , $notifycmd 'Fullscreen Mode'"
+        "$mainMod       , F     , exec       , ${notify} 'Fullscreen Mode'"
 
         # Move focus with mainMod + arrow keys
         "$mainMod, H, movefocus, l"
@@ -160,9 +167,6 @@ in
 
         "$mainMod, TAB, workspace, previous"
 
-        # Handy speech-to-text
-        "$mainMod, O, exec, handy --toggle-transcription"
-
         # Move active window to a workspace with mainMod + SHIFT + [0-9]
         "$mainMod SHIFT, 1, movetoworkspace, 1"
         "$mainMod SHIFT, 2, movetoworkspace, 2"
@@ -176,7 +180,7 @@ in
 
       ];
       workspace = [
-        "special:music, on-created-empty:[float; center; size 75% 75%] kitty --class panel -e ${lib.getExe pkgs.rmpc}"
+        "special:music, on-created-empty:[float; center; size 75% 75%] ${kitty} --class panel -e ${lib.getExe pkgs.rmpc}"
       ];
 
       bindle = [

@@ -8,6 +8,7 @@ let
   timeout = 300;
 
   brightnessctl = lib.getExe pkgs.brightnessctl;
+  hyprctl = lib.getExe' config.wayland.windowManager.hyprland.finalPackage "hyprctl";
 
 in
 {
@@ -28,8 +29,8 @@ in
         }
         {
           inherit timeout;
-          on-timeout = "hyprctl dispatch dpms off";
-          on-resume = "hyprctl dispatch dpms on";
+          on-timeout = "${hyprctl} dispatch dpms off";
+          on-resume = "${hyprctl} dispatch dpms on";
         }
       ];
     };

@@ -59,9 +59,10 @@
       url = "github:augtheo/hunk-gh-import-review";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    handy = {
-      url = "github:cjpais/Handy";
+    hex = {
+      url = "github:anomalyco/hex";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
 
     macshot-flake = {
@@ -374,6 +375,25 @@
         in
         {
           formatting = treefmt.${system}.config.build.check self;
+          font-provides-family =
+            pkgs.runCommand "font-provides-family"
+              {
+                nativeBuildInputs = [ pkgs.fontconfig ];
+                fontPackage = mocha.fontPackage pkgs;
+                inherit (mocha) fontName;
+              }
+              ''
+                export HOME=$TMPDIR FONTCONFIG_FILE=${pkgs.makeFontsConf { fontDirectories = [ ]; }}
+                find "$fontPackage" -type f \( -name '*.ttf' -o -name '*.otf' \) \
+                  -exec fc-scan --format '%{family}\n' {} + \
+                  | tr ',' '\n' | sort -u > families
+                if ! grep -qxF "$fontName" families; then
+                  echo "theme.fontPackage does not provide family '$fontName'; available:" >&2
+                  cat families >&2
+                  exit 1
+                fi
+                touch "$out"
+              '';
           themes = pkgs.runCommand "theme-interface-check" { } (
             if failed == [ ] then
               ''

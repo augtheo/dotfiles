@@ -62,10 +62,6 @@
           display-popup -E "tmux new-session -A -s scratch"
         }
 
-        bind -n M-p display-popup -E -w 80% -h 70% -b rounded -T " workspaces " "gwn"
-
-        bind -n M-d display-popup -E -w 90% -h 85% -b rounded -T " gh-dash " "gh-dash"
-
         # pane navigation
         bind -r h select-pane -L  # move left
         bind -r j select-pane -D  # move down

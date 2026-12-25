@@ -15,12 +15,12 @@
     ../programs/ssh.nix
     ../programs/browsers.nix
     ../programs/xdg.nix
+    # TODO: remove rofi (this import, rofi-screenshot/rofi-wallpaper below and in pkgs/by-name, the hyprland binds and layerrule)
     ../programs/rofi.nix
     ../wayland
   ];
 
   home.packages = with pkgs; [
-    fmpc
     rofi-screenshot
     rofi-wallpaper
     song-notify
@@ -66,9 +66,8 @@
     enable = true;
     gtk4.theme = config.gtk.theme;
     theme = {
-      name = "Catppuccin-${lib.toSentenceCase theme.flavor}-Compact-${lib.toSentenceCase theme.accent}-${
-        if theme.dark then "Dark" else "Light"
-      }";
+      # Must match the directory catppuccin-gtk's build.py writes under share/themes.
+      name = "catppuccin-${theme.flavor}-${theme.accent}-compact+rimless";
       package = pkgs.catppuccin-gtk.override {
         accents = [ theme.accent ];
         size = "compact";

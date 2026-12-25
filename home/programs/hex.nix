@@ -1,8 +1,14 @@
-{ pkgs, ... }:
-# TODO: on carina (Linux), use the upstream flake (github:anomalyco/hex) via
-# homeManagerModules.hex instead of this darwin-only release package.
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 let
-  hex = pkgs.stdenvNoCC.mkDerivation rec {
+  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+
+  # Upstream's flake only packages Linux; on the Mac install the release app.
+  hexDarwin = pkgs.stdenvNoCC.mkDerivation rec {
     pname = "hex";
     version = "3.9.1";
     src = pkgs.fetchurl {
@@ -16,9 +22,16 @@ let
       mkdir -p $out/Applications
       cp -R Hex.app $out/Applications/
     '';
-    meta.platforms = pkgs.lib.platforms.darwin;
+    meta.platforms = lib.platforms.darwin;
   };
 in
 {
-  home.packages = [ hex ];
+  imports = [ inputs.hex.homeManagerModules.hex ];
+
+  programs.hex = lib.mkIf isLinux {
+    enable = true;
+    autostart = true;
+  };
+
+  home.packages = lib.optional isDarwin hexDarwin;
 }

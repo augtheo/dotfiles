@@ -1,4 +1,4 @@
-{ theme, ... }:
+{ pkgs, theme, ... }:
 {
   catppuccin.kitty.enable = true;
 
@@ -7,6 +7,7 @@
 
     font = {
       name = theme.fontName;
+      package = theme.fontPackage pkgs;
       size = theme.fontSize;
     };
     shellIntegration = {

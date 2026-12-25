@@ -266,6 +266,7 @@ in
         };
       };
 
+      xdg.mimeApps.enable = true;
       xdg.mimeApps.defaultApplications = lib.genAttrs [
         "text/html"
         "text/xml"
